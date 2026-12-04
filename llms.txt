@@ -31,9 +31,9 @@ Vaerksted does two things: we build AI-native products, and we advise organizati
 
 ## Advice
 
-- [AI advisory for product and technology leaders](https://vaerksted.ai/advisory/): Senior AI advisory led by Sebastian Krumhausen, sold as two fixed-scope offers (ex VAT): planning at 105,000 kr and a first use case at 52,500 kr. Advice and plans only. Includes funding notes for Danish SMEs (SMV:Digital).
+- [AI advisory for product and technology leaders](https://vaerksted.ai/advisory/): Senior AI advisory led by Sebastian Krumhausen, sold as two fixed-scope offers (ex VAT): planning at 105,000 kr and a first use case at 52,500 kr. Advice and plans only. Includes funding notes for Danish companies (SMV:Digital).
 - [AI training for product teams](https://vaerksted.ai/training/): AI training and workshops for product teams from 19,500 kr per group, led by Sebastian, who has trained 250+ product managers in AI, lean and agile.
-- [AI-rådgivning for virksomheder (Danish)](https://vaerksted.ai/da/ai-raadgivning/): AI-rådgivning (ikke AI-konsulent): kortlæg, hvor AI betaler sig, og få en plan med ejere og mål. Planlægning til 105.000 kr. Book et opkald.
+- [AI-rådgivning for produkt- og teknologichefer (Danish)](https://vaerksted.ai/da/ai-raadgivning/): AI-rådgivning (ikke AI-konsulent): kortlæg, hvor AI betaler sig, og få en plan med ejere og mål. Planlægning til 105.000 kr. Book et opkald.
 - [AI-kursus og workshop for virksomheder (Danish)](https://vaerksted.ai/da/ai-kursus/): AI-kursus og workshop for virksomheder: ledersession 19.500 kr, teamworkshop 38.000 kr, forløb 80.000 kr pr. gruppe ekskl. moms. Book et opkald.
 
 ## In Danish
@@ -41,7 +41,7 @@ Vaerksted does two things: we build AI-native products, and we advise organizati
 - [Vaerksted forside (Danish)](https://vaerksted.ai/da/): Vaerksted bygger AI-native produkter og rådgiver organisationer om at blive AI-native.
 - [Cases: Maskin og Skjald (Danish)](https://vaerksted.ai/da/cases/): De to produkter, Vaerksted udgiver, og hvad hvert af dem gør.
 - [Maskin-case (Danish)](https://vaerksted.ai/da/cases/maskin/): Maskin er et open source-arbejdsrum (Apache-2.0), hvor mennesker og AI-agenter arbejder på de samme indsigter, bets og opgaver.
-- [Skjald-case (Danish)](https://vaerksted.ai/da/cases/skjald/): Skjald optager, transskriberer og skriver op, hvad der blev besluttet, hvem der gør hvad, og hvem der talte. Som standard på din egen enhed.
+- [Skjald-case (Danish)](https://vaerksted.ai/da/cases/skjald/): Skjald optager, transskriberer og laver referat af, hvad der blev besluttet, hvem der gør hvad, og hvem der sagde hvad. Som standard på din egen enhed.
 
 ## Contact
 
