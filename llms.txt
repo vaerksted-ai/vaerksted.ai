@@ -1,12 +1,12 @@
-# Værksted
+# Vaerksted
 
-> Værksted (Danish for "workshop") is an EU-registered studio that builds AI-native products and advises organizations on becoming AI-native. Privacy by default, no data brokerage, simplicity, and design measured by how it works. Based in København (Copenhagen), Denmark; established MMXXVI (2026).
+> Vaerksted (Danish for "workshop") is an EU-registered studio that builds AI-native products and advises organizations on becoming AI-native. Privacy by default, no data brokerage, simplicity, and design measured by how it works. Based in København (Copenhagen), Denmark; established MMXXVI (2026).
 
-Værksted does two things: we build AI-native products, and we advise organizations that want to become AI-native. Advice and plans only: we do not build or run systems for clients. We make money by selling software, not by selling our users: no ads, no data brokerage, no lock-in.
+Vaerksted does two things: we build AI-native products, and we advise organizations that want to become AI-native. Advice and plans only: we do not build or run systems for clients. We make money by selling software, not by selling our users: no ads, no data brokerage, no lock-in.
 
 ## Cases
 
-- [Cases: Maskin and Skjald](https://vaerksted.ai/cases/): The two products Værksted publishes and what each one does.
+- [Cases: Maskin and Skjald](https://vaerksted.ai/cases/): The two products Vaerksted publishes and what each one does.
 - [Maskin case](https://vaerksted.ai/cases/maskin/): Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same insights, bets and tasks.
 - [Skjald case](https://vaerksted.ai/cases/skjald/): Skjald records, transcribes and writes up what was decided, who does what and who spoke. On your own device by default.
 
@@ -38,11 +38,14 @@ Værksted does two things: we build AI-native products, and we advise organizati
 
 ## In Danish
 
-- [Værksted forside (Danish)](https://vaerksted.ai/da/): Værksted bygger AI-native produkter og rådgiver organisationer om at blive AI-native.
+- [Vaerksted forside (Danish)](https://vaerksted.ai/da/): Vaerksted bygger AI-native produkter og rådgiver organisationer om at blive AI-native.
+- [Cases: Maskin og Skjald (Danish)](https://vaerksted.ai/da/cases/): De to produkter, Vaerksted udgiver, og hvad hvert af dem gør.
+- [Maskin-case (Danish)](https://vaerksted.ai/da/cases/maskin/): Maskin er et open source-arbejdsrum (Apache-2.0), hvor mennesker og AI-agenter arbejder på de samme indsigter, bets og opgaver.
+- [Skjald-case (Danish)](https://vaerksted.ai/da/cases/skjald/): Skjald optager, transskriberer og skriver op, hvad der blev besluttet, hvem der gør hvad, og hvem der talte. Som standard på din egen enhed.
 
 ## Contact
 
 - Email: hej@vaerksted.ai
 - Website: https://vaerksted.ai
 - Book a call: https://vaerksted.ai/bookseb
-- Værksted builds its own products and advises organizations on becoming AI-native. Advice and plans only; it does not build or run systems for clients.
+- Vaerksted builds its own products and advises organizations on becoming AI-native. Advice and plans only; it does not build or run systems for clients.
