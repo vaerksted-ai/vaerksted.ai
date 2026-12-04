@@ -86,7 +86,7 @@ function render(file) {
     FONTS: FONTS + (fm.runes === 'true' ? '&family=Noto+Sans+Runic' : '') + '&display=swap',
     CSSHASH: cssHash, JSONLD: jsonld.join('\n'), PAGETYPE: fm.type || 'other',
     PATH: mailPath, TWIN: twin,
-    BACK: fm.back === 'cases' ? '<p class="back"><a class="textlink" href="/cases/">' + (lang === 'da' ? 'Tilbage til cases' : 'Back to cases') + '</a></p>' : '',
+    BACK: fm.back === 'cases' ? '<p class="back"><a class="textlink" href="' + (lang === 'da' ? '/da/cases/' : '/cases/') + '">' + (lang === 'da' ? 'Tilbage til cases' : 'Back to cases') + '</a></p>' : '',
   };
   const indented = bodyHtml.trim().replace(/^(?=.)/gm, '      ');
   const html = [
@@ -99,7 +99,7 @@ function render(file) {
 const pages = readdirSync(join(ROOT, 'src/pages')).filter((f) => f.endsWith('.html')).sort().map(render);
 
 // sitemap.xml: one entry per indexable page, so a page cannot be missing from it
-const order = ['/', '/advisory/', '/training/', '/da/', '/da/ai-raadgivning/', '/da/ai-kursus/', '/cases/', '/cases/maskin/', '/cases/skjald/'];
+const order = ['/', '/advisory/', '/training/', '/da/', '/da/ai-raadgivning/', '/da/ai-kursus/', '/cases/', '/cases/maskin/', '/cases/skjald/', '/da/cases/', '/da/cases/maskin/', '/da/cases/skjald/'];
 const listed = pages.filter((p) => p.sitemap).sort((a, b) => order.indexOf(a.url) - order.indexOf(b.url));
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   listed.map((p) => `  <url>\n    <loc>${SITE}${p.url}</loc>\n    <lastmod>${p.updated}</lastmod>\n  </url>\n`).join('') + '</urlset>\n';
