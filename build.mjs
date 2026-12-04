@@ -115,6 +115,8 @@ for (const [out, html] of files) {
     if (BANNED.test(html)) problems.push(`${out}: status wording that is not allowed`);
     if (/[–—]/.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''))) problems.push(`${out}: dash character in visible text or meta`);
     if (!/<h1[ >]/.test(html)) problems.push(`${out}: no h1`);
+    const btn = html.match(/<button class="menu-btn"[^>]*aria-controls="([\w-]+)"/);
+    if (!btn || !/aria-expanded="false"/.test(html) || !html.includes(`id="${btn[1]}"`)) problems.push(`${out}: menu button missing or not wired to its panel`);
   }
 }
 const urls = new Set(listed.map((p) => p.url));

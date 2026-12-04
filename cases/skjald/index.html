@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=a76be670">
+  <link rel="stylesheet" href="/assets/site.css?v=2667b372">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -144,7 +144,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <!-- header-start -->
     <header>
       <div class="mark"><a href="/">Værksted</a></div>
-      <div class="meta">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+      <div class="meta" id="site-menu">
         <nav aria-label="Main menu">
           <a href="/advisory/">Advisory</a>
           <a href="/training/">Training</a>
@@ -155,6 +156,20 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="/da/" hreflang="da" lang="da">DA</a></div>
       </div>
     </header>
+    <script>
+      (function () {
+        var r = document.documentElement, b = document.querySelector('.menu-btn'), m = document.getElementById('site-menu');
+        r.classList.add('js');
+        if (!b || !m) return;
+        function set(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+        m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); }
+        });
+        window.matchMedia('(min-width: 721px)').addEventListener('change', function () { set(false); });
+      })();
+    </script>
     <!-- header-end -->
 
     <main>

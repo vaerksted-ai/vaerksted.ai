@@ -120,6 +120,7 @@ header nav a, header .lang a {
 header nav a:hover, header .lang a:hover { color: var(--gold); }
 header .lang { display: flex; gap: 12px; align-items: center; }
 header .lang [aria-current] { color: var(--gold); }
+header .menu-btn { display: none; }
 
 /* Section label */
 .eyebrow {
@@ -576,6 +577,36 @@ footer a:hover { color: var(--gold); border-color: var(--gold); }
   .product > * { grid-area: auto; }
   .product-status { text-align: left; margin-top: 6px; }
   .builders-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* Mobile menu: under 721px, with JS, the nav and language switch sit in a
+   full-width panel opened by the menu button. Without JS the links stay
+   visible as the wrapped list from the 820px rule above. */
+@media (max-width: 720px) {
+  .js header { position: relative; flex-wrap: nowrap; padding: 8px 0; }
+  .js header .menu-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    min-height: 44px; padding: 0 14px;
+    background: transparent; color: var(--gold);
+    border: 1px solid var(--line-strong); border-radius: 4px;
+    font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
+  }
+  .js header .menu-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .menu-icon, .menu-icon::before { display: block; width: 18px; height: 2px; background: currentColor; position: relative; transition: transform 0.2s ease; }
+  .menu-icon::before { content: ''; top: -6px; position: absolute; left: 0; box-shadow: 0 12px 0 currentColor; }
+  .menu-btn[aria-expanded="true"] .menu-icon { background: transparent; }
+  .menu-btn[aria-expanded="true"] .menu-icon::before { top: 0; box-shadow: none; transform: rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-icon::after { content: ''; position: absolute; left: 0; top: 0; width: 18px; height: 2px; background: currentColor; transform: rotate(-45deg); }
+  .js header .meta {
+    display: block; position: absolute; top: 100%; left: 50%; width: 100vw; transform: translateX(-50%);
+    background: var(--panel); border-bottom: 1px solid var(--line-strong);
+    padding: 8px 20px 16px; z-index: 50;
+  }
+  .js header .menu-btn[aria-expanded="false"] + .meta { display: none; }
+  .js header nav { flex-direction: column; gap: 0; width: auto; }
+  .js header nav a { display: block; padding: 14px 0; min-height: 44px; border-bottom: 1px solid var(--line); }
+  .js header .lang { padding-top: 12px; gap: 20px; }
+  .js header .lang a, .js header .lang [aria-current] { padding: 10px 0; }
 }
 
 @media (max-width: 560px) {
