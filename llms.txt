@@ -1,12 +1,12 @@
-# Vaerksted
+# Værksted
 
-> Vaerksted (Danish for "workshop") is an EU-registered studio that builds AI-native products and advises organizations on becoming AI-native. Privacy by default, no data brokerage, simplicity, and design measured by how it works. Based in København (Copenhagen), Denmark; established MMXXVI (2026).
+> Værksted (Danish for "workshop") is an EU-registered studio that builds AI-native products and advises organizations on becoming AI-native. Privacy by default, no data brokerage, simplicity, and design measured by how it works. Based in København (Copenhagen), Denmark; established MMXXVI (2026).
 
 Værksted sells single AI tools that fit your stack, and experts who help you use them. We build AI-native products, and we advise organizations that want to become AI-native. Advice and plans only: we do not build or run systems for clients. We make money by selling software, not by selling our users: no ads, no data brokerage, no lock-in.
 
 ## Cases
 
-- [Cases: Maskin and Skjald](https://vaerksted.ai/cases/): The two products Vaerksted publishes and what each one does.
+- [Cases: Maskin and Skjald](https://vaerksted.ai/cases/): The two products Værksted publishes and what each one does.
 - [Maskin case](https://vaerksted.ai/cases/maskin/): Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same insights, bets and tasks.
 - [Skjald case](https://vaerksted.ai/cases/skjald/): Skjald records, transcribes and writes up what was decided, who does what and who spoke. On your own device by default.
 
@@ -32,9 +32,9 @@ Værksted sells single AI tools that fit your stack, and experts who help you us
 
 ## Advice
 
-- [AI advisory for product and technology leaders](https://vaerksted.ai/advisory/): Senior AI advisory led by Sebastian Krumhausen, sold as two fixed-scope offers (ex VAT): planning at 105,000 kr and a first use case at 52,500 kr. Advice and plans only. Includes funding notes for Danish SMEs (SMV:Digital).
+- [AI advisory for product and technology leaders](https://vaerksted.ai/advisory/): Senior AI advisory led by Sebastian Krumhausen, sold as two fixed-scope offers (ex VAT): planning at 105,000 kr and a first use case at 52,500 kr. Advice and plans only. Includes funding notes for Danish companies (SMV:Digital).
 - [AI training for product teams](https://vaerksted.ai/training/): AI training and workshops for product teams from 19,500 kr per group, led by Sebastian, who has trained 250+ product managers in AI, lean and agile.
-- [AI-rådgivning for virksomheder (Danish)](https://vaerksted.ai/da/ai-raadgivning/): AI-rådgivning (ikke AI-konsulent): kortlæg, hvor AI betaler sig, og få en plan med ejere og mål. Planlægning til 105.000 kr. Book et opkald.
+- [AI-rådgivning for produkt- og teknologichefer (Danish)](https://vaerksted.ai/da/ai-raadgivning/): AI-rådgivning (ikke AI-konsulent): kortlæg, hvor AI betaler sig, og få en plan med ejere og mål. Planlægning til 105.000 kr. Book et opkald.
 - [AI-kursus og workshop for virksomheder (Danish)](https://vaerksted.ai/da/ai-kursus/): AI-kursus og workshop for virksomheder: ledersession 19.500 kr, teamworkshop 38.000 kr, forløb 80.000 kr pr. gruppe ekskl. moms. Book et opkald.
 - [AI-forordningen og medarbejdernes AI-kompetencer (Danish)](https://vaerksted.ai/da/ai-forordningen/): Hvad artikel 4 i AI-forordningen siger om medarbejdernes AI-kompetencer, hvilke datoer der gælder, og hvad der er uafklaret. Ikke juridisk rådgivning.
 - [AI implementering: start med ét use case og én ejer (Danish)](https://vaerksted.ai/da/ai-implementering/): Hvordan AI implementering i en dansk virksomhed starter med ét use case og én ejer, hvad de første fire uger rummer, og hvad rådgivning ikke dækker. Rådgivning og coaching, ikke levering.
@@ -42,14 +42,14 @@ Værksted sells single AI tools that fit your stack, and experts who help you us
 
 ## In Danish
 
-- [Vaerksted forside (Danish)](https://vaerksted.ai/da/): Vaerksted bygger AI-native produkter og rådgiver organisationer om at blive AI-native.
-- [Cases: Maskin og Skjald (Danish)](https://vaerksted.ai/da/cases/): De to produkter, Vaerksted udgiver, og hvad hvert af dem gør.
+- [Værksted forside (Danish)](https://vaerksted.ai/da/): Værksted bygger AI-native produkter og rådgiver organisationer om at blive AI-native.
+- [Cases: Maskin og Skjald (Danish)](https://vaerksted.ai/da/cases/): De to produkter, Værksted udgiver, og hvad hvert af dem gør.
 - [Maskin-case (Danish)](https://vaerksted.ai/da/cases/maskin/): Maskin er et open source-arbejdsrum (Apache-2.0), hvor mennesker og AI-agenter arbejder på de samme indsigter, bets og opgaver.
-- [Skjald-case (Danish)](https://vaerksted.ai/da/cases/skjald/): Skjald optager, transskriberer og skriver op, hvad der blev besluttet, hvem der gør hvad, og hvem der talte. Som standard på din egen enhed.
+- [Skjald-case (Danish)](https://vaerksted.ai/da/cases/skjald/): Skjald optager, transskriberer og laver referat af, hvad der blev besluttet, hvem der gør hvad, og hvem der sagde hvad. Som standard på din egen enhed.
 
 ## Contact
 
 - Email: hej@vaerksted.ai
 - Website: https://vaerksted.ai
 - Book a call: https://vaerksted.ai/bookseb
-- Vaerksted builds its own products and advises organizations on becoming AI-native. Advice and plans only; it does not build or run systems for clients.
+- Værksted builds its own products and advises organizations on becoming AI-native. Advice and plans only; it does not build or run systems for clients.
