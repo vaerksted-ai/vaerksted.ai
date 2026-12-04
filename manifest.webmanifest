@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Værksted",
   "short_name": "Værksted",
-  "description": "A workshop of builders making AI-native apps, built on principle.",
+  "description": "We build AI-native products and help organizations become AI-native.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",

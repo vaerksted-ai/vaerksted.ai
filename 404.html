@@ -3,238 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Not found — Værksted</title>
-  <meta name="description" content="Not in the workshop's inventory.">
+  <title>Not found | Værksted</title>
+  <meta name="description" content="This page is not on vaerksted.ai.">
+  <meta name="author" content="Værksted">
+  <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#07080D">
-  <meta name="robots" content="noindex">
+  <meta name="format-detection" content="telephone=no">
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="mask-icon" href="/favicon.svg" color="#E8C879">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Værksted">
+  <meta property="og:title" content="Not found | Værksted">
+  <meta property="og:description" content="This page is not on vaerksted.ai.">
+  <meta property="og:image" content="https://vaerksted.ai/og-image.png?v=2">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Værksted wordmark inside a gold rune ring">
+  <meta property="og:locale" content="en_DK">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Not found | Værksted">
+  <meta name="twitter:description" content="This page is not on vaerksted.ai.">
+  <meta name="twitter:image" content="https://vaerksted.ai/og-image.png?v=2">
+  <meta name="twitter:image:alt" content="Værksted wordmark inside a gold rune ring">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --void: #07080D;
-      --frost: #EDEFF3;
-      --mist: #8B939F;
-      --line: rgba(232, 200, 121, 0.14);
-      --line-strong: rgba(232, 200, 121, 0.30);
-      --gold: #E8C879;
-      --gold-metal: linear-gradient(180deg,
-        #F7E7B0 0%, #E6C56F 38%, #B8893A 52%, #EBD083 72%, #F7E7B0 100%);
-      --c-red:    #F26D6D;
-      --c-amber:  #F2A33C;
-      --c-green:  #4FD08A;
-      --c-cyan:   #38C5E0;
-      --c-blue:   #5B8DEF;
-      --c-violet: #B07CF6;
-      --bifrost: linear-gradient(100deg,
-        var(--c-red), var(--c-amber), var(--c-green),
-        var(--c-cyan), var(--c-blue), var(--c-violet));
-      --signal: var(--c-blue);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background:
-        radial-gradient(ellipse 120% 90% at 50% 30%, #1A1733 0%, #0C0B1A 40%, var(--void) 75%);
-      color: var(--frost);
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 14px;
-      line-height: 1.6;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 40px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      z-index: 1;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        url('/stars.svg') center / cover no-repeat,
-        linear-gradient(to right, var(--line) 1px, transparent 1px) center / 72px 72px,
-        linear-gradient(to bottom, var(--line) 1px, transparent 1px) center / 72px 72px;
-      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, #000 0%, transparent 78%);
-      mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, #000 0%, transparent 78%);
-      opacity: 0.65;
-      pointer-events: none;
-    }
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 50% 40% at 50% 18%, rgba(232, 200, 121, 0.12) 0%, transparent 70%),
-        radial-gradient(circle at 38% 30%, rgba(91, 141, 239, 0.10) 0%, transparent 46%),
-        radial-gradient(circle at 62% 34%, rgba(176, 124, 246, 0.08) 0%, transparent 46%);
-      pointer-events: none;
-    }
-    .wrap { max-width: 640px; text-align: left; position: relative; z-index: 1; margin: auto 0; padding: 64px 0; }
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css?v=2667b372">
 
-    /* ─── Top bar (shared with index.html) ───── */
-    header {
-      padding: 28px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--mist);
-    }
-    header .mark { color: var(--gold); font-weight: 500; letter-spacing: 0.08em; }
-    header .mark a { color: inherit; text-decoration: none; }
-    header .meta { display: flex; gap: 32px; align-items: center; }
-    header nav { display: flex; gap: 28px; flex-wrap: wrap; }
-    header nav a, header .lang a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
-    header nav a:hover, header .lang a:hover { color: var(--gold); }
-    header .lang { display: flex; gap: 10px; }
-    header .lang [aria-current] { color: var(--gold); }
-
-    /* ─── Footer (shared with index.html) ────── */
-    footer {
-      padding: 64px 0 48px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 40px;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--mist);
-    }
-    footer a {
-      color: var(--frost);
-      text-decoration: none;
-      border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 2px;
-      transition: all 0.2s ease;
-    }
-    footer a:hover { color: var(--gold); border-color: var(--gold); }
-    .footer-mark {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 34px;
-      font-weight: 600;
-      text-transform: none;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 14px;
-      background: var(--gold-metal);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-    .footer-mark .ae {
-      background: var(--bifrost);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-    .footer-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: flex-start;
-    }
-    .footer-label { color: var(--gold); letter-spacing: 0.24em; }
-    .footer-right { align-items: flex-end; }
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 32px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 32px;
-      height: 2px;
-      border-radius: 1px;
-      background: var(--bifrost);
-    }
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(80px, 16vw, 200px);
-      line-height: 0.9;
-      letter-spacing: -0.05em;
-      font-weight: 600;
-      margin-bottom: 32px;
-    }
-    h1 .accent {
-      background: var(--bifrost);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-    p {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(22px, 3vw, 34px);
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      margin-bottom: 40px;
-      color: var(--frost);
-    }
-    .back {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--frost);
-      text-decoration: none;
-      border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 4px;
-      transition: all 0.2s ease;
-    }
-    .back:hover { color: var(--gold); border-color: var(--gold); }
-    .back::before { content: '← '; }
-    @media (max-width: 820px) {
-      .container { padding: 0 24px; }
-      header { flex-direction: column; align-items: flex-start; gap: 14px; }
-      header .meta { gap: 18px; flex-wrap: wrap; }
-      header nav { gap: 18px; }
-      footer {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 32px;
-        padding: 48px 0 40px;
-      }
-      .footer-right { align-items: flex-start; }
-    }
-    @media (max-width: 480px) {
-      .container { padding: 0 18px; }
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 22px 0;
-      }
-      header .meta { gap: 14px; flex-wrap: wrap; }
-      header nav { gap: 14px; }
-      .footer-mark { font-size: 28px; }
-      .wrap { padding: 40px 0; }
-      .eyebrow { margin-bottom: 24px; }
-      h1 { margin-bottom: 24px; }
-      p { margin-bottom: 32px; }
-    }
-  </style>
+  <meta name="page-type" content="other">
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session identify reset opt_in_capturing opt_out_capturing set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_heatmaps:false,capture_dead_clicks:false,capture_exceptions:false,disable_session_recording:true,enable_recording_console_log:false,defaults:'2025-05-24',before_send:function(e){if(e&&e.properties){var m=document.querySelector('meta[name="page-type"]');e.properties.page_type=m?m.content:'other';e.properties.language=(document.documentElement.lang||'en').split('-')[0]}return e}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a)posthog.capture('cta_click',{cta:a.getAttribute('data-cta'),cta_text:(a.textContent||'').trim().slice(0,80),cta_href:a.getAttribute('href'),page_path:location.pathname},{send_instantly:true})});
+</script>
 </head>
 <body>
   <div class="container">
@@ -242,7 +54,8 @@
     <!-- header-start -->
     <header>
       <div class="mark"><a href="/">Værksted</a></div>
-      <div class="meta">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+      <div class="meta" id="site-menu">
         <nav aria-label="Main menu">
           <a href="/advisory/">Advisory</a>
           <a href="/training/">Training</a>
@@ -253,14 +66,30 @@
         <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="/da/" hreflang="da" lang="da">DA</a></div>
       </div>
     </header>
+    <script>
+      (function () {
+        var r = document.documentElement, b = document.querySelector('.menu-btn'), m = document.getElementById('site-menu');
+        r.classList.add('js');
+        if (!b || !m) return;
+        function set(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+        m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); }
+        });
+        window.matchMedia('(min-width: 721px)').addEventListener('change', function () { set(false); });
+      })();
+    </script>
     <!-- header-end -->
 
-    <div class="wrap">
-      <div class="eyebrow">Error · 404</div>
-      <h1>4<span class="accent">0</span>4</h1>
-      <p>Not in the workshop's inventory.</p>
-      <a class="back" href="/">Back to Værksted</a>
-    </div>
+    <main>
+      <section class="notfound">
+        <div class="eyebrow">Error · 404</div>
+        <h1>404</h1>
+        <p>Not in the workshop's inventory.</p>
+        <a class="btn btn-primary" href="/">Back to Værksted</a>
+      </section>
+    </main>
 
     <!-- footer-start -->
     <footer>
@@ -270,26 +99,14 @@
         <div>Mesh Firm ApS, CVR 41245271, Vesterbrogade 26, 1620 København V</div>
         <div>This site counts visits and clicks on Book a call and email, using PostHog hosted in the EU. No cookies, nothing stored on your device, no recording, and we keep only your country, not your IP address.</div>
       </div>
-      <nav class="footer-col" aria-label="Work with us">
-        <div class="footer-label">Work with us</div>
-        <a href="/advisory/">Advisory</a>
-        <a href="/training/">Training</a>
-        <a href="/training/#workshops">Workshops</a>
-        <a href="/cases/">Cases</a>
-        <a href="/#contact">Contact</a>
-      </nav>
       <nav class="footer-col" aria-label="Products">
         <div class="footer-label">Products</div>
         <a href="https://maskin.io">Maskin</a>
         <a href="https://skjald.app">Skjald</a>
-        <a href="https://sindre.ai">Sindre</a>
-        <a href="https://syntheticpractitioner.com">Rask</a>
-      </nav>
-      <div class="footer-col footer-right">
-        <div class="footer-label">Elsewhere</div>
-        <a href="mailto:hej@vaerksted.ai?subject=vaerksted.ai%2F404&amp;body=How%20did%20you%20find%20us%3F%20%2F%20Hvordan%20fandt%20du%20os%3F%0A%0A" data-cta="email">hej@vaerksted.ai</a>
-        <a href="https://vaerksted.ai/bookseb" data-cta="book_call">Book a call</a>
         <a href="https://github.com/vaerksted-ai" rel="me noopener" target="_blank">GitHub</a>
+      </nav>
+      <div class="footer-col">
+        <div class="footer-label">Site</div>
         <span><span aria-current="true">EN</span> | <a href="/da/" hreflang="da" lang="da">DA</a></span>
         <span>vaerksted.ai · vaerksted.org</span>
       </div>

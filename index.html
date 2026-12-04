@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Primary -->
   <title>Værksted: AI-native products, and advice on becoming AI-native</title>
   <meta name="description" content="Værksted is an EU-registered studio building AI-native products and advising organizations on becoming AI-native. No ads. We sell software, not data.">
-  <meta name="keywords" content="AI-native products, AI consulting, privacy-first software, EU, Værksted, Maskin, Skjald, Saga, Sindre, Hugin, Rask, Copenhagen, product development, agentic software">
   <meta name="author" content="Værksted">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#07080D">
@@ -16,8 +13,6 @@
   <link rel="alternate" hreflang="en" href="https://vaerksted.ai/">
   <link rel="alternate" hreflang="da" href="https://vaerksted.ai/da/">
   <link rel="alternate" hreflang="x-default" href="https://vaerksted.ai/">
-
-  <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -25,11 +20,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="mask-icon" href="/favicon.svg" color="#E8C879">
   <link rel="manifest" href="/manifest.webmanifest">
-
-  <!-- LLM-friendly summary (llmstxt.org) -->
   <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Værksted">
   <meta property="og:title" content="Værksted: We build AI-native products, and advise organizations on becoming AI-native.">
@@ -42,642 +34,57 @@
   <meta property="og:image:alt" content="Værksted wordmark inside a gold rune ring">
   <meta property="og:locale" content="en_DK">
   <meta property="og:locale:alternate" content="da_DK">
-
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Værksted: We build AI-native products, and advise organizations on becoming AI-native.">
   <meta name="twitter:description" content="An EU-registered studio building AI-native products and advising organizations on becoming AI-native. No ads. We sell software, not data.">
   <meta name="twitter:image" content="https://vaerksted.ai/og-image.png?v=2">
   <meta name="twitter:image:alt" content="Værksted wordmark inside a gold rune ring">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
-
-  <!-- Structured data -->
+  <link rel="stylesheet" href="/assets/site.css?v=2667b372">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://vaerksted.ai/#organization",
-        "name": "Værksted",
-        "alternateName": "Vaerksted",
-        "url": "https://vaerksted.ai/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://vaerksted.ai/icon-512.png",
-          "width": 512,
-          "height": 512
-        },
-        "image": "https://vaerksted.ai/og-image.png?v=2",
-        "description": "An EU-registered studio building AI-native products and advising organizations on becoming AI-native. No ads. We sell software, not data.",
-        "email": "hej@vaerksted.ai",
-        "foundingDate": "2026",
-        "foundingLocation": {
-          "@type": "Place",
-          "name": "København, Denmark"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "København",
-          "addressCountry": "DK"
-        },
-        "knowsAbout": [
-          "AI-native software",
-          "AI-native transformation consulting",
-          "Privacy-first design",
-          "Product development",
-          "Agentic systems"
-        ],
-        "sameAs": [
-          "https://github.com/vaerksted-ai",
-          "https://vaerksted.org"
-        ],
-        "founder": [
-          {
-            "@type": "Person",
-            "name": "Sebastian Krumhausen",
-            "jobTitle": "CPO & Founder",
-            "url": "https://skrumhausen.com",
-            "sameAs": ["https://skrumhausen.com"]
-          },
-          {
-            "@type": "Person",
-            "name": "Magnus Nøddegaard Hansen",
-            "jobTitle": "Engineer"
-          }
-        ],
-        "makesOffer": [
-          { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Maskin", "url": "https://maskin.io", "applicationCategory": "DeveloperApplication" } },
-          { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Sindre", "url": "https://sindre.ai", "applicationCategory": "BusinessApplication" } }
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://vaerksted.ai/#website",
-        "url": "https://vaerksted.ai/",
-        "name": "Værksted",
-        "description": "We build AI-native products, and advise organizations on becoming AI-native.",
-        "inLanguage": "en",
-        "publisher": { "@id": "https://vaerksted.ai/#organization" }
-      }
-    ]
-  }
-  </script>
-
-  <style>
-    :root {
-      /* The void between realms */
-      --void: #07080D;
-      --panel: #0E1018;
-      --frost: #EDEFF3;
-      --mist: #8B939F;
-      --line: rgba(232, 200, 121, 0.14);      /* etched gold hairline */
-      --line-strong: rgba(232, 200, 121, 0.30);
-
-      /* Asgardian gold */
-      --gold: #E8C879;
-      --gold-deep: #B8893A;
-      --gold-metal: linear-gradient(180deg,
-        #F7E7B0 0%, #E6C56F 38%, #B8893A 52%, #EBD083 72%, #F7E7B0 100%);
-
-      /* Bifröst — the rainbow bridge Heimdal guards.
-         One hue per app; blue is the house colour (Maskin). */
-      --c-red:    #F26D6D;
-      --c-amber:  #F2A33C;
-      --c-green:  #4FD08A;
-      --c-cyan:   #38C5E0;
-      --c-blue:   #5B8DEF;
-      --c-violet: #B07CF6;
-
-      --bifrost: linear-gradient(100deg,
-        var(--c-red), var(--c-amber), var(--c-green),
-        var(--c-cyan), var(--c-blue), var(--c-violet));
-
-      --signal: var(--c-blue);
-      --signal-soft: rgba(91, 141, 239, 0.12);
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vaerksted.ai/#organization",
+      "name": "Værksted",
+      "alternateName": "Vaerksted",
+      "url": "https://vaerksted.ai/",
+      "logo": { "@type": "ImageObject", "url": "https://vaerksted.ai/icon-512.png", "width": 512, "height": 512 },
+      "image": "https://vaerksted.ai/og-image.png?v=2",
+      "description": "An EU-registered studio building AI-native products and advising organizations on becoming AI-native. No ads. We sell software, not data.",
+      "email": "hej@vaerksted.ai",
+      "foundingDate": "2026",
+      "foundingLocation": { "@type": "Place", "name": "København, Denmark" },
+      "address": { "@type": "PostalAddress", "addressLocality": "København", "addressCountry": "DK" },
+      "knowsAbout": ["AI-native software", "AI-native transformation consulting", "Privacy-first design", "Product development", "Agentic systems"],
+      "sameAs": ["https://github.com/vaerksted-ai", "https://vaerksted.org"],
+      "founder": [
+        { "@type": "Person", "name": "Sebastian Krumhausen", "jobTitle": "CPO & Founder", "url": "https://skrumhausen.com", "sameAs": ["https://skrumhausen.com"] },
+        { "@type": "Person", "name": "Magnus Nøddegaard Hansen", "jobTitle": "Engineer" }
+      ],
+      "makesOffer": [
+        { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Maskin", "url": "https://maskin.io", "applicationCategory": "DeveloperApplication", "publisher": { "@type": "Organization", "name": "Vaerksted AI", "url": "https://vaerksted.ai/" } } },
+        { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Skjald", "url": "https://skjald.app", "applicationCategory": "BusinessApplication", "publisher": { "@type": "Organization", "name": "Vaerksted AI", "url": "https://vaerksted.ai/" } } }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vaerksted.ai/#website",
+      "url": "https://vaerksted.ai/",
+      "name": "Værksted",
+      "description": "We build AI-native products, and advise organizations on becoming AI-native.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://vaerksted.ai/#organization" }
     }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      /* Asgard adrift in the cosmos */
-      background:
-        radial-gradient(ellipse 120% 80% at 50% -20%, #1A1733 0%, #0C0B1A 38%, var(--void) 72%);
-      background-attachment: fixed;
-      color: var(--frost);
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 14px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* Starfield + faint etched grid */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        url('/stars.svg') top center / cover no-repeat,
-        linear-gradient(to right, var(--line) 1px, transparent 1px) top center / 72px 72px,
-        linear-gradient(to bottom, var(--line) 1px, transparent 1px) top center / 72px 72px;
-      -webkit-mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 0%, transparent 80%);
-      mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 0%, transparent 80%);
-      opacity: 0.7;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Aurora over Asgard — gold horizon meets the Bifröst spectrum */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 32% at 50% -6%, rgba(232, 200, 121, 0.14) 0%, transparent 70%),
-        radial-gradient(circle at 14% -8%, rgba(176, 124, 246, 0.10) 0%, transparent 42%),
-        radial-gradient(circle at 40% -6%, rgba(91, 141, 239, 0.10) 0%, transparent 42%),
-        radial-gradient(circle at 66% -6%, rgba(79, 208, 138, 0.07) 0%, transparent 42%),
-        radial-gradient(circle at 90% -8%, rgba(242, 163, 60, 0.08) 0%, transparent 42%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 40px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ─── Top bar ───────────────────────────── */
-    header {
-      padding: 28px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--mist);
-    }
-    header .mark { color: var(--gold); font-weight: 500; letter-spacing: 0.08em; }
-    header .mark a { color: inherit; text-decoration: none; }
-    header .meta { display: flex; gap: 32px; align-items: center; }
-    header nav { display: flex; gap: 28px; flex-wrap: wrap; }
-    header nav a, header .lang a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
-    header nav a:hover, header .lang a:hover { color: var(--gold); }
-    header .lang { display: flex; gap: 10px; }
-    header .lang [aria-current] { color: var(--gold); }
-
-    /* ─── Eyebrow shared ────────────────────── */
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 56px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 32px;
-      height: 2px;
-      border-radius: 1px;
-      background: var(--bifrost);
-    }
-
-    /* ─── Hero ──────────────────────────────── */
-    .hero { padding: 120px 0 96px; position: relative; overflow-x: clip; }
-    .hero .eyebrow { margin-bottom: 36px; }
-    .hero > * { position: relative; z-index: 1; }
-
-    /* Bifröst observatory — a slowly turning rune ring */
-    .rune-ring {
-      position: absolute;
-      top: -150px;
-      right: -160px;
-      width: 560px;
-      height: 560px;
-      color: var(--gold);
-      opacity: 0.5;
-      z-index: 0;
-      pointer-events: none;
-      animation: spin 200s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .wordmark {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(72px, 13vw, 196px);
-      line-height: 0.9;
-      letter-spacing: -0.05em;
-      font-weight: 600;
-      margin-bottom: 20px;
-      /* Polished Asgardian gold */
-      background: var(--gold-metal);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-    .wordmark .ae {
-      background: var(--bifrost);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-
-    /* Værksted, carved in Elder Futhark */
-    .runes {
-      font-family: 'Noto Sans Runic', serif;
-      font-size: clamp(18px, 2.2vw, 28px);
-      letter-spacing: 0.5em;
-      color: var(--gold);
-      opacity: 0.75;
-      margin-bottom: 44px;
-      padding-left: 0.15em;
-    }
-
-    .tagline {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(26px, 3.4vw, 44px);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      font-weight: 400;
-      color: var(--frost);
-      max-width: 800px;
-      margin-bottom: 56px;
-    }
-
-    .blurb {
-      max-width: 600px;
-      font-size: 14px;
-      line-height: 1.75;
-      color: var(--mist);
-    }
-    .blurb em {
-      color: var(--frost);
-      font-style: normal;
-      border-bottom: 1px solid var(--gold);
-      padding-bottom: 1px;
-    }
-
-    /* ─── Principles ────────────────────────── */
-    .principles {
-      padding: 88px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .principles-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 56px 80px;
-      margin-top: 8px;
-    }
-
-    .principle {
-      display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: 20px;
-      align-items: baseline;
-    }
-
-    .principle-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 500;
-      font-size: 22px;
-      color: var(--accent, var(--signal));
-      line-height: 1;
-      letter-spacing: 0.04em;
-    }
-
-    .principle-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-
-    .principle-desc {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--mist);
-    }
-
-    /* ─── Products ──────────────────────────── */
-    .products {
-      padding: 88px 0 120px;
-      border-top: 1px solid var(--line);
-    }
-
-    .product {
-      display: grid;
-      grid-template-columns: 80px 1.1fr 2fr 140px;
-      gap: 32px;
-      padding: 56px 0;
-      border-top: 1px solid var(--line);
-      align-items: baseline;
-      transition: background 0.4s ease;
-    }
-    .product:last-child { border-bottom: 1px solid var(--line); }
-    .product:hover { background: color-mix(in srgb, var(--accent, var(--signal)) 8%, transparent); }
-
-    .product-num {
-      font-size: 11px;
-      color: var(--accent, var(--mist));
-      letter-spacing: 0.15em;
-    }
-
-    .product-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(40px, 4.6vw, 62px);
-      line-height: 1;
-      letter-spacing: -0.035em;
-      font-weight: 600;
-    }
-    .product-name a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .product-name a:hover { color: var(--accent, var(--signal)); }
-
-    .product-desc { font-size: 14px; line-height: 1.65; color: var(--frost); }
-    .product-desc .case-link { color: var(--accent, var(--signal)); text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; }
-    .product-desc .meaning {
-      font-family: 'Space Grotesk', sans-serif;
-      color: var(--accent, var(--signal));
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    .product-status {
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      text-align: right;
-      color: var(--mist);
-    }
-    .product-status.live { color: var(--accent, var(--signal)); }
-    .product-status .dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent, var(--signal));
-      margin-right: 6px;
-      vertical-align: middle;
-      box-shadow: 0 0 8px var(--accent, var(--signal));
-    }
-
-    /* ─── Builders ──────────────────────────── */
-    .builders {
-      padding: 88px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .builders-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 56px 80px;
-      margin-top: 8px;
-    }
-
-    .builder-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-    .builder-name a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 1px;
-      transition: all 0.2s ease;
-    }
-    .builder-name a:hover { color: var(--gold); border-color: var(--gold); }
-
-    .builder-bio {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--mist);
-    }
-
-    .builders-note {
-      margin-top: 48px;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--mist);
-    }
-
-    /* ─── Availability ──────────────────────── */
-    .availability {
-      padding: 88px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .availability p {
-      max-width: 640px;
-      font-size: 14px;
-      line-height: 1.75;
-      color: var(--mist);
-    }
-    .availability strong {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 500;
-      font-size: 24px;
-      letter-spacing: -0.02em;
-      color: var(--frost);
-      display: block;
-      margin-bottom: 18px;
-    }
-    .availability a {
-      color: var(--gold);
-      text-decoration: none;
-      border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 1px;
-      transition: all 0.2s ease;
-    }
-    .availability a:hover { border-color: var(--gold); }
-    .availability .availability-cta { margin-top: 18px; }
-
-    /* ─── Footer ────────────────────────────── */
-    footer {
-      padding: 64px 0 48px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 40px;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--mist);
-    }
-    footer a {
-      color: var(--frost);
-      text-decoration: none;
-      border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 2px;
-      transition: all 0.2s ease;
-    }
-    footer a:hover { color: var(--gold); border-color: var(--gold); }
-
-    .footer-mark {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 34px;
-      font-weight: 600;
-      text-transform: none;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 14px;
-      background: var(--gold-metal);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-    .footer-mark .ae {
-      background: var(--bifrost);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-
-    .footer-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: flex-start;
-    }
-    .footer-label { color: var(--gold); letter-spacing: 0.24em; }
-    .footer-right { align-items: flex-end; }
-
-    /* ─── Responsive ────────────────────────── */
-
-    /* Tablet / small laptop — ease the wider grids before they collapse */
-    @media (max-width: 1024px) {
-      .container { padding: 0 32px; }
-      .hero { padding: 96px 0 80px; }
-      .rune-ring { width: 400px; height: 400px; top: -100px; right: -120px; opacity: 0.4; }
-      .principles-grid,
-      .builders-grid { gap: 48px 56px; }
-      .product {
-        grid-template-columns: 52px minmax(0, 1fr) 120px;
-        grid-template-areas:
-          "num name   status"
-          "num desc   desc";
-        gap: 14px 28px;
-        align-items: start;
-        padding: 48px 0;
-      }
-      .product-num    { grid-area: num; }
-      .product-name   { grid-area: name; }
-      .product-desc   { grid-area: desc; }
-      .product-status { grid-area: status; }
-    }
-
-    @media (max-width: 820px) {
-      .container { padding: 0 24px; }
-      .hero { padding: 64px 0 48px; }
-      .rune-ring { width: 340px; height: 340px; top: -70px; right: -130px; opacity: 0.35; }
-      .runes { letter-spacing: 0.4em; margin-bottom: 36px; }
-      .principles { padding: 56px 0; }
-      .principles-grid { grid-template-columns: 1fr; gap: 40px; }
-      .principle { grid-template-columns: 40px 1fr; gap: 16px; }
-      .principle-name { font-size: 21px; }
-      .products { padding: 48px 0 64px; }
-      .product {
-        grid-template-columns: 1fr;
-        grid-template-areas: none;
-        gap: 14px;
-        padding: 36px 0;
-      }
-      .product > * { grid-area: auto; }
-      .product-status { text-align: left; margin-top: 8px; }
-      .builders { padding: 56px 0; }
-      .builders-grid { grid-template-columns: 1fr; gap: 40px; }
-      .builder-name { font-size: 21px; }
-      .availability { padding: 56px 0; }
-      header { flex-direction: column; align-items: flex-start; gap: 14px; }
-      header .meta { gap: 18px; flex-wrap: wrap; }
-      header nav { gap: 18px; }
-      footer {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 32px;
-        padding: 48px 0 40px;
-      }
-      .footer-right { align-items: flex-start; }
-    }
-
-    /* Small phones — keep the wordmark and runes from overflowing */
-    @media (max-width: 480px) {
-      .container { padding: 0 18px; }
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 22px 0;
-      }
-      header .meta { gap: 14px; flex-wrap: wrap; }
-      header nav { gap: 14px; }
-      .eyebrow { margin-bottom: 28px; }
-      .hero { padding: 44px 0 40px; }
-      .hero .eyebrow { margin-bottom: 24px; }
-      .wordmark { font-size: clamp(52px, 16.5vw, 96px); margin-bottom: 16px; }
-      .runes { font-size: clamp(15px, 5vw, 22px); letter-spacing: 0.32em; margin-bottom: 32px; }
-      .tagline { font-size: clamp(22px, 6.4vw, 30px); margin-bottom: 40px; }
-      .rune-ring { width: 260px; height: 260px; top: -54px; right: -108px; opacity: 0.22; }
-      .principle { grid-template-columns: 30px 1fr; gap: 14px; }
-      .principle-name { font-size: 19px; }
-      .product-name { font-size: clamp(38px, 12vw, 52px); }
-      .builder-name { font-size: 19px; }
-      .availability strong { font-size: 21px; }
-      .footer-mark { font-size: 28px; }
-    }
-
-    /* ─── Entrance ──────────────────────────── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .hero .eyebrow  { animation: fadeUp 0.6s ease-out; }
-    .wordmark       { animation: fadeUp 0.8s ease-out 0.15s both; }
-    .tagline        { animation: fadeUp 0.8s ease-out 0.35s both; }
-    .blurb          { animation: fadeUp 0.8s ease-out 0.5s both; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
-<meta name="page-type" content="home">
+  ]
+}
+</script>
+  <meta name="page-type" content="home">
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session identify reset opt_in_capturing opt_out_capturing set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_heatmaps:false,capture_dead_clicks:false,capture_exceptions:false,disable_session_recording:true,enable_recording_console_log:false,defaults:'2025-05-24',before_send:function(e){if(e&&e.properties){var m=document.querySelector('meta[name="page-type"]');e.properties.page_type=m?m.content:'other';e.properties.language=(document.documentElement.lang||'en').split('-')[0]}return e}});
@@ -690,7 +97,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <!-- header-start -->
     <header>
       <div class="mark"><a href="/">Værksted</a></div>
-      <div class="meta">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+      <div class="meta" id="site-menu">
         <nav aria-label="Main menu">
           <a href="/advisory/">Advisory</a>
           <a href="/training/">Training</a>
@@ -701,175 +109,133 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="/da/" hreflang="da" lang="da">DA</a></div>
       </div>
     </header>
+    <script>
+      (function () {
+        var r = document.documentElement, b = document.querySelector('.menu-btn'), m = document.getElementById('site-menu');
+        r.classList.add('js');
+        if (!b || !m) return;
+        function set(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+        m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); }
+        });
+        window.matchMedia('(min-width: 721px)').addEventListener('change', function () { set(false); });
+      })();
+    </script>
     <!-- header-end -->
 
-    <section class="hero">
-      <svg class="rune-ring" viewBox="0 0 520 520" fill="none" aria-hidden="true">
-        <defs>
-          <path id="runePath" d="M 260,40 A 220,220 0 1 1 259.99,40"/>
-        </defs>
-        <circle cx="260" cy="260" r="250" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-        <circle cx="260" cy="260" r="236" stroke="currentColor" stroke-width="5" stroke-dasharray="1.5 13" opacity="0.3"/>
-        <circle cx="260" cy="260" r="198" stroke="currentColor" stroke-width="1" opacity="0.35"/>
-        <circle cx="260" cy="260" r="120" stroke="currentColor" stroke-width="1" opacity="0.2"/>
-        <text font-family="'Noto Sans Runic', serif" font-size="22" letter-spacing="6" fill="currentColor" opacity="0.9">
-          <textPath href="#runePath" startOffset="0">ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛟᛞ</textPath>
-        </text>
-      </svg>
-      <div class="eyebrow">AI-native products &amp; consulting</div>
-      <h1 class="wordmark">V<span class="ae">æ</span>rksted</h1>
-      <div class="runes" aria-label="Værksted in Elder Futhark runes" title="Værksted · Elder Futhark">ᚹᚨᚱᚲᛊᛏᛖᛞ</div>
-      <p class="tagline">We build AI-native products — and help organizations become AI-native.</p>
-      <p class="blurb">
-        Værksted is Danish for <em>workshop</em>. We're an <em>EU-registered</em> company. We don't sell data, we don't run ads, and we don't design software to exploit the people who use it. We'd rather run a reasonable company and build technology that leaves people better off. The principles below are how we mean it.
-      </p>
-    </section>
-
-    <section class="principles" id="principles">
-      <div class="eyebrow">Principles</div>
-      <div class="principles-grid">
-
-        <div class="principle" style="--accent: var(--c-red)">
-          <div class="principle-num">01</div>
-          <div>
-            <h3 class="principle-name">Privacy by default</h3>
-            <p class="principle-desc">Your work is yours. We don't sell it.</p>
-          </div>
+    <main>
+      <section class="hero">
+        <svg class="rune-ring" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+          <defs>
+            <path id="runePath" d="M 260,40 A 220,220 0 1 1 259.99,40"/>
+          </defs>
+          <circle cx="260" cy="260" r="250" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+          <circle cx="260" cy="260" r="236" stroke="currentColor" stroke-width="5" stroke-dasharray="1.5 13" opacity="0.3"/>
+          <circle cx="260" cy="260" r="198" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+          <circle cx="260" cy="260" r="120" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+          <text font-family="'Noto Sans Runic', serif" font-size="22" letter-spacing="6" fill="currentColor" opacity="0.9">
+            <textPath href="#runePath" startOffset="0">ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛟᛞ</textPath>
+          </text>
+        </svg>
+        <h1 class="wordmark">V<span class="ae">æ</span>rksted</h1>
+        <div class="runes" aria-label="Værksted in Elder Futhark runes" title="Værksted · Elder Futhark">ᚹᚨᚱᚲᛊᛏᛖᛞ</div>
+        <p class="tagline">We build AI-native products and help organizations become <span class="nw">AI-native.</span></p>
+        <p class="blurb">Værksted is Danish for <em>workshop</em>. EU-registered. No ads, no data sales.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://vaerksted.ai/bookseb" data-cta="book_call">Book a call</a>
+          <a class="btn btn-ghost" href="#products">See our products</a>
         </div>
+      </section>
 
-        <div class="principle" style="--accent: var(--c-amber)">
-          <div class="principle-num">02</div>
-          <div>
-            <h3 class="principle-name">We sell software, not you</h3>
-            <p class="principle-desc">Our money comes from people buying our products, not from selling access to you. No ads, no trackers, no data brokerage.</p>
-          </div>
-        </div>
-
-        <div class="principle" style="--accent: var(--c-green)">
-          <div class="principle-num">03</div>
-          <div>
-            <h3 class="principle-name">Simplicity over surface area</h3>
-            <p class="principle-desc">One craft, done well. If a feature doesn't earn its place, it doesn't ship. We resist the feature factory.</p>
-          </div>
-        </div>
-
-        <div class="principle" style="--accent: var(--c-cyan)">
-          <div class="principle-num">04</div>
-          <div>
-            <h3 class="principle-name">Design is how it works</h3>
-            <p class="principle-desc">Looks matter. Craft matters more. The interface, the latency, the recovery from failure — every detail, or none of them.</p>
-          </div>
-        </div>
-
-        <div class="principle" style="--accent: var(--c-blue)">
-          <div class="principle-num">05</div>
-          <div>
-            <h3 class="principle-name">No addictive patterns</h3>
-            <p class="principle-desc">No infinite scrolls, no manipulated streaks, no engagement metrics dressed up as care. Tools you can put down.</p>
-          </div>
-        </div>
-
-        <div class="principle" style="--accent: var(--c-violet)">
-          <div class="principle-num">06</div>
-          <div>
-            <h3 class="principle-name">No lock-in</h3>
-            <p class="principle-desc">Your data is yours, in formats you can read. Leave whenever you want. We earn loyalty; we don't trap it.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="products">
-      <div class="eyebrow">Products</div>
-
-      <div class="product" style="--accent: var(--c-blue)">
+      <section class="products" id="products">
+        <div class="eyebrow">Products</div>
+        <div class="products-grid">
+            <article class="product" style="--accent: var(--c-blue)">
         <div class="product-num">01</div>
         <h2 class="product-name"><a href="https://maskin.io">Maskin</a></h2>
         <div class="product-desc">
           <span class="meaning">The machine.</span>
-          An open-source (Apache-2.0) workspace where people and AI agents work on the same typed objects: insights, bets, tasks and knowledge. <a class="case-link" href="/cases/maskin/">Read the case</a>
+          An open-source workspace where people and AI agents work on the same insights, bets and tasks. <a class="case-link" href="/cases/maskin/">Read the case</a>
         </div>
-        <div class="product-status">Early-stage, in active development, with a hosted version.</div>
-      </div>
+        <div class="product-status"><span class="dot"></span>Find it at <a href="https://maskin.io" data-cta="product_maskin">maskin.io</a></div>
+      </article>
 
-      <div class="product" style="--accent: var(--c-violet)">
+      <article class="product" style="--accent: var(--c-violet)">
         <div class="product-num">02</div>
-        <h2 class="product-name">Skjald</h2>
+        <h2 class="product-name"><a href="https://skjald.app">Skjald</a></h2>
         <div class="product-desc">
           <span class="meaning">The bard.</span>
-          A meeting notetaker that records, transcribes and writes up what was decided, who does what and who spoke. <a class="case-link" href="/cases/skjald/">Read the case</a>
+          A meeting notetaker. It records, transcribes and writes up what was decided, who does what and who spoke. <a class="case-link" href="/cases/skjald/">Read the case</a>
         </div>
-        <div class="product-status">Pre-release, for iPhone, iPad and Mac. Not on the App Store yet.</div>
-      </div>
-
-      <div class="product" style="--accent: var(--c-green)">
-        <div class="product-num">03</div>
-        <h2 class="product-name">Saga</h2>
-        <div class="product-desc">
-          <span class="meaning">The storyteller.</span>
-          A text editor for long-form writing — where ideas become narratives that hold together.
+        <div class="product-status"><span class="dot"></span>Find it at <a href="https://skjald.app" data-cta="product_skjald">skjald.app</a></div>
+      </article>
         </div>
-      </div>
+      </section>
 
-      <div class="product" style="--accent: var(--c-amber)">
-        <div class="product-num">04</div>
-        <h2 class="product-name"><a href="https://sindre.ai">Sindre</a></h2>
-        <div class="product-desc">
-          <span class="meaning">The smith.</span>
-          A product management agent that turns intent into shipped work.
+      <section class="principles" id="principles">
+        <div class="eyebrow">Principles</div>
+        <div class="principles-grid">
+          <div class="principle" style="--accent: var(--c-red)">
+            <h3 class="principle-name">Privacy by default</h3>
+            <p class="principle-desc">Your work is yours. We don't sell it.</p>
+          </div>
+          <div class="principle" style="--accent: var(--c-amber)">
+            <h3 class="principle-name">We sell software, not you</h3>
+            <p class="principle-desc">No ads, no data brokerage.</p>
+          </div>
+          <div class="principle" style="--accent: var(--c-green)">
+            <h3 class="principle-name">Simplicity over surface area</h3>
+            <p class="principle-desc">If a feature doesn't earn its place, it doesn't ship.</p>
+          </div>
+          <div class="principle" style="--accent: var(--c-cyan)">
+            <h3 class="principle-name">Design is how it works</h3>
+            <p class="principle-desc">The interface, the latency, the recovery from failure.</p>
+          </div>
+          <div class="principle" style="--accent: var(--c-blue)">
+            <h3 class="principle-name">No addictive patterns</h3>
+            <p class="principle-desc">No infinite scroll, no manipulated streaks.</p>
+          </div>
+          <div class="principle" style="--accent: var(--c-violet)">
+            <h3 class="principle-name">No lock-in</h3>
+            <p class="principle-desc">Your data, in formats you can read. Leave whenever you want.</p>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="product" style="--accent: var(--c-cyan)">
-        <div class="product-num">05</div>
-        <h2 class="product-name">Hugin</h2>
-        <div class="product-desc">
-          <span class="meaning">The raven.</span>
-          A shared inbox that brings every social channel into one place.
+      <section class="builders">
+        <div class="eyebrow">The builders</div>
+        <div class="builders-grid">
+          <div class="builder">
+            <h3 class="builder-name"><a href="https://skrumhausen.com">Sebastian Krumhausen</a></h3>
+            <p class="builder-bio">CPO and founder. His thesis at LEGO Future Lab became LEGO Life, now 8M+ users. Product leadership at momondo, KAYAK, TELUS and Trackunit.</p>
+          </div>
+          <div class="builder">
+            <h3 class="builder-name">Magnus Nøddegaard Hansen</h3>
+            <p class="builder-bio">Engineer and builder since 17. Designed and built Maskin's architecture from scratch.</p>
+          </div>
         </div>
-        <div class="product-status">In the forge</div>
-      </div>
+      </section>
 
-      <div class="product" style="--accent: var(--c-red)">
-        <div class="product-num">06</div>
-        <h2 class="product-name"><a href="https://syntheticpractitioner.com">Rask</a></h2>
-        <div class="product-desc">
-          <span class="meaning">The mender.</span>
+      <section class="contact" id="contact">
+        <div class="contact-panel">
+          <div>
+            <h2>Two ways we work.</h2>
+            <p>We build our own products. We also advise organizations on becoming AI-native: where AI pays off, who owns each step, how you will know it worked. Advice and plans only. We don't build or run client systems.</p>
+            <div class="contact-links">
+              <a href="/advisory/">Advisory</a>
+              <a href="/training/">Training</a>
+              <a href="/cases/">Cases</a>
+            </div>
+          </div>
+          <div class="contact-cta">
+            <a class="btn btn-primary" href="https://vaerksted.ai/bookseb" data-cta="book_call">Book a call</a>
+            <a class="mail" href="mailto:hej@vaerksted.ai?subject=vaerksted.ai%2F&amp;body=How%20did%20you%20find%20us%3F%20%2F%20Hvordan%20fandt%20du%20os%3F%0A%0A" data-cta="email">hej@vaerksted.ai</a>
+          </div>
         </div>
-        <div class="product-status">In the forge</div>
-      </div>
-
-    </section>
-
-    <section class="builders">
-      <div class="eyebrow">The builders</div>
-      <div class="builders-grid">
-
-        <div class="builder">
-          <h3 class="builder-name"><a href="https://skrumhausen.com">Sebastian Krumhausen</a></h3>
-          <p class="builder-bio">CPO, founder, investor. His master's thesis at LEGO Future Lab became LEGO Life — launched 2017, grown to 8M+ active users. Product leadership at momondo, KAYAK, TELUS, and Trackunit. Trained 250+ product managers in AI, lean, and agile.</p>
-        </div>
-
-        <div class="builder">
-          <h3 class="builder-name">Magnus Nøddegaard Hansen</h3>
-          <p class="builder-bio">Engineer and builder since 17. Designed and built Maskin's MCP-native architecture from scratch. Thinks in systems, ships in weeks.</p>
-        </div>
-
-      </div>
-      <div class="builders-note">Building together since 2020 · Copenhagen</div>
-    </section>
-
-    <section class="availability" id="contact">
-      <p>
-        <strong>Two ways we work.</strong>
-        We build our own products, and we advise organizations on becoming AI-native. That means advice and plans: where AI pays off, who owns each step, and how you will know it worked. We don't build or run systems for clients. We take on a small number of engagements at a time, so each one gets our full attention. Reach us at <a href="mailto:hej@vaerksted.ai?subject=vaerksted.ai%2F&amp;body=How%20did%20you%20find%20us%3F%20%2F%20Hvordan%20fandt%20du%20os%3F%0A%0A" data-cta="email">hej@vaerksted.ai</a>
-      </p>
-      <p class="availability-cta"><a href="https://vaerksted.ai/bookseb" data-cta="book_call">Book a call</a></p>
-      <p class="availability-cta"><a href="/advisory/">AI advisory for product and technology leaders</a></p>
-      <p class="availability-cta"><a href="/training/">AI training for product teams</a></p>
-      <p class="availability-cta"><a href="/cases/">Cases: Maskin and Skjald</a></p>
-    </section>
+      </section>
+    </main>
 
     <!-- footer-start -->
     <footer>
@@ -879,26 +245,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <div>Mesh Firm ApS, CVR 41245271, Vesterbrogade 26, 1620 København V</div>
         <div>This site counts visits and clicks on Book a call and email, using PostHog hosted in the EU. No cookies, nothing stored on your device, no recording, and we keep only your country, not your IP address.</div>
       </div>
-      <nav class="footer-col" aria-label="Work with us">
-        <div class="footer-label">Work with us</div>
-        <a href="/advisory/">Advisory</a>
-        <a href="/training/">Training</a>
-        <a href="/training/#workshops">Workshops</a>
-        <a href="/cases/">Cases</a>
-        <a href="/#contact">Contact</a>
-      </nav>
       <nav class="footer-col" aria-label="Products">
         <div class="footer-label">Products</div>
         <a href="https://maskin.io">Maskin</a>
         <a href="https://skjald.app">Skjald</a>
-        <a href="https://sindre.ai">Sindre</a>
-        <a href="https://syntheticpractitioner.com">Rask</a>
-      </nav>
-      <div class="footer-col footer-right">
-        <div class="footer-label">Elsewhere</div>
-        <a href="mailto:hej@vaerksted.ai?subject=vaerksted.ai%2F&amp;body=How%20did%20you%20find%20us%3F%20%2F%20Hvordan%20fandt%20du%20os%3F%0A%0A" data-cta="email">hej@vaerksted.ai</a>
-        <a href="https://vaerksted.ai/bookseb" data-cta="book_call">Book a call</a>
         <a href="https://github.com/vaerksted-ai" rel="me noopener" target="_blank">GitHub</a>
+      </nav>
+      <div class="footer-col">
+        <div class="footer-label">Site</div>
         <span><span aria-current="true">EN</span> | <a href="/da/" hreflang="da" lang="da">DA</a></span>
         <span>vaerksted.ai · vaerksted.org</span>
       </div>

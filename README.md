@@ -1,15 +1,15 @@
 # Værksted — static site
 
 The full deployable static site for [vaerksted.ai](https://vaerksted.ai).
-Single-page landing, no build step, no JavaScript framework.
+Static pages built from `src/` with a small Node script, no framework.
 Drop the folder on any static host and you're live.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | Landing page. Full content. |
-| `404.html` | Error page (same aesthetic). Shares the header and footer with every other page. |
+| `index.html` and other pages | Built output. Do not edit by hand, edit `src/`. |
+| `404.html` | Error page, built from `src/pages/404.html`. |
 | `favicon.svg` | Modern browser favicon (gold-rimmed medallion, the Æ in the Bifröst gradient). |
 | `favicon.ico` | Legacy fallback (16, 32, 48, 64 px embedded). |
 | `apple-touch-icon.png` | iOS home-screen icon (180×180). |
@@ -24,7 +24,7 @@ Drop the folder on any static host and you're live.
 | `sitemap.xml` | Live, indexable pages only (no 404, no redirects), absolute URLs with trailing slash, `lastmod` = date of the last material content change. Add an entry in the same PR as the page. |
 | `llms.txt` | Plain-text summary for AI assistants. List a page only once it is live. |
 | `CNAME` | Custom-domain mapping for GitHub Pages only. Delete elsewhere. Not deployed on Cloudflare. |
-| `wrangler.jsonc`, `render_brand.py`, `render_stars.py`, `README.md` | Repo tooling and docs. Not deployed (see Deployment). |
+| `src/`, `build.mjs`, `wrangler.jsonc`, `render_brand.py`, `render_stars.py`, `README.md` | Repo tooling and docs. Not deployed (see Deployment). |
 
 All assets are referenced by absolute paths (`/favicon.svg` etc.), so the site must be served from the **root** of the domain, not a subpath.
 
@@ -32,17 +32,17 @@ All assets are referenced by absolute paths (`/favicon.svg` etc.), so the site m
 
 Every PostHog event carries **page_type** and **language**. A page sets its type with `<meta name="page-type" content="...">` just above its PostHog script; language is the page's `<html lang>`. A new page needs the meta tag, or its events say `other`. Allowed types: home, hub, article, guide, documentation, landing_page, case, comparison, changelog, legal, other.
 
-## Shared header and footer
+## Source and build
 
-`index.html` and `404.html` carry the same header and footer, each between a pair of comment markers: `header-start` / `header-end` and `footer-start` / `footer-end`. Any new page copies both blocks unchanged. A link goes in only once its target is live. Check that they are identical:
+Pages are written in `src/pages/` and built to their public paths with `node build.mjs` (Node only, no install). The built HTML is committed, so the existing deploy (copy the repo) needs no build step. Edit the source, run the build, commit both.
 
-```sh
-block() { sed -n "/<!-- $2-start -->/,/<!-- $2-end -->/p" "$1" | sed -E 's/subject=[^&]*&/subject=PATH\&/; s/href="[^"]*" hreflang=/href="TWIN" hreflang=/g'; }
-for f in 404.html advisory/index.html training/index.html cases/index.html cases/maskin/index.html cases/skjald/index.html; do for m in header footer; do diff <(block index.html $m) <(block $f $m) && echo "$f $m identical"; done; done
-for f in da/ai-raadgivning/index.html da/ai-kursus/index.html; do for m in header footer; do diff <(block da/index.html $m) <(block $f $m) && echo "$f $m identical"; done; done
-```
+- `assets/site.css`: the one shared stylesheet. The build adds a content hash to its link, so a change is never cached stale.
+- `src/partials/`: head, header, footer, closing block and product rows, one file per language where the text differs. Header and footer exist once per language, so they cannot drift.
+- `src/pages/*.html`: front matter (title, description, twin page, page type, OG image, updated date) and the page body. FAQ and breadcrumb JSON-LD are generated from the visible FAQ and the `crumbs` line.
+- `sitemap.xml` is generated from the pages and their `updated` dates. A new page is in the sitemap by existing.
+- `node build.mjs --check` fails if a built file differs from its source. The build also fails on a removed product name, pre-release or App Store wording, a dash in visible text, a dead internal link or an unresolved placeholder.
 
-Add any new page to that loop. Every line must print `identical`. English pages are compared with the English home, Danish pages with the Danish home (`da/index.html`). The allowed differences are the page path in the `mailto:` subject (`vaerksted.ai/` on home, `vaerksted.ai/404` on the 404 page, the page's own path elsewhere) and the target of the EN | DA switch (the page's twin); the `sed` masks both.
+Three page templates: service (advisory, training), case (Maskin, Skjald) and hub (cases), plus home and 404. EN and DA use the same block list.
 
 ## Deployment
 
@@ -50,7 +50,7 @@ Add any new page to that loop. Every line must print `identical`. English pages 
 
 1. Push this folder to a new GitHub repo.
 2. Cloudflare Dashboard → Workers & Pages → Create → connect the repo.
-3. Build command: `mkdir -p dist && tar --exclude=./dist --exclude=./.git --exclude=./README.md --exclude=./wrangler.jsonc --exclude=./render_brand.py --exclude=./render_stars.py --exclude=./CNAME --exclude=./.gitignore --exclude=./brand/README.md -c . | tar -x -C dist`. Build output: `dist`. This keeps the repo files out of the public site. Pages has no ignore file, so the setting lives in the dashboard and applies to every branch.
+3. Build command: `mkdir -p dist && tar --exclude=./dist --exclude=./.git --exclude=./README.md --exclude=./wrangler.jsonc --exclude=./render_brand.py --exclude=./render_stars.py --exclude=./src --exclude=./build.mjs --exclude=./CNAME --exclude=./.gitignore --exclude=./brand/README.md -c . | tar -x -C dist`. Build output: `dist`. This keeps the repo files out of the public site. Pages has no ignore file, so the setting lives in the dashboard and applies to every branch.
 4. Custom domains tab → add `vaerksted.ai` and `www.vaerksted.ai`.
 5. Cloudflare auto-provisions SSL. Done.
 
