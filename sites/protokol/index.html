@@ -284,6 +284,11 @@ footer a { color: inherit; }
   .tag { text-align:left; }
 }
 </style>
+<meta name="page-type" content="waitlist">
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session identify reset opt_in_capturing opt_out_capturing set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_heatmaps:false,capture_dead_clicks:false,capture_exceptions:false,disable_session_recording:true,enable_recording_console_log:false,defaults:'2025-05-24',before_send:function(e){if(e&&e.properties){var m=document.querySelector('meta[name="page-type"]');e.properties.page_type=m?m.content:'other';e.properties.language=(document.documentElement.lang||'en').split('-')[0]}return e}});
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -423,6 +428,7 @@ footer a { color: inherit; }
 
   <footer data-section="footer">
     <div class="row"><span>Mesh Firm ApS, CVR 41245271, Vesterbrogade 26, 1620 København V.</span><span>Contact: <a href="mailto:hej@vaerksted.ai">hej@vaerksted.ai</a></span></div>
+    <div class="row"><span>This page counts visits and waitlist sign-ups, using PostHog hosted in the EU. No cookies, nothing stored on your device, no recording, and we keep only your country, not your IP address. Your email is never sent to PostHog.</span></div>
     <div class="row"><span>&copy; 2026 Vaerksted</span><a href="https://maskin.io/privacy/">Privacy</a></div>
   </footer>
 </div>
@@ -461,7 +467,7 @@ footer a { color: inherit; }
     })
       .then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok && d.ok === true, error: d.error })))
       .then((res) => {
-        if (res.ok) { f.hidden = true; var d = document.getElementById('done'); d.hidden = false; d.setAttribute('tabindex', '-1'); d.focus(); return; }
+        if (res.ok) { try { if (window.posthog) posthog.capture('signup_form_submitted', { product: 'protokol', src: f.source.value }, { send_instantly: true }); } catch (e) {} f.hidden = true; var d = document.getElementById('done'); d.hidden = false; d.setAttribute('tabindex', '-1'); d.focus(); return; }
         say(apiErr[res.error] || f.getAttribute('data-msg-fail'), 'error'); btn.disabled = false; btn.textContent = label; resetBot();
       })
       .catch(() => { say(f.getAttribute('data-msg-fail'), 'error'); btn.disabled = false; btn.textContent = label; resetBot(); });
