@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision log for AI chats | Vaerksted</title>
+<meta name="description" content="Notice decisions in chats, rate how much they matter, and find the reason later. Join the waitlist and help test the price.">
+<!-- Test page: keep out of search until the demand test has a verdict. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg:#ffffff; --surface:#f5f6f8; --ink:#14171c; --muted:#4b5563; --rule:#d8dce3; --accent:#1d4ed8; --accent-ink:#ffffff;
+    --red:#c0262d; --amber:#a15c00; --green:#1b7a3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1218; --surface:#171b23; --ink:#eef0f4; --muted:#aab2bf; --rule:#2a303b; --accent:#7aa2ff; --accent-ink:#0b1020;
+      --red:#ff7a80; --amber:#f0b04a; --green:#58d08a; }
+  }
+  * { box-sizing:border-box; }
+  html { background:var(--bg); }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 1.25rem; }
+  header.top { padding:1rem 0; color:var(--muted); font-size:.95rem; }
+  h1 { font-size:clamp(2rem,6vw,3rem); line-height:1.1; margin:1.5rem 0 1rem; letter-spacing:-.02em; }
+  h2 { font-size:1.35rem; margin:0 0 .75rem; }
+  p { margin:0 0 1rem; }
+  .problem { font-size:1.2rem; }
+  .muted { color:var(--muted); }
+  section { padding:2rem 0; border-top:1px solid var(--rule); }
+  .hero { padding-bottom:2.25rem; border-top:0; }
+  .btn { display:inline-block; background:var(--accent); color:var(--accent-ink); border:0; border-radius:10px; padding:.85rem 1.4rem; font:inherit; font-weight:600; text-decoration:none; cursor:pointer; }
+  .btn:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  ol.steps { list-style:none; padding:0; margin:0; display:grid; gap:1rem; }
+  ol.steps li { background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:1rem 1.1rem; }
+  ol.steps strong { display:block; margin-bottom:.15rem; }
+  .light { display:grid; gap:.6rem; margin:1rem 0; padding:0; list-style:none; }
+  .light li { display:flex; gap:.7rem; align-items:flex-start; }
+  .dot { flex:none; width:1.1rem; height:1.1rem; border-radius:50%; margin-top:.35rem; }
+  .dot.red { background:var(--red); } .dot.amber { background:var(--amber); } .dot.green { background:var(--green); }
+  ul.factors { padding-left:1.2rem; margin:.5rem 0 1rem; }
+  .versions { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+  .card { background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:1.1rem; }
+  .card h3 { margin:0 0 .15rem; font-size:1.1rem; }
+  .price { font-weight:700; margin:0 0 .5rem; }
+  .card p:last-child { margin-bottom:0; font-size:.95rem; color:var(--muted); }
+  form { background:var(--surface); border:1px solid var(--rule); border-radius:14px; padding:1.25rem; display:grid; gap:1rem; }
+  label.field, legend { font-weight:600; display:block; margin-bottom:.35rem; }
+  input[type=email] { width:100%; font:inherit; padding:.75rem .85rem; border-radius:10px; border:1px solid var(--rule); background:var(--bg); color:var(--ink); }
+  fieldset { border:0; margin:0; padding:0; }
+  .opts { display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; }
+  .opts label { display:flex; gap:.4rem; align-items:center; font-weight:400; }
+  .opt { font-weight:400; color:var(--muted); }
+  label.consent { display:flex; gap:.6rem; align-items:flex-start; font-weight:400; font-size:.95rem; }
+  label.consent input { margin-top:.3rem; flex:none; }
+  .hp { position:absolute; left:-9999px; height:0; overflow:hidden; }
+  .small { font-size:.9rem; color:var(--muted); }
+  #msg { display:none; font-weight:600; }
+  details { border-top:1px solid var(--rule); padding:.8rem 0; }
+  details:last-of-type { border-bottom:1px solid var(--rule); }
+  summary { cursor:pointer; font-weight:600; }
+  details p { margin:.6rem 0 0; }
+  footer { padding:2rem 0 3rem; border-top:1px solid var(--rule); color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">Decision log &middot; a Vaerksted product, in testing</header>
+
+  <main>
+    <section class="hero" id="top">
+      <h1>Catch decisions before they disappear</h1>
+      <p class="problem">Decisions slip into chats, and later you ask, &ldquo;Why did we do this again?&rdquo;</p>
+      <p>Without a record, you retrace old chats to find the reason, or never notice that the model made the call.</p>
+      <p>In a busy week, you&rsquo;ll spot decisions as they happen and have a searchable record to return to.</p>
+      <p><a class="btn" href="#waitlist">Join the waitlist</a></p>
+      <p class="small">Help the Vaerksted team test the idea and the price.</p>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How it&rsquo;s planned to work</h2>
+      <ol class="steps">
+        <li><strong>Notice</strong>The planned app will help you spot a decision you or a model makes in a chat.</li>
+        <li><strong>Rate</strong>Give it a red, amber or green rating based on how much it matters.</li>
+        <li><strong>Find later</strong>Search your log when you need to remember what was decided and why.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="light">
+      <h2 id="light">The traffic light</h2>
+      <p>The traffic light will help you judge how much a decision matters. It looks at:</p>
+      <ul class="factors">
+        <li>Risk</li>
+        <li>Money involved</li>
+        <li>People affected</li>
+        <li>Impact now and later</li>
+        <li>Whether it can be undone</li>
+        <li>Whether it was checked with others or backed by evidence</li>
+      </ul>
+      <ul class="light">
+        <li><span class="dot red" aria-hidden="true"></span><span><strong>Red.</strong> High stakes or hard to undo.</span></li>
+        <li><span class="dot amber" aria-hidden="true"></span><span><strong>Amber.</strong> Worth a closer look.</span></li>
+        <li><span class="dot green" aria-hidden="true"></span><span><strong>Green.</strong> Lower stakes and easy to change.</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="versions">
+      <h2 id="versions">What it&rsquo;s planned to cost</h2>
+      <div class="versions">
+        <div class="card">
+          <h3>Free</h3>
+          <p class="price">Free</p>
+          <p>Planned to run on your computer and save plain text files in a folder you choose.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud</h3>
+          <p class="price">From 29 DKK a month</p>
+          <p>Test price, not final. Planned: works with web tools like ChatGPT, keeps your files in your own storage or Vaerksted&rsquo;s cloud, and adds a log that can&rsquo;t be quietly edited later.</p>
+        </div>
+        <div class="card">
+          <h3>Teams</h3>
+          <p class="price">Price later</p>
+          <p>A planned version with sharing and permissions for teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="waitlist-h" id="waitlist">
+      <h2 id="waitlist-h">Join the waitlist</h2>
+      <p>This isn&rsquo;t built yet. The Vaerksted team is checking whether it&rsquo;s worth building. If it is, you hear first.</p>
+      <form id="wl" method="post" action="" data-endpoint="https://maskin.io/capture/decision-log-waitlist" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="source" id="src" value="direct">
+        <input type="hidden" name="consent_version" value="decision-log-v1">
+        <div>
+          <label class="field" for="email">Your email</label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        </div>
+        <fieldset>
+          <legend>Would 29 DKK a month feel fair for Cloud? <span class="opt">(optional)</span></legend>
+          <div class="opts">
+            <label><input type="radio" name="price_view" value="too_high"> Too high</label>
+            <label><input type="radio" name="price_view" value="about_right"> About right</label>
+            <label><input type="radio" name="price_view" value="too_low"> Too low</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Which AI tool do you use most? <span class="opt">(optional)</span></legend>
+          <div class="opts">
+            <label><input type="radio" name="ai_tool" value="claude"> Claude</label>
+            <label><input type="radio" name="ai_tool" value="chatgpt"> ChatGPT</label>
+            <label><input type="radio" name="ai_tool" value="cursor"> Cursor</label>
+            <label><input type="radio" name="ai_tool" value="other"> Other</label>
+          </div>
+        </fieldset>
+        <div>
+          <label class="consent"><input type="checkbox" name="consent" value="true" required> I agree that the Vaerksted team may email me when Decision log opens and to ask a couple of questions about the idea and the price. I can unsubscribe at any time.</label>
+        </div>
+        <!-- Bot check: Cloudflare Turnstile widget (site key is public by design, widget maskin-io-marketplace). It adds its own cf-turnstile-response field, which the script sends as turnstile_token. -->
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAE7u04BI31PIQGYS"></div>
+        <div><button class="btn" type="submit">Join the waitlist</button></div>
+        <p class="small" style="margin:0">We store your email, your two optional answers, where you came from, the sign-up time and the wording you agreed to, in our email tool (Resend). A bot check from Cloudflare runs on this form. <a href="https://maskin.io/privacy/" style="color:inherit">Privacy</a></p>
+        <p id="msg" role="status"></p>
+      </form>
+      <p class="small" style="margin-top:1rem">This is a record you keep. It isn&rsquo;t legal advice and it doesn&rsquo;t make anyone compliant with anything.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <details><summary>Will it work with ChatGPT?</summary><p>That&rsquo;s planned for the Cloud version. The product isn&rsquo;t built yet, so this may change.</p></details>
+      <details><summary>Where will my files be?</summary><p>The planned Free version saves plain text files in a folder on your computer. With Cloud, you can choose your own storage or Vaerksted&rsquo;s cloud.</p></details>
+      <details><summary>What will it cost?</summary><p>Cloud is being tested at 29 DKK a month. That price isn&rsquo;t final. Free is planned to stay free, and Teams pricing will come later.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Vaerksted &middot; <a href="https://maskin.io/privacy/" style="color:inherit">Privacy</a>
+  </footer>
+</div>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+(() => {
+  var f = document.getElementById('wl'), msg = document.getElementById('msg'), btn = f.querySelector('button[type=submit]');
+  try {
+    var p = new URLSearchParams(location.search).get('src');
+    if (p) document.getElementById('src').value = p.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'direct';
+  } catch (e) {}
+  function say(text) { msg.style.display = 'block'; msg.textContent = text; }
+  var errors = {
+    invalid_email: 'Please enter a valid email address.',
+    consent_required: 'Please tick the box to join the waitlist.',
+    turnstile_failed: 'The bot check did not pass. Please try again.'
+  };
+  function picked(name) { var el = f.querySelector('input[name=' + name + ']:checked'); return el ? el.value : ''; }
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    var email = f.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say(errors.invalid_email); return; }
+    if (!f.consent.checked) { say(errors.consent_required); return; }
+    if (f.company.value) { return; }
+    var tok = f.querySelector('[name=cf-turnstile-response]');
+    if (!tok || !tok.value) { say('Please wait a moment for the bot check to finish, then try again.'); return; }
+    var payload = {
+      email: email,
+      price_view: picked('price_view'),
+      ai_tool: picked('ai_tool'),
+      source: f.source.value,
+      consent: true,
+      consent_version: f.consent_version.value,
+      turnstile_token: tok.value
+    };
+    btn.disabled = true;
+    fetch(f.getAttribute('data-endpoint'), { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'application/json' } })
+      .then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok && d.ok === true, error: d.error })))
+      .then((res) => {
+        if (res.ok) { say('You’re on the waitlist. The Vaerksted team will be in touch when there’s news.'); f.reset(); }
+        else { say(errors[res.error] || 'Something went wrong. Please try again in a minute.'); }
+      })
+      .catch(() => { say('Something went wrong. Please try again in a minute.'); })
+      .then(() => { btn.disabled = false; if (window.turnstile) { try { window.turnstile.reset(); } catch (e) {} } });
+  });
+})();
+</script>
+</body>
+</html>
