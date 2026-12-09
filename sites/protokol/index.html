@@ -6,9 +6,13 @@
 <title>Protokol: a log of decisions | Vaerksted</title>
 <meta name="description" content="A record of the decisions your AI helps make. Join the Protokol waitlist.">
 <link rel="canonical" href="https://protokol.vaerksted.ai/">
+<link rel="alternate" hreflang="en" href="https://protokol.vaerksted.ai/">
+<link rel="alternate" hreflang="da" href="https://protokol.vaerksted.ai/da/">
+<link rel="alternate" hreflang="x-default" href="https://protokol.vaerksted.ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Protokol">
 <meta property="og:locale" content="en">
+<meta property="og:locale:alternate" content="da_DK">
 <meta property="og:url" content="https://protokol.vaerksted.ai/">
 <meta property="og:title" content="Protokol: a record of the decisions your AI helps make">
 <meta property="og:description" content="Protokol keeps a record of who decided, what the decision was based on and who reviewed it. Join the waitlist.">
@@ -591,6 +595,13 @@ footer { margin-top: var(--s4); padding-top: var(--s5); }
   .tabpanel { gap: var(--s3); }
   .steps li { padding: var(--s3) var(--s4) var(--s4); }
 }
+/* language switch (new, see spec) */
+.top-r { display:flex; align-items:center; gap:var(--s3); }
+.lang { display:inline-flex; border:1px solid var(--rule); border-radius:var(--radius-pill); padding:2px; font-size:.85rem; }
+.lang a { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:32px; padding:0 var(--s3); border-radius:var(--radius-pill); color:var(--muted); text-decoration:none; }
+.lang a:hover { color:var(--ink); }
+.lang a[aria-current] { background:var(--accent); color:var(--accent-ink); }
+@media (max-width: 480px) { .top-r { width:100%; justify-content:space-between; } .tag { text-align:left; } }
 </style>
 <script>document.documentElement.className+=" js"</script>
 <meta name="page-type" content="waitlist">
@@ -603,7 +614,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
 <div class="wrap">
   <header class="top" data-section="header">
     <a class="brand" href="#top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32H0z M16 9a7 7 0 1 0 0 14a7 7 0 1 0 0-14z"/></svg><span>Protokol</span></a>
-    <span class="tag">A log of decisions. A Vaerksted product.</span>
+    <div class="top-r"><span class="tag">A log of decisions. A Vaerksted product.</span><nav class="lang" aria-label="Language"><a href="https://protokol.vaerksted.ai/" hreflang="en" lang="en" aria-current="true" title="English">EN</a><a href="https://protokol.vaerksted.ai/da/" hreflang="da" lang="da" title="Dansk">DA</a></nav></div>
   </header>
 
   <main id="top">
