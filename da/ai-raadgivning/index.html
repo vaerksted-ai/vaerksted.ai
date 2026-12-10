@@ -7,7 +7,8 @@
   <meta name="description" content="AI-rådgivning (ikke AI-konsulent): kortlæg, hvor AI betaler sig, og få en plan med ejere og mål. Planlægning til 105.000 kr. Book et opkald.">
   <meta name="author" content="Værksted">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <meta name="theme-color" content="#07080D">
+  <meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
   <meta name="format-detection" content="telephone=no">
   <link rel="canonical" href="https://vaerksted.ai/da/ai-raadgivning/">
   <link rel="alternate" hreflang="en" href="https://vaerksted.ai/advisory/">
@@ -18,7 +19,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="mask-icon" href="/favicon.svg" color="#E8C879">
+  <link rel="mask-icon" href="/favicon.svg" color="#0b57c4">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
 
@@ -42,8 +43,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=2667b372">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css?v=8f61741c">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -153,30 +154,46 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <!-- header-start -->
     <header>
       <div class="mark"><a href="/da/">Værksted</a></div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+      <div class="header-cta"><a class="btn btn-primary btn-sm" href="https://vaerksted.ai/bookseb" data-cta="book_call">Book et opkald</a></div>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
       <div class="meta" id="site-menu">
         <nav aria-label="Hovedmenu">
-          <a href="/da/ai-raadgivning/">AI-rådgivning</a>
-          <a href="/da/ai-kursus/">AI-kursus</a>
-          <a href="/da/ai-kursus/#workshops">Workshops</a>
-          <a href="/cases/" lang="en">Cases (English)</a>
-          <a href="/da/#contact">Kontakt</a>
+          <div class="nav-item">
+            <a class="nav-trigger" href="/da/#tools" aria-haspopup="true" aria-expanded="false" aria-controls="products-menu">
+              <span>Produkter</span>
+              <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg>
+            </a>
+            <div class="menu-panel" id="products-menu">
+              <a href="https://maskin.io"><span class="pname">Maskin</span><span class="pjob">Arbejdsrum, hvor mennesker og AI-agenter arbejder sammen.</span></a>
+              <a href="https://skjald.app"><span class="pname">Skjald</span><span class="pjob">Mødenoter, samlet for jer</span></a>
+<a href="https://protokol.vaerksted.ai/?src=home"><span class="pname">Protokol <span class="badge">Under test</span></span><span class="pjob">Registrér og find beslutninger</span></a>
+            </div>
+          </div>
+          <a href="/da/ai-raadgivning/">Rådgivere</a>
+          <a href="/da/#team">Om os</a>
         </nav>
         <div class="lang" role="group" aria-label="Sprog"><a href="/advisory/" hreflang="en" lang="en">EN</a><span aria-current="true">DA</span></div>
       </div>
     </header>
     <script>
       (function () {
-        var r = document.documentElement, b = document.querySelector('.menu-btn'), m = document.getElementById('site-menu');
+        var r = document.documentElement, b = document.querySelector('.menu-btn'), m = document.getElementById('site-menu'), t = document.querySelector('.nav-trigger');
         r.classList.add('js');
         if (!b || !m) return;
-        function set(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-        b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
-        m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); }
+        function setMenu(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        function setProducts(open) { if (t) t.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        b.addEventListener('click', function () { setMenu(b.getAttribute('aria-expanded') !== 'true'); });
+        if (t) t.addEventListener('click', function (e) { e.preventDefault(); setProducts(t.getAttribute('aria-expanded') !== 'true'); });
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.nav-item')) setProducts(false);
+          if (e.target.closest('#site-menu a:not(.nav-trigger)')) setMenu(false);
         });
-        window.matchMedia('(min-width: 721px)').addEventListener('change', function () { set(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          if (t && t.getAttribute('aria-expanded') === 'true') { setProducts(false); t.focus(); }
+          else if (b.getAttribute('aria-expanded') === 'true') { setMenu(false); b.focus(); }
+        });
+        window.matchMedia('(min-width: 721px)').addEventListener('change', function () { setMenu(false); });
       })();
     </script>
     <!-- header-end -->
@@ -304,7 +321,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <!-- footer-start -->
     <footer>
       <div class="footer-brand">
-        <div class="footer-mark">V<span class="ae">æ</span>rksted</div>
+        <div class="footer-mark"><svg class="rune" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 1v18M3 1l7 5.5L3 12"/></svg>Værksted</div>
         <div>© MMXXVI · Alle rettigheder forbeholdes</div>
         <div>Mesh Firm ApS, CVR 41245271, Vesterbrogade 26, 1620 København V</div>
         <div>Dette site tæller besøg og klik på Book et opkald og e-mail med PostHog, hostet i EU. Ingen cookies, intet gemt på din enhed, ingen optagelse, og vi gemmer kun dit land, ikke din IP-adresse.</div>
@@ -313,7 +330,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <div class="footer-label">Produkter</div>
         <a href="https://maskin.io">Maskin</a>
         <a href="https://skjald.app">Skjald</a>
+<a href="https://protokol.vaerksted.ai/?src=home">Protokol</a>
         <a href="https://github.com/vaerksted-ai" rel="me noopener" target="_blank">GitHub</a>
+      </nav>
+      <nav class="footer-col" aria-label="Virksomhed">
+        <div class="footer-label">Virksomhed</div>
+        <a href="/da/ai-raadgivning/">Rådgivere</a>
+        <a href="/da/ai-kursus/">Kurser</a>
+        <a href="/da/ai-kursus/#workshops">Workshops</a>
+        <a href="/cases/" lang="en">Cases (English)</a>
+        <a href="/da/#team">Om os</a>
       </nav>
       <div class="footer-col">
         <div class="footer-label">Side</div>

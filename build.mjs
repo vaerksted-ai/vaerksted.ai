@@ -17,7 +17,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://vaerksted.ai';
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-const FONTS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
+// Protokol shows in the nav, the tools row and the footer only while this is true. One switch, one commit.
+const PROTOKOL_LIVE = true;
 const REMOVED = /\b(saga|hugin|rask|sindre|syntheticpractitioner)\b/i;
 const BANNED = /pre-release|pre‑release|app store|på et tidligt stadie|før udgivelse|early-stage|in the forge|i smedjen/i;
 
@@ -83,7 +85,7 @@ function render(file) {
     OGTYPE: fm.ogtype || 'website', OGTITLE: escAttr(fm.ogtitle || fm.title), OGDESCRIPTION: escAttr(fm.ogdescription || fm.description),
     OGURL: isError ? '' : `  <meta property="og:url" content="${SITE}${url}">\n`, OGIMAGE: image, OGALT: escAttr(fm.ogalt || (lang === 'da' ? 'Værksted-ordmærke i en gylden runering' : 'Værksted wordmark inside a gold rune ring')),
     OGLOCALE: lang === 'da' ? 'da_DK' : 'en_DK', OGLOCALE_ALT: lang === 'da' ? 'en_DK' : 'da_DK',
-    FONTS: FONTS + (fm.runes === 'true' ? '&family=Noto+Sans+Runic' : '') + '&display=swap',
+    FONTS: FONTS,
     CSSHASH: cssHash, JSONLD: jsonld.join('\n'), PAGETYPE: fm.type || 'other',
     PATH: mailPath, TWIN: twin,
     BACK: fm.back === 'cases' ? '<p class="back"><a class="textlink" href="/cases/">' + (lang === 'da' ? 'Tilbage til cases' : 'Back to cases') + '</a></p>' : '',
@@ -93,7 +95,8 @@ function render(file) {
     '{{> head}}', '<body>', '  <div class="container">', '', '{{> header}}', '', '    <main>', indented, '    </main>', '',
     '{{> footer}}', '', '  </div>', '</body>', '</html>', '',
   ].join('\n');
-  return { out: fm.out, html: include(html, lang, vars), url, updated: fm.updated, sitemap: !isError };
+  const built = include(html, lang, vars).replace(/[ \t]*<!--protokol-->([\s\S]*?)<!--\/protokol-->/g, (_, inner) => PROTOKOL_LIVE ? inner : '');
+  return { out: fm.out, html: built, url, updated: fm.updated, sitemap: !isError };
 }
 
 const pages = readdirSync(join(ROOT, 'src/pages')).filter((f) => f.endsWith('.html')).sort().map(render);
