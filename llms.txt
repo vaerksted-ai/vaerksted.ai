@@ -27,7 +27,7 @@ Værksted sells single AI tools that fit your stack, and experts who help you us
 
 ## The builders
 
-- [Sebastian Krumhausen](https://skrumhausen.com): CPO, founder, investor. His master's thesis at LEGO Future Lab became LEGO Life (launched 2017, 8M+ active users). Former Product Director at Trackunit, where he launched IrisX, Trackunit's AI-native platform (his own wording). Product leadership at momondo, KAYAK and TELUS. Trained 250+ product managers in AI, lean, and agile.
+- [Sebastian Krumhausen](https://skrumhausen.com): CPO, founder, investor. His master's thesis at LEGO Future Lab became LEGO Life (launched 2017, 8M+ active users). Former Product Director at Trackunit, where he launched IrisX, Trackunit's AI-native platform. Product leadership at momondo, KAYAK and TELUS. Trained 250+ product managers in AI, lean, and agile.
 - Magnus Nøddegaard Hansen: Engineer and builder since 17. Designed and built Maskin's architecture from scratch.
 
 ## Advice
