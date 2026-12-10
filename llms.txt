@@ -23,7 +23,7 @@ Værksted sells single AI tools that fit your stack, and experts who help you us
 
 - [Maskin](https://maskin.io): An open-source workspace where people and AI agents work on the same insights, bets and tasks.
 - [Skjald](https://skjald.app): A meeting notetaker that records, transcribes and writes up what was decided, who does what and who spoke.
-- [Protokol](https://protokol.vaerksted.ai): In testing, waitlist open. A log of decisions made by you or an AI model: notice a decision, rate it red, amber or green, find it later.
+- [Protokol](https://protokol.vaerksted.ai): In testing, waitlist open. A record of the decisions your AI helps make: who decided, what it was based on, who reviewed it. Rated red, amber or green.
 
 ## The builders
 
