@@ -1,30 +1,46 @@
     <!-- header-start -->
     <header>
       <div class="mark"><a href="/">Værksted</a></div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+      <div class="header-cta"><a class="btn btn-primary btn-sm" href="https://vaerksted.ai/bookseb" data-cta="book_call">Book a call</a></div>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
       <div class="meta" id="site-menu">
         <nav aria-label="Main menu">
-          <a href="/advisory/">Advisory</a>
-          <a href="/training/">Training</a>
-          <a href="/training/#workshops">Workshops</a>
-          <a href="/cases/">Cases</a>
-          <a href="/#contact">Contact</a>
+          <div class="nav-item">
+            <a class="nav-trigger" href="/#tools" aria-haspopup="true" aria-expanded="false" aria-controls="products-menu">
+              <span>Products</span>
+              <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg>
+            </a>
+            <div class="menu-panel" id="products-menu">
+              <a href="https://maskin.io"><span class="pname">Maskin</span><span class="pjob">Workspace where people and AI agents work together.</span></a>
+              <a href="https://skjald.app"><span class="pname">Skjald</span><span class="pjob">Meeting notes, written up for you</span></a>
+              <!--protokol--><a href="https://protokol.vaerksted.ai/?src=home"><span class="pname">Protokol <span class="badge">In testing</span></span><span class="pjob">Log and find team decisions</span></a><!--/protokol-->
+            </div>
+          </div>
+          <a href="/advisory/">Advisors</a>
+          <a href="/#team">About</a>
         </nav>
         <div class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="{{TWIN}}" hreflang="da" lang="da">DA</a></div>
       </div>
     </header>
     <script>
       (function () {
-        var r = document.documentElement, b = document.querySelector('.menu-btn'), m = document.getElementById('site-menu');
+        var r = document.documentElement, b = document.querySelector('.menu-btn'), m = document.getElementById('site-menu'), t = document.querySelector('.nav-trigger');
         r.classList.add('js');
         if (!b || !m) return;
-        function set(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-        b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
-        m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); }
+        function setMenu(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        function setProducts(open) { if (t) t.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        b.addEventListener('click', function () { setMenu(b.getAttribute('aria-expanded') !== 'true'); });
+        if (t) t.addEventListener('click', function (e) { e.preventDefault(); setProducts(t.getAttribute('aria-expanded') !== 'true'); });
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.nav-item')) setProducts(false);
+          if (e.target.closest('#site-menu a:not(.nav-trigger)')) setMenu(false);
         });
-        window.matchMedia('(min-width: 721px)').addEventListener('change', function () { set(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          if (t && t.getAttribute('aria-expanded') === 'true') { setProducts(false); t.focus(); }
+          else if (b.getAttribute('aria-expanded') === 'true') { setMenu(false); b.focus(); }
+        });
+        window.matchMedia('(min-width: 721px)').addEventListener('change', function () { setMenu(false); });
       })();
     </script>
     <!-- header-end -->

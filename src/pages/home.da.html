@@ -1,15 +1,14 @@
 ---
 out: da/index.html
 lang: da
-title: Værksted: AI-native produkter og rådgivning om at blive AI-native
-description: Værksted er et EU-registreret studio, der bygger AI-native produkter og rådgiver organisationer om at blive AI-native. Ingen reklamer. Vi sælger software, ikke data.
-ogtitle: Værksted: Vi bygger AI-native produkter og rådgiver organisationer om at blive AI-native.
-ogdescription: Et EU-registreret studio, der bygger AI-native produkter og rådgiver organisationer om at blive AI-native. Ingen reklamer. Vi sælger software, ikke data.
+title: Værksted | AI-værktøjer og rådgivning til virksomheder
+description: AI-værktøjer, der passer til jeres setup, rådgivning og træning samt en person, I kan tale med.
+ogtitle: Værksted | AI-værktøjer og ekspertrådgivning
+ogdescription: AI-værktøjer, der passer til jeres setup, rådgivning og træning samt en person, I kan tale med.
 twin: /
 pair: true
 type: home
-runes: true
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 <script type="application/ld+json">
 {
@@ -53,89 +52,104 @@ updated: 2026-12-07
 </script>
 
 <section class="hero">
-  <svg class="rune-ring" viewBox="0 0 520 520" fill="none" aria-hidden="true">
-    <defs>
-      <path id="runePath" d="M 260,40 A 220,220 0 1 1 259.99,40"/>
-    </defs>
-    <circle cx="260" cy="260" r="250" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-    <circle cx="260" cy="260" r="236" stroke="currentColor" stroke-width="5" stroke-dasharray="1.5 13" opacity="0.3"/>
-    <circle cx="260" cy="260" r="198" stroke="currentColor" stroke-width="1" opacity="0.35"/>
-    <circle cx="260" cy="260" r="120" stroke="currentColor" stroke-width="1" opacity="0.2"/>
-    <text font-family="'Noto Sans Runic', serif" font-size="22" letter-spacing="6" fill="currentColor" opacity="0.9">
-      <textPath href="#runePath" startOffset="0">ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛟᛞ</textPath>
-    </text>
-  </svg>
-  <h1 class="wordmark">V<span class="ae">æ</span>rksted</h1>
-  <div class="runes" aria-label="Værksted skrevet med Elder Futhark-runer" title="Værksted · Elder Futhark">ᚹᚨᚱᚲᛊᛏᛖᛞ</div>
-  <p class="tagline">Vi bygger AI-native produkter og hjælper organisationer med at blive <span class="nw">AI-native.</span></p>
-  <p class="blurb">Værksted betyder <em>workshop</em> på engelsk. EU-registreret. Ingen reklamer, intet datasalg.</p>
+  <h1>Enkeltstående AI-værktøjer, der passer ind i jeres setup. Eksperter, der hjælper jer med at bruge dem.</h1>
+  <p class="sub">Til ejere og ledere, der vil have AI til at ændre, hvordan virksomheden arbejder.</p>
   <div class="actions">
     <a class="btn btn-primary" href="https://vaerksted.ai/bookseb" data-cta="book_call">Book et opkald</a>
-    <a class="btn btn-ghost" href="#products">Se vores produkter</a>
+    <a class="btn btn-ghost" href="#tools">Se værktøjerne</a>
   </div>
 </section>
 
-<section class="products" id="products">
-  <div class="eyebrow">Produkter</div>
-  <div class="products-grid">
-{{> products}}
+<section class="tools" id="tools" aria-labelledby="tools-h">
+  <h2 class="section-title" id="tools-h">AI-værktøjer</h2>
+  <div class="tool-grid">
+    <article class="tool">
+      <div class="tool-head"><span class="tile" aria-hidden="true">M</span><h3><a href="https://maskin.io">Maskin</a></h3></div>
+      <p>Open source-arbejdsrum, hvor mennesker og AI-agenter arbejder med de samme indsigter, bets og opgaver. Til små produkt- og techteams, der bruger AI-agenter. <a class="inline" href="/cases/maskin/">Læs casen (English)</a></p>
+      <div class="tool-links"><a class="btn btn-ghost btn-sm" href="https://maskin.io" data-cta="product_maskin">Åbn maskin.io</a></div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><span class="tile" aria-hidden="true">S</span><h3><a href="https://skjald.app">Skjald</a></h3></div>
+      <p>Mødenotater til fagfolk og teams. Skjald optager, transskriberer og samler beslutninger, ansvar og talere, som standard på jeres egen enhed. <a class="inline" href="/cases/skjald/">Læs casen (English)</a></p>
+      <div class="tool-links"><a class="btn btn-ghost btn-sm" href="https://skjald.app" data-cta="product_skjald">Åbn skjald.app</a></div>
+    </article>
+    <!--protokol-->
+    <article class="tool">
+      <div class="tool-head"><span class="tile" aria-hidden="true">P</span><h3><a href="https://protokol.vaerksted.ai/?src=home">Protokol</a></h3><span class="badge">Under test</span></div>
+      <p>En beslutningslog for teams, der bruger AI. Registrér beslutninger truffet af jer eller en AI-model, vurder dem røde, gule eller grønne, og find dem igen.</p>
+      <div class="tool-links"><a class="btn btn-ghost btn-sm" href="https://protokol.vaerksted.ai/?src=home" data-cta="product_protokol">Skriv dig på ventelisten</a></div>
+    </article>
+    <!--/protokol-->
   </div>
 </section>
 
-<section class="principles" id="principles">
-  <div class="eyebrow">Principper</div>
-  <div class="principles-grid">
-    <div class="principle" style="--accent: var(--c-red)">
-      <h3 class="principle-name">Privatliv som standard</h3>
-      <p class="principle-desc">Dit arbejde er dit. Vi sælger det ikke.</p>
+<div class="stack"><div class="row">
+  <strong>Passer til jeres setup</strong>
+  <span>Maskin-agenter kobles til via MCP. Skjald sender noter via mail, PDF, Word, Markdown eller webhook.</span>
+</div></div>
+
+<section class="advisors" id="advisors" aria-labelledby="adv-h">
+  <div class="split">
+    <div>
+      <h2 class="section-title" id="adv-h">Rådgivere</h2>
+      <p class="lede">Seniorrådgivning om AI og træning for teams, ledet af Sebastian Krumhausen.</p>
+      <p class="note">Vi rådgiver og lægger planer. Vi bygger eller driver ikke systemer for kunder.</p>
+      <div class="links">
+        <a class="btn btn-ghost btn-sm" href="/da/ai-raadgivning/">Sådan fungerer rådgivning</a>
+        <a class="textlink" href="/da/ai-kursus/">Kurser og workshops</a>
+          <a class="textlink" href="/da/ai-forordningen/">AI-forordningen og AI-kompetencer</a>
+      </div>
     </div>
-    <div class="principle" style="--accent: var(--c-amber)">
-      <h3 class="principle-name">Vi sælger software, ikke dig</h3>
-      <p class="principle-desc">Ingen reklamer, intet datasalg.</p>
-    </div>
-    <div class="principle" style="--accent: var(--c-green)">
-      <h3 class="principle-name">Enkelhed frem for funktionsmængde</h3>
-      <p class="principle-desc">Hvis en funktion ikke fortjener sin plads, bliver den ikke udgivet.</p>
-    </div>
-    <div class="principle" style="--accent: var(--c-cyan)">
-      <h3 class="principle-name">Design er, hvordan det virker</h3>
-      <p class="principle-desc">Brugerfladen, svartiden, genopretningen efter fejl.</p>
-    </div>
-    <div class="principle" style="--accent: var(--c-blue)">
-      <h3 class="principle-name">Ingen vanedannende mønstre</h3>
-      <p class="principle-desc">Ingen endeløs scrolling, ingen manipulerede streaks.</p>
-    </div>
-    <div class="principle" style="--accent: var(--c-violet)">
-      <h3 class="principle-name">Ingen indlåsning</h3>
-      <p class="principle-desc">Dine data i formater, du kan læse. Gå, når du vil.</p>
-    </div>
+    <ul class="rows">
+      <li>Et kort over, hvor AI skaber værdi</li>
+      <li>En plan med ansvarlige og mål</li>
+      <li>En første anvendelse i jeres arbejde</li>
+    </ul>
   </div>
 </section>
 
-<section class="builders">
-  <div class="eyebrow">Dem, der bygger</div>
-  <div class="builders-grid">
-    <div class="builder">
-      <h3 class="builder-name"><a href="https://skrumhausen.com">Sebastian Krumhausen</a></h3>
-      <p class="builder-bio">CPO og grundlægger. Specialet hos LEGO Future Lab blev til LEGO Life, nu med mere end 8 mio. brugere. Produktledelse hos momondo, KAYAK, TELUS og Trackunit.</p>
-    </div>
-    <div class="builder">
-      <h3 class="builder-name">Magnus Nøddegaard Hansen</h3>
-      <p class="builder-bio">Udvikler og bygger siden 17-årsalderen. Designede og byggede Maskins arkitektur fra bunden.</p>
-    </div>
+<section id="start" aria-labelledby="start-h">
+  <h2 class="section-title" id="start-h">Sådan begynder vi</h2>
+  <ol class="how">
+    <li><h3>Book et opkald</h3><p>Tal med os om ét værktøj eller ét råd.</p></li>
+    <li><h3>Aftal én opgave</h3><p>Vi afgrænser ét værktøj eller ét råd skriftligt.</p></li>
+    <li><h3>Se det virke</h3><p>Se det virke i jeres eget arbejde, ikke i en demo.</p></li>
+  </ol>
+</section>
+
+<section id="proof" aria-label="Dokumentation">
+  <div class="proof">
+    <div>250+ produktchefer uddannet</div>
+    <div>8M+ brugere på LEGO Life</div>
+    <div>Vores team arbejder med egne værktøjer</div>
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section id="principles" aria-labelledby="pr-h">
+  <h2 class="section-title" id="pr-h">Principper</h2>
+  <ul class="principle-list">
+        <li>Privatliv som standard</li>
+        <li>Vi sælger software, ikke dig</li>
+        <li>Enkelhed frem for funktionsmængde</li>
+        <li>Design er, hvordan det virker</li>
+        <li>Ingen vanedannende mønstre</li>
+        <li>Ingen indlåsning</li>
+  </ul>
+</section>
+
+<section id="team" aria-labelledby="team-h">
+  <h2 class="section-title" id="team-h">Team</h2>
+  <div class="team">
+    <div class="person"><h3><a href="https://skrumhausen.com">Sebastian Krumhausen</a></h3><p>CPO og grundlægger. Tidligere Product Director hos Trackunit, hvor han lancerede IrisX, Trackunits AI-native platform. Også produktledelse hos momondo, KAYAK og TELUS.</p></div>
+    <div class="person"><h3>Magnus Nøddegaard Hansen</h3><p>Udvikler og bygger siden 17-årsalderen. Designede og byggede Maskins arkitektur fra bunden.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="c-h">
   <div class="contact-panel">
     <div>
-      <h2>To måder at arbejde på.</h2>
-      <p>Vi bygger vores egne produkter. Vi rådgiver også organisationer, der vil blive AI-native: hvor AI betaler sig, hvem der ejer hvert skridt, og hvordan I kan se, at det virker. Kun rådgivning og planer. Vi bygger og driver ikke systemer for kunder. Skal teamet selv lære at arbejde med AI, er der et <a href="/da/ai-kursus/">AI-kursus for virksomheder</a> med ledersession, workshop og forløb. Har I spørgsmål om AI-forordningen og medarbejdernes AI-kompetencer, så læs <a href="/da/ai-forordningen/">hvad artikel 4 siger</a>.</p>
-      <div class="contact-links">
-        <a href="/da/ai-raadgivning/">AI-rådgivning</a>
-        <a href="/da/ai-kursus/">AI-kursus</a>
-        <a href="/cases/" lang="en">Cases (English)</a>
-      </div>
+      <h2 id="c-h">Tal med os</h2>
+      <p>Book en samtale om én konkret opgave i jeres virksomhed.</p>
     </div>
     <div class="contact-cta">
       <a class="btn btn-primary" href="https://vaerksted.ai/bookseb" data-cta="book_call">Book et opkald</a>
