@@ -1,15 +1,14 @@
 ---
 out: index.html
 lang: en
-title: Værksted: AI-native products, and advice on becoming AI-native
-description: Værksted is an EU-registered studio building AI-native products and advising organizations on becoming AI-native. No ads. We sell software, not data.
-ogtitle: Værksted: We build AI-native products, and advise organizations on becoming AI-native.
-ogdescription: An EU-registered studio building AI-native products and advising organizations on becoming AI-native. No ads. We sell software, not data.
+title: Værksted | AI tools and advice for your business
+description: Single AI tools that fit your stack, expert advice and training, plus a person to talk to.
+ogtitle: Værksted | Single AI tools and expert advice
+ogdescription: Single AI tools that fit your stack, expert advice and training, plus a person to talk to.
 twin: /da/
 pair: true
 type: home
-runes: true
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 <script type="application/ld+json">
 {
@@ -53,89 +52,103 @@ updated: 2026-12-04
 </script>
 
 <section class="hero">
-  <svg class="rune-ring" viewBox="0 0 520 520" fill="none" aria-hidden="true">
-    <defs>
-      <path id="runePath" d="M 260,40 A 220,220 0 1 1 259.99,40"/>
-    </defs>
-    <circle cx="260" cy="260" r="250" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-    <circle cx="260" cy="260" r="236" stroke="currentColor" stroke-width="5" stroke-dasharray="1.5 13" opacity="0.3"/>
-    <circle cx="260" cy="260" r="198" stroke="currentColor" stroke-width="1" opacity="0.35"/>
-    <circle cx="260" cy="260" r="120" stroke="currentColor" stroke-width="1" opacity="0.2"/>
-    <text font-family="'Noto Sans Runic', serif" font-size="22" letter-spacing="6" fill="currentColor" opacity="0.9">
-      <textPath href="#runePath" startOffset="0">ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛟᛞ</textPath>
-    </text>
-  </svg>
-  <h1 class="wordmark">V<span class="ae">æ</span>rksted</h1>
-  <div class="runes" aria-label="Værksted in Elder Futhark runes" title="Værksted · Elder Futhark">ᚹᚨᚱᚲᛊᛏᛖᛞ</div>
-  <p class="tagline">We build AI-native products and help organizations become <span class="nw">AI-native.</span></p>
-  <p class="blurb">Værksted is Danish for <em>workshop</em>. EU-registered. No ads, no data sales.</p>
+  <h1>Single AI tools that fit your stack. Experts who help you use them.</h1>
+  <p class="sub">For owners and leaders who want AI to change how their business works.</p>
   <div class="actions">
     <a class="btn btn-primary" href="https://vaerksted.ai/bookseb" data-cta="book_call">Book a call</a>
-    <a class="btn btn-ghost" href="#products">See our products</a>
+    <a class="btn btn-ghost" href="#tools">See the tools</a>
   </div>
 </section>
 
-<section class="products" id="products">
-  <div class="eyebrow">Products</div>
-  <div class="products-grid">
-{{> products}}
+<section class="tools" id="tools" aria-labelledby="tools-h">
+  <h2 class="section-title" id="tools-h">AI tools</h2>
+  <div class="tool-grid">
+    <article class="tool">
+      <div class="tool-head"><span class="tile" aria-hidden="true">M</span><h3><a href="https://maskin.io">Maskin</a></h3></div>
+      <p>Open-source workspace for people and AI agents to work on shared insights, bets and tasks. For small teams that run AI agents. <a class="inline" href="/cases/maskin/">Read the case</a></p>
+      <div class="tool-links"><a class="btn btn-ghost btn-sm" href="https://maskin.io" data-cta="product_maskin">Open maskin.io</a></div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><span class="tile" aria-hidden="true">S</span><h3><a href="https://skjald.app">Skjald</a></h3></div>
+      <p>Meeting notes for professionals. It records, transcribes and writes up decisions, actions and speakers, on your device by default. <a class="inline" href="/cases/skjald/">Read the case</a></p>
+      <div class="tool-links"><a class="btn btn-ghost btn-sm" href="https://skjald.app" data-cta="product_skjald">Open skjald.app</a></div>
+    </article>
+    <!--protokol-->
+    <article class="tool">
+      <div class="tool-head"><span class="tile" aria-hidden="true">P</span><h3><a href="https://protokol.vaerksted.ai/?src=home">Protokol</a></h3><span class="badge">In testing</span></div>
+      <p>A record of the decisions your AI helps make: who decided, what it was based on, who reviewed it. Rated red, amber or green.</p>
+      <div class="tool-links"><a class="btn btn-ghost btn-sm" href="https://protokol.vaerksted.ai/?src=home" data-cta="product_protokol">Join the waitlist</a></div>
+    </article>
+    <!--/protokol-->
   </div>
 </section>
 
-<section class="principles" id="principles">
-  <div class="eyebrow">Principles</div>
-  <div class="principles-grid">
-    <div class="principle" style="--accent: var(--c-red)">
-      <h3 class="principle-name">Privacy by default</h3>
-      <p class="principle-desc">Your work is yours. We don't sell it.</p>
+<div class="stack"><div class="row">
+  <strong>Works with your stack</strong>
+  <span>Maskin connects to GitHub, Slack, Linear, Gmail and more. Skjald sends notes by mail, PDF, Word, Markdown or webhook.</span>
+</div></div>
+
+<section class="advisors" id="advisors" aria-labelledby="adv-h">
+  <div class="split">
+    <div>
+      <h2 class="section-title" id="adv-h">Advisors</h2>
+      <p class="lede">Senior AI advice and training for teams, led by Sebastian Krumhausen.</p>
+      <p class="note">We advise and plan. We do not build or run client systems.</p>
+      <div class="links">
+        <a class="btn btn-ghost btn-sm" href="/advisory/">How advisory works</a>
+        <a class="textlink" href="/training/">Training and workshops</a>
+      </div>
     </div>
-    <div class="principle" style="--accent: var(--c-amber)">
-      <h3 class="principle-name">We sell software, not you</h3>
-      <p class="principle-desc">No ads, no data brokerage.</p>
-    </div>
-    <div class="principle" style="--accent: var(--c-green)">
-      <h3 class="principle-name">Simplicity over surface area</h3>
-      <p class="principle-desc">If a feature doesn't earn its place, it doesn't ship.</p>
-    </div>
-    <div class="principle" style="--accent: var(--c-cyan)">
-      <h3 class="principle-name">Design is how it works</h3>
-      <p class="principle-desc">The interface, the latency, the recovery from failure.</p>
-    </div>
-    <div class="principle" style="--accent: var(--c-blue)">
-      <h3 class="principle-name">No addictive patterns</h3>
-      <p class="principle-desc">No infinite scroll, no manipulated streaks.</p>
-    </div>
-    <div class="principle" style="--accent: var(--c-violet)">
-      <h3 class="principle-name">No lock-in</h3>
-      <p class="principle-desc">Your data, in formats you can read. Leave whenever you want.</p>
-    </div>
+    <ul class="rows">
+      <li>A map of where AI pays off</li>
+      <li>A plan with owners and measures</li>
+      <li>A first use case in your work</li>
+    </ul>
   </div>
 </section>
 
-<section class="builders">
-  <div class="eyebrow">The builders</div>
-  <div class="builders-grid">
-    <div class="builder">
-      <h3 class="builder-name"><a href="https://skrumhausen.com">Sebastian Krumhausen</a></h3>
-      <p class="builder-bio">CPO and founder. His thesis at LEGO Future Lab became LEGO Life, now 8M+ users. Product leadership at momondo, KAYAK, TELUS and Trackunit.</p>
-    </div>
-    <div class="builder">
-      <h3 class="builder-name">Magnus Nøddegaard Hansen</h3>
-      <p class="builder-bio">Engineer and builder since 17. Designed and built Maskin's architecture from scratch.</p>
-    </div>
+<section id="start" aria-labelledby="start-h">
+  <h2 class="section-title" id="start-h">How it starts</h2>
+  <ol class="how">
+    <li><h3>Book a call</h3><p>Talk with us about one tool or one piece of advice.</p></li>
+    <li><h3>Agree one job</h3><p>We scope one tool or one piece of advice in writing.</p></li>
+    <li><h3>See it work</h3><p>Use it on your own work, not in a demo.</p></li>
+  </ol>
+</section>
+
+<section id="proof" aria-label="Proof">
+  <div class="proof">
+    <div>250+ product managers trained</div>
+    <div>8M+ users on LEGO Life</div>
+    <div>Our team runs on its own tools</div>
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section id="principles" aria-labelledby="pr-h">
+  <h2 class="section-title" id="pr-h">Principles</h2>
+  <ul class="principle-list">
+        <li>Privacy by default</li>
+        <li>We sell software, not you</li>
+        <li>Simplicity over surface area</li>
+        <li>Design is how it works</li>
+        <li>No addictive patterns</li>
+        <li>No lock-in</li>
+  </ul>
+</section>
+
+<section id="team" aria-labelledby="team-h">
+  <h2 class="section-title" id="team-h">Team</h2>
+  <div class="team">
+    <div class="person"><h3><a href="https://skrumhausen.com">Sebastian Krumhausen</a></h3><p>CPO and founder. Former Product Director at Trackunit, where he launched IrisX, Trackunit's AI-native platform. Also product leadership at momondo, KAYAK and TELUS.</p></div>
+    <div class="person"><h3>Magnus Nøddegaard Hansen</h3><p>Engineer and builder since 17. Designed and built Maskin's architecture from scratch.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="c-h">
   <div class="contact-panel">
     <div>
-      <h2>Two ways we work.</h2>
-      <p>We build our own products. We also advise organizations on becoming AI-native: where AI pays off, who owns each step, how you will know it worked. Advice and plans only. We don't build or run client systems.</p>
-      <div class="contact-links">
-        <a href="/advisory/">Advisory</a>
-        <a href="/training/">Training</a>
-        <a href="/cases/">Cases</a>
-      </div>
+      <h2 id="c-h">Talk to a person</h2>
+      <p>Book a call to discuss one job for your business.</p>
     </div>
     <div class="contact-cta">
       <a class="btn btn-primary" href="https://vaerksted.ai/bookseb" data-cta="book_call">Book a call</a>
