@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI implementering: start med ét use case | Værksted</title>
+  <meta name="description" content="AI implementering i en virksomhed starter med ét use case og én ejer. Se de første 4 uger og hvad rådgivning dækker og ikke dækker. Book en samtale.">
+  <meta name="author" content="Værksted">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#07080D">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://vaerksted.ai/da/ai-implementering/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="mask-icon" href="/favicon.svg" color="#E8C879">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Værksted">
+  <meta property="og:title" content="AI implementering: start med ét use case | Værksted">
+  <meta property="og:description" content="AI implementering i en virksomhed starter med ét use case og én ejer. Se de første 4 uger og hvad rådgivning dækker og ikke dækker. Book en samtale.">
+  <meta property="og:url" content="https://vaerksted.ai/da/ai-implementering/">
+  <meta property="og:image" content="https://vaerksted.ai/og-image.png?v=2">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Værksted-ordmærke i en gylden runering">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:locale:alternate" content="en_DK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI implementering: start med ét use case | Værksted">
+  <meta name="twitter:description" content="AI implementering i en virksomhed starter med ét use case og én ejer. Se de første 4 uger og hvad rådgivning dækker og ikke dækker. Book en samtale.">
+  <meta name="twitter:image" content="https://vaerksted.ai/og-image.png?v=2">
+  <meta name="twitter:image:alt" content="Værksted-ordmærke i en gylden runering">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css?v=2667b372">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vaerksted.ai/#organization",
+      "name": "Værksted",
+      "url": "https://vaerksted.ai/",
+      "logo": "https://vaerksted.ai/icon-512.png",
+      "email": "hej@vaerksted.ai"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://vaerksted.ai/da/ai-implementering/#webpage",
+      "url": "https://vaerksted.ai/da/ai-implementering/",
+      "name": "AI implementering: start med ét use case og én ejer",
+      "description": "AI implementering i en virksomhed starter med ét use case og én ejer. Se de første 4 uger og hvad rådgivning dækker og ikke dækker. Book en samtale.",
+      "inLanguage": "da",
+      "about": { "@id": "https://vaerksted.ai/da/ai-implementering/#service" },
+      "publisher": { "@id": "https://vaerksted.ai/#organization" },
+      "image": "https://vaerksted.ai/og-image.png?v=2"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vaerksted.ai/da/ai-implementering/#service",
+      "name": "AI-implementering: rådgivning og coaching til ét use case",
+      "serviceType": "AI-rådgivning og coaching",
+      "description": "Rådgivning og coaching, så et team på op til otte personer får ét use case med én ejer i brug i sit eget arbejde, over fem dage fordelt på cirka fire uger. Teamet udfører selv arbejdet. Værksted bygger eller driver ikke systemer for kunder.",
+      "url": "https://vaerksted.ai/da/ai-implementering/",
+      "inLanguage": "da",
+      "provider": { "@id": "https://vaerksted.ai/#organization" },
+      "areaServed": { "@type": "Country", "name": "Danmark" }
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "inLanguage": "da",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Skal vi have valgt et AI-værktøj, før vi tager kontakt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. I behøver ikke vælge et værktøj på forhånd. På et opkald kan vi tale om, hvor I står, og om rådgivning er det rigtige næste skridt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvem udfører arbejdet under forløbet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jeres team udfører selv arbejdet. Værksted vejleder, udfordrer og hjælper teamet videre undervejs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvor lang tid varer forløbet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det består af fem arbejdsdage fordelt over cirka fire uger. Teamet skal selv være med til at udføre arbejdet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvordan ved vi, om rådgivning passer til os?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vi tager en introsamtale og aftaler et skriftligt omfang, før arbejdet starter. På den måde kan I afklare, hvad forløbet indebærer, inden I går i gang."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Værksted",
+          "item": "https://vaerksted.ai/da/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI implementering",
+          "item": "https://vaerksted.ai/da/ai-implementering/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="page-type" content="landing_page">
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session identify reset opt_in_capturing opt_out_capturing set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_heatmaps:false,capture_dead_clicks:false,capture_exceptions:false,disable_session_recording:true,enable_recording_console_log:false,defaults:'2025-05-24',before_send:function(e){if(e&&e.properties){var m=document.querySelector('meta[name="page-type"]');e.properties.page_type=m?m.content:'other';e.properties.language=(document.documentElement.lang||'en').split('-')[0]}return e}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a)posthog.capture('cta_click',{cta:a.getAttribute('data-cta'),cta_text:(a.textContent||'').trim().slice(0,80),cta_href:a.getAttribute('href'),campaign:a.getAttribute('data-campaign'),page_path:location.pathname},{send_instantly:true})});
+</script>
+</head>
+<body>
+  <div class="container">
+
+    <!-- header-start -->
+    <header>
+      <div class="mark"><a href="/da/">Værksted</a></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+      <div class="meta" id="site-menu">
+        <nav aria-label="Hovedmenu">
+          <a href="/da/ai-raadgivning/">AI-rådgivning</a>
+          <a href="/da/ai-kursus/">AI-kursus</a>
+          <a href="/da/ai-kursus/#workshops">Workshops</a>
+          <a href="/cases/" lang="en">Cases (English)</a>
+          <a href="/da/#contact">Kontakt</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Sprog"><a href="/" hreflang="en" lang="en">EN</a><span aria-current="true">DA</span></div>
+      </div>
+    </header>
+    <script>
+      (function () {
+        var r = document.documentElement, b = document.querySelector('.menu-btn'), m = document.getElementById('site-menu');
+        r.classList.add('js');
+        if (!b || !m) return;
+        function set(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+        m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); }
+        });
+        window.matchMedia('(min-width: 721px)').addEventListener('change', function () { set(false); });
+      })();
+    </script>
+    <!-- header-end -->
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">AI implementering</div>
+        <h1>AI implementering: start med ét use case og én ejer</h1>
+        <p class="lede">AI implementering i en dansk virksomhed begynder med arbejdet, ikke med et system. I skal finde ud af, hvordan AI kan indgå i en konkret arbejdsgang, og om teamet kan bruge den i hverdagen. Her får I en praktisk ramme for at komme i gang uden at gøre indsatsen større end nødvendigt.</p>
+      </section>
+
+      <section class="block">
+        <h2>Nøglepunkter</h2>
+        <div class="prose">
+          <ul>
+            <li>Forløbet består af fem arbejdsdage over cirka fire uger.</li>
+            <li>Et team på op til otte personer kan deltage.</li>
+            <li>Teamet udfører arbejdet, mens Værksted rådgiver og coacher.</li>
+            <li>Resultatet er en arbejdsgang i brug og en kort skriftlig vejledning.</li>
+          </ul>
+          <p style="margin-top: 16px">Klar til at tale om jeres første use case? <a href="https://vaerksted.ai/bookseb" data-cta="book_call" data-campaign="ai-implementering">Book et opkald med Sebastian</a> eller skriv til <a href="mailto:hej@vaerksted.ai" data-cta="email">hej@vaerksted.ai</a>.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Hvad AI implementering er i praksis</h2>
+        <div class="prose">
+          <p>AI ændrer ikke jeres arbejde, bare fordi I tager et nyt system i brug. For at få en ændring ind i hverdagen skal teamet arbejde med den på rigtige opgaver og finde ud af, hvad der fungerer i praksis.</p>
+          <p>Derfor tager vi udgangspunkt i jeres eksisterende arbejde. Teamet afprøver en arbejdsgang, Værksted hjælper med at stille de rigtige spørgsmål, og I justerer undervejs. Målet er, at teamet kan bruge arbejdsgangen i sit eget arbejde og har en kort vejledning at støtte sig til.</p>
+          <p>Forløbet er afgrænset. Det handler om at komme fra en idé til en konkret arbejdsgang, som teamet selv har arbejdet med. Værksted bygger ikke løsningen for jer og driver ikke systemer på jeres vegne.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Vælg ét use case med én ejer</h2>
+        <div class="prose">
+          <p>Begynd med en opgave, som teamet allerede udfører. Se efter noget, der gentager sig, tager tid eller har et resultat, I gerne vil kunne vurdere. Vælg ikke et værktøj først og led bagefter efter noget, det kan bruges til. Tag i stedet udgangspunkt i arbejdet, og undersøg, om AI kan passe ind i det.</p>
+          <p>Giv opgaven en navngiven ejer. Det kan være en person, der kender arbejdet og kan følge med i, hvordan den nye arbejdsgang bliver brugt. Ejeren samler erfaringer og hjælper teamet med at vurdere, hvad der skal justeres, eller om arbejdsgangen skal fortsætte.</p>
+          <p>Aftal også, hvilket tal I vil holde øje med. Brug et mål, der allerede giver mening i jeres arbejde, og som kan vise noget om den konkrete opgave. Det gør det lettere at vurdere, om ændringen er værd at fastholde. Vælg samtidig en opgave, der er afgrænset nok til, at teamet kan afprøve den på rigtigt arbejde.</p>
+          <p>For eksempel kan I undersøge:</p>
+          <ul>
+            <li><strong>Besvare gentagne kundehenvendelser.</strong> Ejeren kunne være en person, der arbejder med henvendelserne. Et muligt måltal er den tid, det tager at udarbejde et svar.</li>
+            <li><strong>Skrive tilbud ud fra en fast skabelon.</strong> Ejeren kunne være en person, der udarbejder tilbud. Et muligt måltal er tiden fra opgaven begynder, til tilbuddet er klar.</li>
+            <li><strong>Lave en ugentlig status fra mange kilder.</strong> Ejeren kunne være den person, der samler status. Et muligt måltal er tiden brugt på at udarbejde status.</li>
+            <li><strong>Sammenfatte mødenoter til opgaver.</strong> Ejeren kunne være en person, der omsætter noter til opgaver. Et muligt måltal er tiden fra mødet er slut, til opgaverne er samlet.</li>
+          </ul>
+          <p style="margin-top: 16px">Eksemplerne er illustrationer, ikke beskrivelser af bestemte kunders arbejde eller resultater. I skal tage udgangspunkt i jeres egen hverdag og vælge et mål, der passer til opgaven.</p>
+          <p>Hold jer til den ene opgave, mens I afprøver arbejdsgangen. Hvis I tager flere opgaver ind på én gang, bliver det sværere at se, hvad teamet lærer af arbejdet. En afprøvning er først nyttig, når teamet kan tage stilling til, om arbejdsgangen skal bruges videre.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>De første 4 uger</h2>
+        <div class="prose">
+          <p>Forløbet består af fem arbejdsdage fordelt over cirka fire uger og er for et team på op til otte personer. Før arbejdet starter, holder vi en introsamtale og aftaler et skriftligt omfang. Her afklarer vi, hvad forløbet skal rumme, så I ved, hvad I går ind til.</p>
+          <p>I medbringer tre ting: en sponsor i ledelsen, adgang til de personer, der udfører arbejdet, og ét rigtigt stykke arbejde. Det giver teamet et konkret udgangspunkt for at afprøve arbejdsgangen.</p>
+          <p>Teamet udfører selv arbejdet. Værksted vejleder, udfordrer og hjælper, når teamet skal afklare spørgsmål eller finde ud af, hvad der skal justeres. Vi holder arbejdet tæt på den opgave, I har aftalt, og hjælper teamet med at komme videre undervejs.</p>
+          <p>Det første use case er et eget tilbud. Det aftales for sig, når I har en plan, og opgaven vælges ud fra den plan. Planlægningen er et andet tilbud i <a href="/da/ai-raadgivning/">Værksteds AI-rådgivning for virksomheder</a>.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Hvad jeres team står tilbage med</h2>
+        <div class="prose">
+          <p>Resultatet er et use case i brug i teamets eget arbejde og en kort skriftlig vejledning. Teamet har dermed arbejdet med en konkret arbejdsgang og kan bruge vejledningen til at gentage den.</p>
+          <p>I kan efterfølgende tage stilling til, om arbejdsgangen skal fortsætte eller justeres. Det gør I på baggrund af teamets erfaringer og det mål, I valgte for opgaven.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Det her gør vi ikke</h2>
+        <div class="prose">
+          <p>Værksted bygger, leverer eller driver ikke systemer for kunder. Vi rådgiver og coacher, mens jeres team selv udfører arbejdet. Hvis der er brug for en leverandør til at bygge eller drive et system, siger vi det, og I finder en separat leverandør.</p>
+          <p>Den juridiske vurdering hører hjemme hos jeres egen jurist eller databeskyttelsesrådgiver.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Ofte stillede spørgsmål</h2>
+        <div class="faq">
+          <details>
+            <summary>Skal vi have valgt et AI-værktøj, før vi tager kontakt?</summary>
+            <p>Nej. I behøver ikke vælge et værktøj på forhånd. På et opkald kan vi tale om, hvor I står, og om rådgivning er det rigtige næste skridt.</p>
+          </details>
+          <details>
+            <summary>Hvem udfører arbejdet under forløbet?</summary>
+            <p>Jeres team udfører selv arbejdet. Værksted vejleder, udfordrer og hjælper teamet videre undervejs.</p>
+          </details>
+          <details>
+            <summary>Hvor lang tid varer forløbet?</summary>
+            <p>Det består af fem arbejdsdage fordelt over cirka fire uger. Teamet skal selv være med til at udføre arbejdet.</p>
+          </details>
+          <details>
+            <summary>Hvordan ved vi, om rådgivning passer til os?</summary>
+            <p>Vi tager en introsamtale og aftaler et skriftligt omfang, før arbejdet starter. På den måde kan I afklare, hvad forløbet indebærer, inden I går i gang.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Book et opkald</h2>
+        <div class="prose">
+          <p>Fortæl kort, hvilken opgave I gerne vil undersøge, hvem der udfører den, og hvad I allerede har prøvet. <a href="https://vaerksted.ai/bookseb" data-cta="book_call" data-campaign="ai-implementering">Book et opkald med Sebastian</a>, eller skriv til <a href="mailto:hej@vaerksted.ai" data-cta="email">hej@vaerksted.ai</a>.</p>
+          <p>Sebastian leder rådgivningen. Han har trænet mere end 250 product managers i AI, lean og agile og har haft produktledelse hos momondo, KAYAK, TELUS og Trackunit. Siden 2020 har han rådgivet og arbejdet med interim produktledelse gennem Mesh Firm, blandt andet for Ørsted, BEC, Recright og LEGO Ventures. Værksted er et EU-registreret selskab i København.</p>
+        </div>
+      </section>
+
+          <section class="closing" id="contact">
+      <div class="contact-panel">
+        <div>
+          <h2>Tal med os</h2>
+          <p>Fortæl os om jeres team. Vi siger, om vi er det rigtige match, og hvis ikke, siger vi det på opkaldet.</p>
+          
+        </div>
+        <div class="contact-cta">
+          <a class="btn btn-primary" href="https://vaerksted.ai/bookseb" data-cta="book_call">Book et opkald</a>
+          <a class="mail" href="mailto:hej@vaerksted.ai?subject=vaerksted.ai%2Fda%2Fai-implementering%2F&amp;body=Hvordan%20fandt%20du%20os%3F%0A%0A" data-cta="email">hej@vaerksted.ai</a>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    <!-- footer-start -->
+    <footer>
+      <div class="footer-brand">
+        <div class="footer-mark">V<span class="ae">æ</span>rksted</div>
+        <div>© MMXXVI · Alle rettigheder forbeholdes</div>
+        <div>Mesh Firm ApS, CVR 41245271, Vesterbrogade 26, 1620 København V</div>
+        <div>Dette site tæller besøg og klik på Book et opkald og e-mail med PostHog, hostet i EU. Ingen cookies, intet gemt på din enhed, ingen optagelse, og vi gemmer kun dit land, ikke din IP-adresse.</div>
+      </div>
+      <nav class="footer-col" aria-label="Produkter">
+        <div class="footer-label">Produkter</div>
+        <a href="https://maskin.io">Maskin</a>
+        <a href="https://skjald.app">Skjald</a>
+        <a href="https://github.com/vaerksted-ai" rel="me noopener" target="_blank">GitHub</a>
+      </nav>
+      <div class="footer-col">
+        <div class="footer-label">Side</div>
+        <span><a href="/" hreflang="en" lang="en">EN</a> | <span aria-current="true">DA</span></span>
+        <span>vaerksted.ai · vaerksted.org</span>
+      </div>
+    </footer>
+    <!-- footer-end -->
+
+  </div>
+</body>
+</html>
