@@ -36,6 +36,7 @@ Værksted does two things: we build AI-native products, and we advise organizati
 - [AI-rådgivning for virksomheder (Danish)](https://vaerksted.ai/da/ai-raadgivning/): AI-rådgivning (ikke AI-konsulent): kortlæg, hvor AI betaler sig, og få en plan med ejere og mål. Planlægning til 105.000 kr. Book et opkald.
 - [AI-kursus og workshop for virksomheder (Danish)](https://vaerksted.ai/da/ai-kursus/): AI-kursus og workshop for virksomheder: ledersession 19.500 kr, teamworkshop 38.000 kr, forløb 80.000 kr pr. gruppe ekskl. moms. Book et opkald.
 - [AI-forordningen og medarbejdernes AI-kompetencer (Danish)](https://vaerksted.ai/da/ai-forordningen/): Hvad artikel 4 i AI-forordningen siger om medarbejdernes AI-kompetencer, hvilke datoer der gælder, og hvad der er uafklaret. Ikke juridisk rådgivning.
+- [AI implementering: start med ét use case og én ejer (Danish)](https://vaerksted.ai/da/ai-implementering/): Hvordan AI implementering i en dansk virksomhed starter med ét use case og én ejer, hvad de første fire uger rummer, og hvad rådgivning ikke dækker. Rådgivning og coaching, ikke levering.
 - [AI-stress: Det trætter at holde øje med AI, ikke at bruge den (Danish)](https://vaerksted.ai/da/ai-stress/): Hvad en amerikansk undersøgelse (HBR/BCG, 1.488 ansatte) forbinder med AI-træthed, hvad den ikke viser, og fem spørgsmål om ansvar, tid og kvalitet at afklare, før I sætter endnu en AI-agent på.
 
 ## In Danish
