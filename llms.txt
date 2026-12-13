@@ -2,7 +2,7 @@
 
 > Værksted (Danish for "workshop") is an EU-registered studio that builds AI-native products and advises organizations on becoming AI-native. Privacy by default, no data brokerage, simplicity, and design measured by how it works. Based in København (Copenhagen), Denmark; established MMXXVI (2026).
 
-Værksted does two things: we build AI-native products, and we advise organizations that want to become AI-native. Advice and plans only: we do not build or run systems for clients. We make money by selling software, not by selling our users: no ads, no data brokerage, no lock-in.
+Værksted sells single AI tools that fit your stack, and experts who help you use them. We build AI-native products, and we advise organizations that want to become AI-native. Advice and plans only: we do not build or run systems for clients. We make money by selling software, not by selling our users: no ads, no data brokerage, no lock-in.
 
 ## Cases
 
@@ -21,12 +21,13 @@ Værksted does two things: we build AI-native products, and we advise organizati
 
 ## Products
 
-- [Maskin](https://maskin.io): The machine. An open-source workspace where people and AI agents work on the same insights, bets and tasks.
-- [Skjald](https://skjald.app): The bard. A meeting notetaker that records, transcribes and writes up what was decided, who does what and who spoke.
+- [Maskin](https://maskin.io): An open-source workspace where people and AI agents work on the same insights, bets and tasks.
+- [Skjald](https://skjald.app): A meeting notetaker that records, transcribes and writes up what was decided, who does what and who spoke.
+- [Protokol](https://protokol.vaerksted.ai): In testing, waitlist open. A record of the decisions your AI helps make: who decided, what it was based on, who reviewed it. Rated red, amber or green.
 
 ## The builders
 
-- [Sebastian Krumhausen](https://skrumhausen.com): CPO, founder, investor. His master's thesis at LEGO Future Lab became LEGO Life (launched 2017, 8M+ active users). Product leadership at momondo, KAYAK, TELUS, and Trackunit. Trained 250+ product managers in AI, lean, and agile.
+- [Sebastian Krumhausen](https://skrumhausen.com): CPO, founder, investor. His master's thesis at LEGO Future Lab became LEGO Life (launched 2017, 8M+ active users). Former Product Director at Trackunit, where he launched IrisX, Trackunit's AI-native platform. Product leadership at momondo, KAYAK and TELUS. Trained 250+ product managers in AI, lean, and agile.
 - Magnus Nøddegaard Hansen: Engineer and builder since 17. Designed and built Maskin's architecture from scratch.
 
 ## Advice
