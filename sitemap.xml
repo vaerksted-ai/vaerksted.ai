@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://vaerksted.ai/da/ai-raadgivning/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://vaerksted.ai/da/ai-kursus/</loc>
@@ -46,6 +46,18 @@
   </url>
   <url>
     <loc>https://vaerksted.ai/cases/skjald/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vaerksted.ai/da/cases/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vaerksted.ai/da/cases/maskin/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://vaerksted.ai/da/cases/skjald/</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
