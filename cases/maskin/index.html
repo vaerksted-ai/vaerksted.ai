@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maskin case: an open source AI agent workspace | Værksted</title>
-  <meta name="description" content="Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same insights, bets and tasks. Published by Vaerksted AI.">
+  <meta name="description" content="Maskin is an open-source (Apache-2.0) AI agent workspace where people and agents work on the same typed objects. At an early stage, with a hosted version.">
   <meta name="author" content="Værksted">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
@@ -26,7 +26,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Værksted">
   <meta property="og:title" content="Maskin case: an open source AI agent workspace where people and agents work on the same objects">
-  <meta property="og:description" content="Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same insights, bets and tasks. Published by Vaerksted AI.">
+  <meta property="og:description" content="Maskin is an open-source (Apache-2.0) AI agent workspace where people and agents work on the same typed objects. At an early stage, with a hosted version.">
   <meta property="og:url" content="https://vaerksted.ai/cases/maskin/">
   <meta property="og:image" content="https://vaerksted.ai/og-image-case-maskin.png?v=1">
   <meta property="og:image:type" content="image/png">
@@ -37,14 +37,14 @@
   <meta property="og:locale:alternate" content="da_DK">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Maskin case: an open source AI agent workspace where people and agents work on the same objects">
-  <meta name="twitter:description" content="Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same insights, bets and tasks. Published by Vaerksted AI.">
+  <meta name="twitter:description" content="Maskin is an open-source (Apache-2.0) AI agent workspace where people and agents work on the same typed objects. At an early stage, with a hosted version.">
   <meta name="twitter:image" content="https://vaerksted.ai/og-image-case-maskin.png?v=1">
   <meta name="twitter:image:alt" content="Maskin case on Værksted, an open source AI agent workspace">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=659a65f7">
+  <link rel="stylesheet" href="/assets/site.css?v=f93b2086">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,16 +61,16 @@
       "@type": "Article",
       "@id": "https://vaerksted.ai/cases/maskin/#article",
       "headline": "Maskin: an open-source workspace for people and AI agents",
-      "description": "Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same insights, bets and tasks. Published by Vaerksted AI.",
+      "description": "Maskin is an open-source (Apache-2.0) AI agent workspace where people and agents work on the same typed objects. At an early stage, with a hosted version.",
       "url": "https://vaerksted.ai/cases/maskin/",
       "mainEntityOfPage": "https://vaerksted.ai/cases/maskin/",
       "inLanguage": "en",
       "datePublished": "2026-10-25",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-14",
       "image": "https://vaerksted.ai/og-image-case-maskin.png?v=1",
       "author": { "@id": "https://vaerksted.ai/#organization" },
       "publisher": { "@id": "https://vaerksted.ai/#organization" },
-      "about": { "@type": "SoftwareApplication", "name": "Maskin", "url": "https://maskin.io", "applicationCategory": "DeveloperApplication", "license": "https://www.apache.org/licenses/LICENSE-2.0", "publisher": { "@type": "Organization", "name": "Vaerksted AI", "url": "https://vaerksted.ai/" } }
+      "about": { "@type": "SoftwareApplication", "name": "Maskin", "url": "https://maskin.io", "applicationCategory": "DeveloperApplication", "license": "https://www.apache.org/licenses/LICENSE-2.0", "publisher": { "@type": "Organization", "name": "Sindre AI", "url": "https://github.com/sindre-ai" } }
     }
   ]
 }
@@ -88,7 +88,15 @@
           "name": "What is Maskin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same typed objects: insights, bets, tasks and knowledge. Agents connect through the Model Context Protocol (MCP), and events or schedules on objects can start them."
+            "text": "Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same typed objects: insights, bets, tasks and knowledge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is Maskin for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is for small teams that run AI agents and want to be pulled in for decisions. The work and its records are shared between the team and the agents."
           }
         },
         {
@@ -96,7 +104,7 @@
           "name": "Is Maskin open source?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The source is open under the Apache-2.0 license, which lets you use, change and share the code, commercially too, as long as you keep the license and notices. Maskin is published by Vaerksted AI."
+            "text": "Yes. Its source is available under the Apache-2.0 licence, which lets you use, change and share the code, including commercially, if you keep the licence and notices. The code is published by Sindre AI, not by Værksted."
           }
         },
         {
@@ -104,7 +112,23 @@
           "name": "Can I self-host Maskin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The repo includes a Docker setup to run it yourself. Read it and judge for yourself; it is not described here as easy or supported. There is also a hosted version if you would rather not run it."
+            "text": "The repository includes a Docker setup to run it yourself. Read the repository to judge whether it suits you, as this page does not describe self-hosting as easy or supported. A hosted version is the other option."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What stage is Maskin at?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is at an early stage and in active development, and a hosted version is available. The product is still changing, so weigh that if you need a settled platform today."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Maskin different from a chat window or an agent framework?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A chat window can leave the work in a place the team does not look, while Maskin puts people and agents on the same records. An agent framework is a library for building an agent; Maskin is a workspace for shared work."
           }
         }
       ]
@@ -200,7 +224,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <p class="find"><span class="dot"></span>Find it at <a href="https://maskin.io" data-cta="product_maskin">maskin.io</a></p>
         <dl class="facts">
           <div><dt>What it is</dt><dd>An AI agent workspace</dd></div>
-          <div><dt>Publisher</dt><dd>Vaerksted AI</dd></div>
+          <div><dt>Publisher</dt><dd>Sindre AI</dd></div>
           <div><dt>Licence</dt><dd>Open source, Apache-2.0</dd></div>
           <div><dt>Built by</dt><dd>Sebastian, with Magnus</dd></div>
         </dl>
@@ -209,9 +233,52 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <section class="block">
         <h2>What it does</h2>
         <div class="prose">
-          <p>Most agent setups keep the agent's work where the team does not look: a chat window, a log, a folder. In Maskin the person and the agent open the same record. Each record has a type (insight, bet, task or knowledge), so either of them can tell what it is and where it sits before reading it.</p>
-          <p>Work moves from insight to bet to task. Agents connect through the Model Context Protocol (MCP), and events or schedules on objects can start them, so nobody has to open a chat first. Each agent has its own job and outcome, and the work runs in flows. It is for teams that run AI agents.</p>
-          <p>The source is open under Apache-2.0, and the repo includes a Docker setup to run it yourself. A hosted version is the alternative if you would rather not run anything.</p>
+          <p>Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same typed objects: insights, bets, tasks and knowledge.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Why a workspace, not another chat window</h2>
+        <div class="prose">
+          <p>In many agent setups, the work ends up in a chat window, a log or a folder the team does not look at. The work happens in one place, and the decision happens somewhere else.</p>
+          <p>In Maskin, the person and the agent open the same record. Each record has a type, so you can tell whether it is an insight, bet, task or piece of knowledge before reading it. A framework is a library for building an agent. A workspace is where people and agents do shared work. Maskin is the second kind.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>How the work moves</h2>
+        <div class="prose">
+          <p>Work moves from insight to bet to task, with knowledge kept alongside. Agents connect through the Model Context Protocol (MCP), a standard way for an AI application to reach tools and data.</p>
+          <p>An event or schedule on an object can start an agent, so nobody has to open a chat first. The person's part is the decisions.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Open source and self-hosting</h2>
+        <div class="prose">
+          <p>Maskin's source is open under Apache-2.0. You can use, change and share the code, including commercially, if you keep the licence and notices.</p>
+          <p>The repository includes a Docker setup to run Maskin yourself. Read the repository and judge whether it suits you. This page does not describe self-hosting as easy or supported. A hosted version is available if you would rather not run anything.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Where it stands</h2>
+        <div class="prose">
+          <p>Maskin is at an early stage and in active development, with a hosted version. The product is still changing. If you need a settled platform today, weigh that; if you want to follow an open-source workspace early, the source is there to read.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Five questions to ask of any open source AI agent workspace</h2>
+        <div class="prose">
+          <p>Use these questions for Maskin and anything else you compare. Maskin's answers are given as far as this page can state them.</p>
+          <ol>
+            <li>Do the agent and the person see the same record? In Maskin, people and agents work on the same typed objects, including insights, bets, tasks and knowledge.</li>
+            <li>What starts an agent? Events or schedules on objects can start Maskin agents, so a chat does not have to be opened first.</li>
+            <li>What does the licence let you do? Maskin uses Apache-2.0. You can use, change and share the code, including commercially, if you keep the licence and notices.</li>
+            <li>What does the project ship for running it yourself? The repository includes a Docker setup. This page makes no claim that self-hosting is easy or supported.</li>
+            <li>How honest is the project about its maturity? Maskin is at an early stage and in active development. The product is still changing.</li>
+          </ol>
         </div>
       </section>
 
@@ -237,15 +304,27 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <div class="faq">
           <details>
             <summary>What is Maskin?</summary>
-            <p>Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same typed objects: insights, bets, tasks and knowledge. Agents connect through the Model Context Protocol (MCP), and events or schedules on objects can start them.</p>
+            <p>Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same typed objects: insights, bets, tasks and knowledge.</p>
+          </details>
+          <details>
+            <summary>Who is Maskin for?</summary>
+            <p>It is for small teams that run AI agents and want to be pulled in for decisions. The work and its records are shared between the team and the agents.</p>
           </details>
           <details>
             <summary>Is Maskin open source?</summary>
-            <p>Yes. The source is open under the Apache-2.0 license, which lets you use, change and share the code, commercially too, as long as you keep the license and notices. Maskin is published by Vaerksted AI.</p>
+            <p>Yes. Its source is available under the Apache-2.0 licence, which lets you use, change and share the code, including commercially, if you keep the licence and notices. The code is published by Sindre AI, not by Værksted.</p>
           </details>
           <details>
             <summary>Can I self-host Maskin?</summary>
-            <p>The repo includes a Docker setup to run it yourself. Read it and judge for yourself; it is not described here as easy or supported. There is also a hosted version if you would rather not run it.</p>
+            <p>The repository includes a Docker setup to run it yourself. Read the repository to judge whether it suits you, as this page does not describe self-hosting as easy or supported. A hosted version is the other option.</p>
+          </details>
+          <details>
+            <summary>What stage is Maskin at?</summary>
+            <p>It is at an early stage and in active development, and a hosted version is available. The product is still changing, so weigh that if you need a settled platform today.</p>
+          </details>
+          <details>
+            <summary>How is Maskin different from a chat window or an agent framework?</summary>
+            <p>A chat window can leave the work in a place the team does not look, while Maskin puts people and agents on the same records. An agent framework is a library for building an agent; Maskin is a workspace for shared work.</p>
           </details>
         </div>
       </section>

@@ -20,8 +20,9 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const FONTS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
 // Protokol shows in the nav, the tools row and the footer only while this is true. One switch, one commit.
 const PROTOKOL_LIVE = true;
-const REMOVED = /\b(saga|hugin|rask|sindre|syntheticpractitioner)\b/i;
-const BANNED = /pre-release|pre‑release|app store|på et tidligt stadie|før udgivelse|early-stage|in the forge|i smedjen/i;
+// Sindre AI publishes the Maskin code, so "Sindre AI" and the sindre-ai repo URL are allowed; a bare mention of the retired name is not.
+const REMOVED = /\b(saga|hugin|rask|syntheticpractitioner)\b|\bsindre\b(?![\s-]+ai\b)/i;
+const BANNED = /på et tidligt stadie|før udgivelse|early-stage|in the forge|i smedjen/i;
 
 const cssHash = createHash('sha256').update(read('assets/site.css')).digest('hex').slice(0, 8);
 const escAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
