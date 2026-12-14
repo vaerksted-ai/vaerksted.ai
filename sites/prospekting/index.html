@@ -1024,14 +1024,7 @@ html { overflow-x: clip; }
 .approach .tag { justify-self:start; font-size:.72rem; font-weight:600; color: var(--accent); border:1px solid var(--accent); border-radius:999px; padding:1px 8px; }
 
 /* pricing */
-.includes-h { font: var(--display-weight) 1.05rem/1.2 var(--font-display); letter-spacing: var(--display-track); margin: var(--s5) 0 var(--s3); }
-.tier { border-top:3px solid var(--accent); }
-.pricing-note { margin-top: var(--s4); color: var(--muted); font-size:.95rem; max-width: var(--measure); }
-.price-cta { margin-top: var(--s5); display:flex; gap: var(--s4); align-items:center; flex-wrap:wrap; }
 
-/* three plans, three columns at every wide width */
-@media (min-width: 760px) { .tiers { grid-template-columns: repeat(3, minmax(0,1fr)); } }
-@media (min-width: 1100px) { .tiers { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 .mini-site .body span { overflow-wrap: anywhere; }
 
 </style>
@@ -1049,7 +1042,6 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
     <a class="brand" href="https://prospekting.vaerksted.ai/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16 0a16 16 0 1 1 0 32a16 16 0 1 1 0-32z M10 10h12v12H10z"></path></svg><span>Prospekt</span></a>
     <nav class="topnav" aria-label="Page">
       <a class="navlink" href="#how">How it works</a>
-      <a class="navlink" href="#pricing">Pricing</a>
       <a class="navlink" href="#questions">Questions</a>
       <a class="btn top-join" href="#join" data-focus-email=""><span class="long">Sign up</span><span class="short">Sign up</span></a>
     </nav>
@@ -1316,41 +1308,6 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       </div>
     </section>
 
-    <section class="sec" data-section="pricing" id="pricing" aria-labelledby="pricing-h">
-      <h2 id="pricing-h">Pricing</h2>
-      <p class="intro">Every plan runs the same tool. The plans differ by how many lookups you get.</p>
-      <div class="tiers">
-        <article class="tier">
-          <h3>30 lookups</h3>
-          <span class="price">29 kr<span class="vat">a month, incl. VAT</span></span>
-          <p>For one person with a small list.</p>
-        </article>
-        <article class="tier">
-          <h3>100 lookups</h3>
-          <span class="price">59 kr<span class="vat">a month, incl. VAT</span></span>
-          <p>For one person with a steady list.</p>
-        </article>
-        <article class="tier">
-          <h3>Team</h3>
-          <span class="price">99 kr<span class="vat">per user a month, excl. VAT</span></span>
-          <p>For a team, 150 lookups per person.</p>
-        </article>
-      </div>
-      <h3 class="includes-h">Every plan includes</h3>
-      <ul class="chips">
-        <li>Danish firms only</li>
-        <li>Managing director named</li>
-        <li>Direct number or own work email</li>
-        <li>Allowed or not allowed answer</li>
-        <li>Missing stays missing</li>
-        <li>No sending</li>
-      </ul>
-      <p class="pricing-note">Extra lookups cost 2 kr. Access opens in waves: leave your email and a person replies within 1 working day with how you get in.</p>
-      <div class="price-cta">
-        <a class="btn" href="#join" data-focus-email="">Sign up</a>
-        <span class="small">Prospekt never emails or calls on its own.</span>
-      </div>
-    </section>
 
     <section class="sec" data-section="limits" id="limits" aria-labelledby="limits-h">
       <h2 id="limits-h">What Prospekt does not do</h2>
@@ -1367,8 +1324,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       <h2 id="faq-h">Questions</h2>
       <div class="faq">
         <details><summary>What does Prospekt do?</summary><p>It finds Danish firms that fit your customer profile, names the managing director, and reads a direct number or the firm's own work email from its site.</p></details>
-        <details><summary>What do I get when I sign up?</summary><p>Leave your email and we reply within 1 working day with how you get in.</p></details>
-        <details><summary>What does it cost?</summary><p>29 kr a month for 30 lookups, 59 kr for 100, or 99 kr per user for 150. Extra lookups cost 2 kr. The first two include VAT; Team excludes it.</p></details>
+        <details><summary>What do I get when I sign up?</summary><p>Leave your email and a person replies within one working day with how you get in. Pricing is shared in that reply.</p></details>
         <details><summary>Where do the values come from?</summary><p>The open company register and the firm's own website. The record shows where each value was read, and the date.</p></details>
         <details><summary>Will it find the owner?</summary><p>It names the managing director. It does not promise a named owner.</p></details>
         <details><summary>Does it send emails or make calls?</summary><p>No. It never sends anything and never makes a call.</p></details>
@@ -1395,7 +1351,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
     <section class="sec" data-section="join">
       <div class="join" id="join" aria-labelledby="join-h">
         <h2 id="join-h">Sign up to Prospekt</h2>
-        <p class="intro">Leave your email. Within 1 working day we email you how you get in.</p>
+        <p class="intro">Leave your email and a person replies within one working day with how you get in. Pricing is shared in that reply.</p>
         <form id="join-form" method="post" action="" data-endpoint="https://maskin.io/capture/prospekting-signup" novalidate data-err-email="Enter a valid email address." data-err-consent="Tick the box to continue." data-err-bot="Please wait a moment for the bot check to finish, then try again." data-msg-fail="Something went wrong. Please try again in a minute." data-msg-sending="Sending…">
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
           <input type="hidden" name="source" id="src" value="direct">
@@ -1413,7 +1369,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
           <div><button class="btn" type="submit">Sign up</button></div>
           <p class="status" id="status" role="status" aria-live="polite" hidden></p>
         </form>
-        <div class="done" id="done" hidden><h3>Thanks.</h3><p>You will get an email within 1 working day that says how you get in.</p></div>
+        <div class="done" id="done" hidden><h3>Thanks.</h3><p>You will get an email within 1 working day that says how you get in, and what it costs.</p></div>
       </div>
     </section>
   </main>
