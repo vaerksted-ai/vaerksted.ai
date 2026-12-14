@@ -123,9 +123,10 @@ a { color: inherit; }
 .levels p strong { color: var(--ink); }
 @media (min-width: 880px) { .levels { grid-template-columns: repeat(3, 1fr); } }
 
-/* 5 tiers */
+/* 4 tiers */
 .tiers { display:grid; gap: var(--s4); }
-@media (min-width: 880px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 880px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .tiers { grid-template-columns: repeat(4, 1fr); } }
 .tier { background:var(--surface); border:1px solid var(--rule); border-radius: var(--radius); padding: var(--s5); display:grid; gap: var(--s2); align-content:start; }
 .tier[data-featured] { border: 2px solid var(--accent); }
 .tier h3 { font-size:1.15rem; }
@@ -874,7 +875,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
           <span class="run-tag">Cloud</span>
           <h3>In the cloud</h3>
           <p>One log, reached from any computer and from web or phone AI tools.</p>
-          <ul><li>Your own storage or our cloud.</li><li>No computer has to stay on.</li><li>Sharing and roles with Teams.</li></ul>
+          <ul><li>In our cloud at 29 DKK, or in storage you own at 59 DKK.</li><li>No computer has to stay on.</li><li>Sharing and roles with Teams.</li></ul>
         </article>
       </div>
       <p class="fine">Cloud connects to Claude on the web. Web and phone tools connect through a connector.</p>
@@ -961,9 +962,10 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       <h2 id="tiers-h">What it costs</h2>
       <p class="intro">Free to start. Pay when the log needs to leave your computer.</p>
       <div class="tiers">
-        <div class="tier"><figure class="pic"><div class="shot" role="img" aria-label="A folder on your computer holding one plain text file per decision."><div class="shot-bar"><i></i><i></i><i></i><b>Your computer</b></div><div class="shot-body"><span class="m-path">Documents / decisions</span><div class="m-rows"><div class="m-file"><span class="m-doc"></span>loan-turned-down.txt</div><div class="m-file"><span class="m-doc"></span>claim-over-amount.txt</div><div class="m-file"><span class="m-doc"></span>letter-reworded.txt</div></div></div></div><figcaption>Plain text files in a folder you choose.</figcaption></figure><h3>Free</h3><p class="price">0 DKK<span class="vat">a month</span></p><p>Plain files in a folder you choose. Nothing is sent to us.</p></div>
-        <div class="tier" data-featured=""><figure class="pic"><div class="shot" role="img" aria-label="A cloud log where a record shows two versions, version 2 and version 1, both kept."><div class="shot-bar"><i></i><i></i><i></i><b>Cloud</b></div><div class="shot-body"><div class="m-rows"><div class="m-row"><span>Loan application turned down</span><span class="m-tag">Version 2</span></div><div class="m-row"><span>Loan application turned down</span><span class="m-tag">Version 1</span></div></div><span class="m-note">In our cloud, every change is kept.</span></div></div><figcaption>Earlier versions can be seen.</figcaption></figure><h3>Cloud</h3><p class="price">29 DKK a month<span class="vat">incl. VAT</span></p><p>The same log, over the internet, for web and phone tools. Cloud connects to Claude on the web. Every change to a record is kept.</p></div>
-        <div class="tier"><figure class="pic"><div class="shot" role="img" aria-label="A sharing screen with two groups, one that can edit and one that can view."><div class="shot-bar"><i></i><i></i><i></i><b>Share</b></div><div class="shot-body"><div class="m-rows"><div class="m-row"><span>Risk team</span><span class="m-role on">Can edit</span></div><div class="m-row"><span>Caseworkers</span><span class="m-role">Can view</span></div></div></div></div><figcaption>Choose who can edit and who can view.</figcaption></figure><h3>Teams</h3><p class="price">99 DKK per user a month<span class="vat">excl. VAT</span></p><p>Adds sharing and roles.</p></div>
+        <div class="tier"><figure class="pic"><div class="shot" role="img" aria-label="A folder on your computer holding one plain text file per decision."><div class="shot-bar"><i></i><i></i><i></i><b>Your computer</b></div><div class="shot-body"><span class="m-path">Documents / decisions</span><div class="m-rows"><div class="m-file"><span class="m-doc"></span>loan-turned-down.txt</div><div class="m-file"><span class="m-doc"></span>claim-over-amount.txt</div><div class="m-file"><span class="m-doc"></span>letter-reworded.txt</div></div></div></div><figcaption>Plain text files in a folder you choose.</figcaption></figure><h3>Free</h3><p class="price">0 DKK<span class="vat">a month</span></p><p>Plain files in a folder you choose, read in a web log on your own computer. Works offline, nothing sent to us, and no limit on how many decisions you keep.</p></div>
+        <div class="tier" data-featured=""><figure class="pic"><div class="shot" role="img" aria-label="A cloud log where a record shows two versions, version 2 and version 1, both kept."><div class="shot-bar"><i></i><i></i><i></i><b>Cloud</b></div><div class="shot-body"><div class="m-rows"><div class="m-row"><span>Loan application turned down</span><span class="m-tag">Version 2</span></div><div class="m-row"><span>Loan application turned down</span><span class="m-tag">Version 1</span></div></div><span class="m-note">In our cloud, every change is kept.</span></div></div><figcaption>Earlier versions can be seen.</figcaption></figure><h3>Cloud</h3><p class="price">29 DKK a month<span class="vat">incl. VAT</span></p><p>The same log over the internet for one person, kept in our cloud. Every change is kept, Claude on the web reaches it through the connector, and you can export the log.</p></div>
+        <div class="tier"><figure class="pic"><div class="shot" role="img" aria-label="A folder in storage you own, holding the decision files, with only the fingerprints kept by Vaerksted."><div class="shot-bar"><i></i><i></i><i></i><b>Your storage</b></div><div class="shot-body"><span class="m-path">Your bucket / decisions</span><div class="m-rows"><div class="m-file"><span class="m-doc"></span>loan-turned-down.txt</div><div class="m-file"><span class="m-doc"></span>claim-over-amount.txt</div></div><span class="m-note">Only the fingerprints leave your storage.</span></div></div><figcaption>The records stay in your storage.</figcaption></figure><h3>Own storage</h3><p class="price">59 DKK a month<span class="vat">incl. VAT</span></p><p>Everything in Cloud for one person, with the records kept in storage you own. We hold only the fingerprints, so an old entry cannot be changed unnoticed.</p></div>
+        <div class="tier"><figure class="pic"><div class="shot" role="img" aria-label="A sharing screen with two groups, one that can edit and one that can view."><div class="shot-bar"><i></i><i></i><i></i><b>Share</b></div><div class="shot-body"><div class="m-rows"><div class="m-row"><span>Risk team</span><span class="m-role on">Can edit</span></div><div class="m-row"><span>Caseworkers</span><span class="m-role">Can view</span></div></div></div></div><figcaption>Choose who can edit and who can view.</figcaption></figure><h3>Teams</h3><p class="price">99 DKK per user a month<span class="vat">excl. VAT</span></p><p>Cloud for a team in our cloud, with sharing and roles, per user. 123.75 DKK incl. VAT per user.</p></div>
       </div>
       <p class="pricing-cta"><a class="btn" href="#join" data-focus-email="">Join the waitlist</a></p>
     </section>
@@ -973,12 +975,12 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       <div class="faq">
         <details><summary>Does it work with ChatGPT?</summary><p>Yes, in the ChatGPT desktop app, with ChatGPT Work and a local folder. Available on Plus, Pro, Business and Enterprise. Plans can change.</p></details>
         <details><summary>Does it decide for me?</summary><p>No. It asks what is missing, rates the decision and keeps the record. You decide.</p></details>
-        <details><summary>Where are my records?</summary><p>Free: plain files on your computer. Cloud: your own storage or Vaerksted’s cloud.</p></details>
+        <details><summary>Where are my records?</summary><p>Free: plain files on your computer. Cloud: Vaerksted’s cloud, 29 DKK. Own storage: your own storage, 59 DKK.</p></details>
         <details><summary>Can more than one person use it?</summary><p>Cloud keeps the log in the cloud, so you can reach it from any computer. Teams adds sharing and roles.</p></details>
         <details><summary>Can I export my records?</summary><p>Yes. Every record is plain markdown, and Cloud can export the log.</p></details>
         <details><summary>Does it watch what we do?</summary><p>No. It records what you or your tool reports. It does not read chats, watch screens or detect decisions on its own.</p></details>
         <details><summary>Is it legal advice, or does it make us compliant?</summary><p>No. It is a record you keep. It does not replace legal advice, your own AI logs or your obligations.</p></details>
-        <details><summary>What does it cost?</summary><p>Free costs nothing. Cloud is 29 DKK a month incl. VAT. Teams is 99 DKK per user a month excl. VAT.</p></details>
+        <details><summary>What does it cost?</summary><p>Free costs nothing. Cloud is 29 DKK a month incl. VAT and own storage is 59 DKK a month incl. VAT. Teams is 99 DKK per user a month excl. VAT, 123.75 DKK incl. VAT.</p></details>
       </div>
     </section>
 
@@ -989,7 +991,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
         <form id="join-form" method="post" action="" data-endpoint="https://maskin.io/capture/decision-log-waitlist" novalidate="" data-err-email="Enter a valid email address." data-err-consent="Tick the box to continue." data-err-bot="Please wait a moment for the bot check to finish, then try again." data-msg-fail="Something went wrong. Please try again in a minute." data-msg-sending="Sending…">
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
           <input type="hidden" name="source" id="src" value="direct">
-          <input type="hidden" name="consent_version" value="decision-log-v3">
+          <input type="hidden" name="consent_version" value="decision-log-v4">
           <div>
             <label class="field" for="email">Your email</label>
             <input type="email" id="email" name="email" required="" autocomplete="email" placeholder="you@example.com" aria-describedby="email-err">
