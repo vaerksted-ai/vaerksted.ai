@@ -511,6 +511,10 @@ input[type=email] { background: var(--surface); }
 .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--s2) var(--s5); margin-bottom: 0; }
 .chips li { border: 0; background: none; padding: 0 0 0 28px; position: relative; border-radius: 0; }
 .chips li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 6px; height: 11px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(40deg); }
+/* v10: the sixth line is backing, not a factor: dot mark, muted, with its label under it */
+.chips li.backing { grid-column: 1 / -1; color: var(--muted); }
+.chips li.backing::before { width: 6px; height: 6px; border: 0; border-radius: 50%; background: var(--muted); top: .58em; left: 5px; transform: none; }
+.chips li.backing .note { display: block; font-size: .85rem; line-height: 1.45; margin-top: 2px; }
 .sec[data-section="get"] > .intro[style] { margin-top: var(--s6) !important; margin-bottom: var(--s3) !important; font-weight: 600; color: var(--ink); }
 
 /* tool tabs: one icon cell per tool */
@@ -671,7 +675,7 @@ footer { margin-top: var(--s4); padding-top: var(--s5); }
       <p class="intro">Din egen vurdering af, hvor meget en beslutning betyder. Det er ikke en juridisk risikoklasse.</p>
       <ul class="levels"><li><figure class="pic"><div class="shot" role="img" aria-label="Et rødt resultat: Afvis en skadessag over det fastsatte beløb. Over det beløb, du har sat, og svær at gøre om."><div class="shot-bar"><i></i><i></i><i></i><b>Vurdering</b></div><div class="shot-body"><div class="m-result"><div class="m-light a"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level a">Rød</span><span class="m-title">Afvis en skadessag over det fastsatte beløb</span><span class="m-reason">Skadessag over et beløb, du har sat. Svær at gøre om.</span></div></div></div></div></figure><p><strong>Rød.</strong> En skadessag over et beløb, du har sat, eller en beslutning, der er svær at gøre om.</p></li><li><figure class="pic"><div class="shot" role="img" aria-label="Et gult resultat: Låneansøgning afvist. En sagsbehandler bør se på den igen."><div class="shot-bar"><i></i><i></i><i></i><b>Vurdering</b></div><div class="shot-body"><div class="m-result"><div class="m-light b"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level b">Gul</span><span class="m-title">Låneansøgning afvist</span><span class="m-reason">En sagsbehandler bør se på den igen.</span></div></div></div></div></figure><p><strong>Gul.</strong> En lånebeslutning, som en sagsbehandler bør se på igen.</p></li><li><figure class="pic"><div class="shot" role="img" aria-label="Et grønt resultat: Omformuler et standardbrev. En rutinesag."><div class="shot-bar"><i></i><i></i><i></i><b>Vurdering</b></div><div class="shot-body"><div class="m-result"><div class="m-light c"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level c">Grøn</span><span class="m-title">Omformuler et standardbrev</span><span class="m-reason">En rutinesag.</span></div></div></div></div></figure><p><strong>Grøn.</strong> En rutinesag.</p></li></ul>
       <p class="intro" style="margin-top:var(--s6);margin-bottom:var(--s3)">Den ser på:</p>
-      <ul class="chips"><li>Risiko</li><li>Hvor mange penge det drejer sig om</li><li>Berørte personer</li><li>Virkning nu og senere</li><li>Om beslutningen kan gøres om</li><li>Om beslutningen er vurderet sammen med andre eller understøttet af dokumentation</li></ul>
+      <ul class="chips"><li>Risiko</li><li>Hvor mange penge det drejer sig om</li><li>Berørte personer</li><li>Virkning nu og senere</li><li>Om beslutningen kan gøres om</li><li class="backing">Om beslutningen er vurderet sammen med andre eller understøttet af dokumentation<span class="note">Vises ved siden af farven og ændrer den ikke.</span></li></ul>
     </section>
 
     <section class="sec" data-section="tools" aria-labelledby="tools-h">
@@ -901,6 +905,7 @@ footer { margin-top: var(--s4); padding-top: var(--s5); }
 </script>
 </body>
 </html>
+
 
 
 
