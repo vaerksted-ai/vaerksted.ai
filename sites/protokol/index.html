@@ -865,6 +865,28 @@ html { overflow-x: clip; }
 .gates { list-style:none; margin:0 0 var(--s5); padding:0; display:flex; flex-wrap:wrap; gap: var(--s2); font-size:.9rem; }
 .gates li { border:1px solid var(--rule); background: var(--surface); border-radius:999px; padding: 5px 12px; color: var(--muted); }
 .gates li.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight:600; }
+
+/* ---- v14: background context card ---- */
+.context { background: var(--surface); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius: calc(var(--radius) + 8px); padding: var(--s5); display:grid; gap: var(--s4); }
+.context-list { list-style:none; margin:0; padding:0; display:grid; gap: var(--s3); }
+.context-list li { display:grid; gap:2px; align-content:start; }
+.context-list b { font: var(--display-weight) 1.02rem/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.context-list span { color: var(--muted); font-size:.95rem; }
+.context-note { border-top:1px solid var(--rule); padding-top: var(--s3); }
+.context .fine { margin:0; }
+@media (min-width: 880px) { .context-list { grid-template-columns: repeat(3, 1fr); gap: var(--s5); } }
+.m-box { justify-self:start; }
+
+/* ---- v15: the everyday chat case ---- */
+.chat-shot { max-width: 760px; margin: 0; }
+.chat-shot .shot-body { gap: var(--s2); }
+
+/* ---- v15: two-up blocks ---- */
+.two-up { display:grid; gap: var(--s4); }
+.block { border-top:2px solid var(--accent); padding-top: var(--s3); display:grid; gap: var(--s1); align-content:start; }
+.block b { font: var(--display-weight) 1.02rem/1.2 var(--font-display); }
+.block span { color: var(--muted); font-size:.95rem; }
+@media (min-width: 700px) { .two-up { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s5); } }
 </style>
 <script>document.documentElement.className+=" js"</script>
 <meta name="page-type" content="waitlist">
@@ -893,8 +915,8 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
     <main id="top">
     <section class="hero" data-section="hero">
       <div class="copy">
-        <h1>The decision log, now that AI decides too</h1>
-        <p class="lead">Protokol rates each decision as it happens, holds the risky ones until two people confirm, and keeps one record you can search later.</p>
+        <h1>A record of every decision your AI makes</h1>
+        <p class="lead">AI now approves claims, rejects applications and prices risk. Protokol rates each decision, holds the high-risk ones for a person to review and approve, and keeps the record of who decided and who approved.</p>
         <div class="cta">
           <a class="btn" href="#join" data-focus-email="">Join the waitlist</a>
           <a class="link" href="#river">See how it works</a>
@@ -903,24 +925,24 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       <div class="visual" data-slot="hero-visual">
         <div class="car" data-carousel aria-roledescription="carousel" aria-label="How Protokol works">
           <div class="car-view">
-            <div class="car-slide on" data-slide data-name="Decides" role="group" aria-roledescription="slide" aria-label="Step 1 of 3: The AI decides">
-              <p class="car-kicker">1. The AI decides</p>
-              <figure class="pic"><div class="shot" role="img" aria-label="A chat. The AI says it approved 40,000 DKK extra on a claim. Protokol replies that it is recorded and rated red, over the limit set."><div class="shot-bar"><i></i><i></i><i></i><b>AI assistant</b></div><div class="shot-body"><div class="msg me">I approved 40,000 DKK extra on the claim.</div><div class="msg bot"><span class="who">Protokol</span>Recorded. Red: over the limit you set.</div></div></div></figure>
+            <div class="car-slide on" data-slide data-name="Decides" role="group" aria-roledescription="slide" aria-label="Step 1 of 3: The system decides">
+              <p class="car-kicker">1. The system decides</p>
+              <figure class="pic"><div class="shot" role="img" aria-label="A decision record. Claim CL-4417 is declined by model 2.3 and rated red. Nobody has reviewed it, so it is held."><div class="shot-bar"><i></i><i></i><i></i><b>Decision</b></div><div class="shot-body"><div class="m-result"><div class="m-light a"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level a">Red</span><span class="m-title">Claim CL-4417 declined</span><span class="m-reason">The model declined it. A person must review.</span></div></div><div class="m-facts"><span>Decided by</span><span>Model 2.3</span><span>Reviewed by</span><span>Nobody yet</span><span>Status</span><span>Waiting for a person</span></div></div></div></figure>
             </div>
-            <div class="car-slide" data-slide data-name="Rates" role="group" aria-roledescription="slide" aria-label="Step 2 of 3: Protokol rates it" aria-hidden="true">
-              <p class="car-kicker">2. Protokol rates it</p>
-              <figure class="pic"><div class="shot" role="img" aria-label="A red rating for the decision, with the reason and three facts: the claimant is affected, it cannot be undone, and it is held until two people confirm."><div class="shot-bar"><i></i><i></i><i></i><b>Rating</b></div><div class="shot-body"><div class="m-result"><div class="m-light a lg"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level a">Red</span><span class="m-title">Extra 40,000 DKK on a claim</span><span class="m-reason">Over the limit, and outside the mandate.</span></div></div><div class="m-facts"><span>People affected</span><span>The claimant</span><span>Can be undone</span><span>No</span><span>Held</span><span>Until two people confirm</span></div></div></div></figure>
+            <div class="car-slide" data-slide data-name="Reviews" role="group" aria-roledescription="slide" aria-label="Step 2 of 3: A person reviews it" aria-hidden="true">
+              <p class="car-kicker">2. A person reviews it</p>
+              <figure class="pic"><div class="shot" role="img" aria-label="A review screen. The model declined the claim on policy 4.2, clause 7. The reviewer can approve the decline or change it."><div class="shot-bar"><i></i><i></i><i></i><b>Review</b></div><div class="shot-body"><div class="m-head"><span class="m-label">Claim CL-4417</span><span class="m-pill">Red</span></div><div class="m-facts"><span>Model says</span><span>Pre-existing condition</span><span>Policy</span><span>4.2, clause 7</span><span>Confidence</span><span>0.91</span></div><span class="m-btn">Approve the decline</span><span class="m-box">Change the decision</span></div></div></figure>
             </div>
-            <div class="car-slide" data-slide data-name="Log" role="group" aria-roledescription="slide" aria-label="Step 3 of 3: It is in the log" aria-hidden="true">
-              <p class="car-kicker">3. It is in the log</p>
+            <div class="car-slide" data-slide data-name="Log" role="group" aria-roledescription="slide" aria-label="Step 3 of 3: It is on the record" aria-hidden="true">
+              <p class="car-kicker">3. It is on the record</p>
               <figure class="pic"><div class="shot" role="img" aria-label="The log. A search for claim shows three records with red, amber and green ratings."><div class="shot-bar"><i></i><i></i><i></i><b>Protokol</b></div><div class="shot-body"><div class="m-search"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><em>claim</em></div><div class="m-rows"><div class="m-row"><span class="m-dot a"></span><span>Extra 40,000 DKK on a claim</span><span class="m-tag">Red</span></div><div class="m-row"><span class="m-dot b"></span><span>Claim over the set amount</span><span class="m-tag">Amber</span></div><div class="m-row"><span class="m-dot c"></span><span>Reminder letter reworded</span><span class="m-tag">Green</span></div></div></div></div></figure>
             </div>
           </div>
           <div class="car-bar">
             <div class="car-dots">
               <button class="car-dot" type="button" data-go aria-current="true">Decides</button>
-              <button class="car-dot" type="button" data-go>Rates</button>
-              <button class="car-dot" type="button" data-go>Log</button>
+              <button class="car-dot" type="button" data-go>Reviews</button>
+              <button class="car-dot" type="button" data-go>Record</button>
             </div>
             <div class="car-arrows">
               <button class="car-arrow" type="button" data-prev aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
@@ -933,21 +955,35 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
     </section>
 
     <section class="sec" data-section="problem" aria-labelledby="problem-h">
-      <h2 id="problem-h">What goes missing</h2>
-      <p class="intro">Projects have kept decision logs for years. AI made the gap wider.</p>
+      <h2 id="problem-h">AI decides about people now</h2>
+      <p class="intro">Claims, applications and triage. Most of it happens inside a system, and nobody outside it can see who decided.</p>
       <div class="problems">
         <article class="problem">
-          <h3>The AI decides quietly</h3>
-          <p>It approves, declines or routes a case inside a chat. The reasoning never leaves the chat.</p>
+          <h3>The model decides, nobody sees it</h3>
+          <p>It declines a claim, scores a patient, rejects an application. The person affected is never told what decided.</p>
         </article>
         <article class="problem">
-          <h3>The decision is in a thread</h3>
-          <p>It was agreed in a call, an email and a Slack thread. Nobody wrote down what was agreed.</p>
+          <h3>A person reviews, nothing is written</h3>
+          <p>Someone approves or overrides in a queue. By Friday nobody can say who, or why.</p>
         </article>
         <article class="problem">
-          <h3>The gate asks for a list</h3>
-          <p>Before the steering committee meets, someone rebuilds the decisions by hand, from memory.</p>
+          <h3>The regulator asks for the record</h3>
+          <p>The Act expects human oversight and logs from December 2027. The team has neither, and rebuilds both by hand.</p>
         </article>
+      </div>
+      <p class="fine">In one documented case, an insurer denied 300,000 claims in two months, at about 1.2 seconds each. Source: ProPublica, 2023.</p>
+    </section>
+
+    <section class="sec" data-section="context" aria-labelledby="context-h">
+      <h2 id="context-h">The direction is already set</h2>
+      <p class="intro">EU rules put credit, insurance and emergency health triage on the high-risk list. The duties start on 2 December 2027.</p>
+      <div class="context">
+        <ul class="context-list">
+          <li><b>Oversight</b><span>The person must understand the output, override it, or stop the system.</span></li>
+          <li><b>Logs</b><span>The organisation using the system keeps them, for at least six months.</span></li>
+          <li><b>High risk</b><span>Credit, insurance and health are named in the Act.</span></li>
+        </ul>
+        <div class="context-note"><p class="fine">Protokol is a record you keep. It is not a compliance product, and it does not make you compliant.</p></div>
       </div>
     </section>
 
@@ -966,33 +1002,59 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       <h2 id="river-h">How a decision moves</h2>
       <p class="intro">Every decision takes the same path. Most stop at the log.</p>
       <div class="flow">
-        <div class="flow-step"><span class="n">1</span><b>It happens</b><span>In a chat, a meeting or a ticket.</span></div>
-        <div class="flow-step"><span class="n">2</span><b>Protokol rates it</b><span>Red, amber or green, in the moment.</span></div>
-        <div class="flow-step"><span class="n">3</span><b>Someone confirms</b><span>Amber goes to the owner. Red needs two people.</span></div>
-        <div class="flow-step"><span class="n">4</span><b>It is in the log</b><span>With the basis, the people and the date.</span></div>
+        <div class="flow-step"><span class="n">1</span><b>The system decides</b><span>A model scores, ranks or declines.</span></div>
+        <div class="flow-step"><span class="n">2</span><b>Protokol rates it</b><span>How much is at stake, in the moment.</span></div>
+        <div class="flow-step"><span class="n">3</span><b>A person reviews</b><span>High risk waits for a named reviewer to approve or change it.</span></div>
+        <div class="flow-step"><span class="n">4</span><b>The record</b><span>Who decided, who approved, on what basis, and when.</span></div>
       </div>
-      <p class="flow-branch"><span class="m-dot a"></span>Red outside the mandate also goes to the gate.</p>
+      <p class="flow-branch"><span class="m-dot a"></span>Outside the mandate, it also goes to the committee.</p>
     </section>
 
     <section class="sec" data-section="cases" aria-labelledby="cases-h">
-      <h2 id="cases-h">Tuesday, in the chat</h2>
-      <p class="intro">The decisions that never reach a meeting still get a record.</p>
+      <h2 id="cases-h">Where it decides about people</h2>
+      <p class="intro">The system decides, a person signs, the record keeps both.</p>
       <div class="cases">
         <article class="case">
-          <h3>When the AI decides</h3>
-          <figure class="pic"><div class="shot" role="img" aria-label="An AI approves an extra payment. Protokol records it with the model, the version, what it was based on and a red rating."><div class="shot-bar"><i></i><i></i><i></i><b>AI assistant</b></div><div class="shot-body"><div class="msg me">Approved 40,000 DKK extra on the claim.</div><div class="msg bot"><span class="who">Protokol</span>Recorded. Red: over the limit you set.</div><div class="m-saved a"><span class="m-dot a"></span><span>Extra 40,000 DKK on a claim</span><small>Model 2.3 · 14:32 · Red</small></div></div></div></figure>
-          <p>Recorded as it happens, with the model, the version and what it was based on.</p>
+          <h3>Insurance claims</h3>
+          <figure class="pic"><div class="shot" role="img" aria-label="A decision record. Claim CL-4417 is declined by model 2.3, rated red, and waiting for a claims handler to review it."><div class="shot-bar"><i></i><i></i><i></i><b>Record</b></div><div class="shot-body"><div class="m-head"><span class="m-level a">Red</span><span class="m-pill">Changed by a person</span></div><span class="m-title">Claim CL-4417 declined</span><dl class="m-rec"><dt>Decided by</dt><dd>Model 2.3, 09:41</dd><dt>Reviewed by</dt><dd>Mette Holm, claims handler</dd><dt>Action</dt><dd>Overturned, 15:02</dd></dl></div></div></figure>
+          <p>The handler overturns the decline. The record shows the model, the handler and the change.</p>
         </article>
         <article class="case">
-          <h3>When it was agreed in a meeting</h3>
-          <figure class="pic"><div class="shot" role="img" aria-label="A chat after a meeting. Someone says the launch was moved to March. Protokol records it as amber because it changes the agreed scope."><div class="shot-bar"><i></i><i></i><i></i><b>AI assistant</b></div><div class="shot-body"><div class="msg me">We agreed to push the launch to March.</div><div class="msg bot"><span class="who">Protokol</span>Recorded. Amber: it changes the agreed scope.</div><div class="m-saved b"><span class="m-dot b"></span><span>Launch moved to March</span><small>Meeting · 11:20 · Amber</small></div></div></div></figure>
-          <p>Typed in one line after the call, with the reason and who agreed.</p>
+          <h3>Credit</h3>
+          <figure class="pic"><div class="shot" role="img" aria-label="A decision record. Application 5521 is declined by model 3.0 and approved by a credit officer, Lena Fischer."><div class="shot-bar"><i></i><i></i><i></i><b>Record</b></div><div class="shot-body"><div class="m-head"><span class="m-level a">Red</span><span class="m-pill">Approved by a person</span></div><span class="m-title">Application 5521 declined</span><dl class="m-rec"><dt>Decided by</dt><dd>Model 3.0, 08:12</dd><dt>Reviewed by</dt><dd>Lena Fischer, credit officer</dd><dt>Action</dt><dd>Approved, 14 Jan 09:20</dd></dl></div></div></figure>
+          <p>The applicant asks why. The record answers with the model, the officer and the basis.</p>
         </article>
         <article class="case">
-          <h3>When it is high risk</h3>
-          <figure class="pic"><div class="shot" role="img" aria-label="A red decision held. One of two confirmations done, nobody has seen it yet, and a button sends it to the steering committee."><div class="shot-bar"><i></i><i></i><i></i><b>Held</b></div><div class="shot-body"><div class="m-result"><div class="m-light a"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level a">Red</span><span class="m-title">Extra 40,000 DKK on a claim</span></div></div><div class="msg bot"><span class="who">Protokol</span>Has your manager seen this, and one more?</div><div class="m-facts"><span>Confirmed by</span><span>1 of 2</span><span>Seen by</span><span>Nobody yet</span><span>Goes to</span><span>Steering committee</span></div><span class="m-btn">Send to the gate</span></div></div></figure>
-          <p>Red waits for two confirmations, and goes to the manager or the steering committee when it is outside the mandate.</p>
+          <h3>Health</h3>
+          <figure class="pic"><div class="shot" role="img" aria-label="A decision record. A prior authorisation is denied by model 1.8 and changed by a doctor, A. Saleh."><div class="shot-bar"><i></i><i></i><i></i><b>Record</b></div><div class="shot-body"><div class="m-head"><span class="m-level b">Amber</span><span class="m-pill">Changed by two clinicians</span></div><span class="m-title">Prior authorisation denied</span><dl class="m-rec"><dt>Decided by</dt><dd>Model 1.8, 07:45</dd><dt>Reviewed by</dt><dd>Dr A. Saleh, Dr K. Lund</dd><dt>Action</dt><dd>Changed, 09:12</dd></dl></div></div></figure>
+          <p>Two clinicians overturn the model. Both are on the record, with the time.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="sec" data-section="chat" aria-labelledby="chat-h">
+      <h2 id="chat-h">Every day, in the chat</h2>
+      <p class="intro">Most decisions never reach a meeting. They are agreed in a message, and forgotten by Friday.</p>
+      <figure class="pic chat-shot"><div class="shot" role="img" aria-label="A chat. A person says a loan application was turned down. Protokol asks who reviewed it and what it was based on. The person answers, and Protokol records it as amber, for the owner to look at again."><div class="shot-bar"><i></i><i></i><i></i><b>AI assistant</b></div><div class="shot-body"><div class="msg me">We turned down a loan application today.</div><div class="msg bot"><span class="who">Protokol</span>Who reviewed it, and what was it based on?</div><div class="msg me">The caseworker. Credit file and income statement.</div><div class="msg bot"><span class="who">Protokol</span>Recorded. Amber: the owner should look at it again.</div><div class="m-saved b"><span class="m-dot b"></span><span>Loan application turned down</span><small>Caseworker · 14:32 · Amber</small></div></div></div><figcaption>One line from the person is enough. Protokol asks the two questions that make a record.</figcaption></figure>
+    </section>
+
+    <section class="sec" data-section="builders" aria-labelledby="builders-h">
+      <h2 id="builders-h">If you build agents</h2>
+      <p class="intro">Your agent decides hundreds of times a night. Every decision writes a record, and the trail is one search away.</p>
+      <div class="two-up">
+        <div class="block"><b>Volume</b><span>Thousands of records a day, one file per decision or one hosted log.</span></div>
+        <div class="block"><b>By customer, by day, by rule</b><span>Find every decision an agent made, and what it was based on.</span></div>
+        <div class="block"><b>No change to the model</b><span>Point the agent at a folder, or connect it to Cloud.</span></div>
+      </div>
+    </section>
+
+    <section class="sec" data-section="record" aria-labelledby="record-h">
+      <h2 id="record-h">What goes in the record</h2>
+      <div class="two-up">
+        <div class="block"><b>In the record</b><span>The decision, the basis as you state it, the model and version, the people and the time.</span></div>
+        <div class="block"><b>Where it lives</b><span>A folder on your computer, our cloud, or storage you own.</span></div>
+        <div class="block"><b>Who reads it</b><span>You, and the people you name. Nothing is sent to us on Free.</span></div>
+        <div class="block"><b>How long</b><span>Until you delete it. Export any time.</span></div>
       </div>
     </section>
 
@@ -1020,9 +1082,9 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
               <div class="pl-row"><span class="m-dot b"></span><span><b>Supplier contract cancelled</b><small>5 Dec · Finance</small></span></div>
             </div>
             <div class="pl-detail">
-              <div class="m-head"><span class="m-level a">Red</span><span class="m-pill">Held</span></div>
+              <div class="m-head"><span class="m-level a">Red</span><span class="m-pill">Changed by a person</span></div>
               <h4>Extra 40,000 DKK on a claim</h4>
-              <dl class="m-rec"><dt>When</dt><dd>9 Dec 2026, 14:32</dd><dt>Decided by</dt><dd>AI model, version 2.3</dd><dt>Based on</dt><dd>Claim file, policy 4.2</dd><dt>Confirmed by</dt><dd>1 of 2</dd><dt>Initiative</dt><dd>Claims automation</dd><dt>Gate</dt><dd>Steering committee, 14 Jan</dd></dl>
+              <dl class="m-rec"><dt>When</dt><dd>9 Dec 2026, 14:32</dd><dt>Decided by</dt><dd>AI model, version 2.3</dd><dt>Based on</dt><dd>Claim file, policy 4.2</dd><dt>Reviewed by</dt><dd>Mette Holm</dd><dt>Action</dt><dd>Overturned</dd><dt>Initiative</dt><dd>Claims automation</dd><dt>Gate</dt><dd>Steering committee, 14 Jan</dd></dl>
             </div>
           </div>
           <div class="pl-foot"><span>~/Documents/decisions</span><span>4 records</span></div>
@@ -1049,7 +1111,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       <ul class="levels">
         <li>
           <div class="m-light a lg"><i></i><i></i><i></i></div>
-          <p><strong>Red.</strong> Over a limit you set, outside the mandate, or hard to undo. Held until two people confirm, then sent to the manager or the steering committee.</p>
+          <p><strong>Red.</strong> Over a limit you set, outside the mandate, or hard to undo. Held until a person reviews and approves it. Outside the mandate, two people and the committee.</p>
         </li>
         <li>
           <div class="m-light b lg"><i></i><i></i><i></i></div>
@@ -1064,7 +1126,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       <ul class="chips">
         <li>Risk</li><li>Money involved</li><li>People affected</li><li>Impact now and later</li><li>Whether it can be undone</li>
       </ul>
-      <p class="backing"><span>Beside the colour.</span> Whether it was confirmed by two people, and backed by a source. It never changes the colour.</p>
+      <p class="backing"><span>Beside the colour.</span> Whether a person reviewed it, and whether it is backed by a source. A person can change the rating, and the change is on the record.</p>
     </section>
 
     <section class="sec" data-section="runs" aria-labelledby="runs-h">
@@ -1110,7 +1172,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       <div class="tiers">
         <div class="tier"><h3>Free</h3><p class="price">0 DKK<span class="vat">a month</span></p><p>Plain files in a folder you choose, read in a web log on your computer. Works offline, and no limit on how many decisions you keep.</p></div>
         <div class="tier" data-featured=""><h3>Cloud</h3><p class="price">29 DKK<span class="vat">a month, incl. VAT</span></p><p>One log in our cloud, reached from any computer and from web AI tools. Every version kept, and you can export the log.</p></div>
-        <div class="tier"><h3>Own storage</h3><p class="price">59 DKK<span class="vat">a month, incl. VAT</span></p><p>Cloud, with the records kept in storage you own. We hold only the fingerprints, so an old entry cannot be changed unnoticed.</p></div>
+        <div class="tier"><h3>Own storage</h3><p class="price">59 DKK<span class="vat">a month, incl. VAT</span></p><p>Cloud, with the records kept in storage you own. We hold only a fingerprint of each record, so a change can be detected on export.</p></div>
         <div class="tier"><h3>Teams</h3><p class="price">99 DKK<span class="vat">per user a month, excl. VAT</span><span class="vat">123.75 DKK incl. VAT</span></p><p>Cloud for a team in our cloud, with sharing and roles.</p></div>
       </div>
       <p class="pricing-cta"><a class="btn" href="#join" data-focus-email="">Join the waitlist</a></p>
@@ -1119,8 +1181,9 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
     <section class="sec" data-section="faq" id="questions" aria-labelledby="faq-h">
       <h2 id="faq-h">Questions</h2>
       <div class="faq">
-        <details><summary>Does it decide for me?</summary><p>No. It records, rates and flags. A person decides.</p></details>
-        <details><summary>What happens to a red decision?</summary><p>It is held until two people confirm. If it is outside the mandate, it goes to the manager or the steering committee.</p></details>
+        <details><summary>Does it decide for me?</summary><p>No. The system decides inside your tool. Protokol makes the record and puts the high-risk ones in front of a person to review and approve.</p></details>
+        <details><summary>Was the decision made by the AI or by a person?</summary><p>Both are on the record: the model and version that decided, and the person who reviewed and approved it.</p></details>
+        <details><summary>What happens to a red decision?</summary><p>It is held until a person reviews and approves it. If it is outside the mandate, two people and the committee see it.</p></details>
         <details><summary>Where are my records?</summary><p>Free: plain files on your computer. Cloud: in our cloud. Own storage: in storage you own.</p></details>
         <details><summary>Can more than one person use it?</summary><p>Yes. Cloud reaches the same log from any computer, and Teams adds sharing and roles.</p></details>
         <details><summary>Is it only for AI decisions?</summary><p>No. A decision taken in a meeting or an email is recorded the same way. AI decisions are simply the ones nobody was logging.</p></details>
