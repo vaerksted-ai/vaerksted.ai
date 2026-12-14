@@ -3,14 +3,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protokol: a log of decisions | Vaerksted</title>
-<meta name="description" content="Protokol asks what is missing, rates how much a decision matters and keeps a record you can find later. Join the waitlist.">
+<meta name="description" content="Protokol keeps the decision log projects already run, and rates and records the decisions AI now makes. Join the waitlist.">
 <link rel="canonical" href="https://protokol.vaerksted.ai/">
+<link rel="alternate" hreflang="en" href="https://protokol.vaerksted.ai/">
+<link rel="alternate" hreflang="da" href="https://protokol.vaerksted.ai/da/">
+<link rel="alternate" hreflang="x-default" href="https://protokol.vaerksted.ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Protokol">
 <meta property="og:locale" content="en">
 <meta property="og:url" content="https://protokol.vaerksted.ai/">
 <meta property="og:title" content="Protokol: a record of the decisions your AI helps make">
-<meta property="og:description" content="Protokol asks what is missing, rates how much a decision matters and keeps a record you can find later. Join the waitlist.">
+<meta property="og:description" content="Protokol keeps the decision log projects already run, and rates and records the decisions AI now makes. Join the waitlist.">
 <meta property="og:image" content="https://protokol.vaerksted.ai/protokol-share.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -123,10 +126,9 @@ a { color: inherit; }
 .levels p strong { color: var(--ink); }
 @media (min-width: 880px) { .levels { grid-template-columns: repeat(3, 1fr); } }
 
-/* 4 tiers */
+/* 5 tiers */
 .tiers { display:grid; gap: var(--s4); }
-@media (min-width: 880px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .tiers { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 880px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
 .tier { background:var(--surface); border:1px solid var(--rule); border-radius: var(--radius); padding: var(--s5); display:grid; gap: var(--s2); align-content:start; }
 .tier[data-featured] { border: 2px solid var(--accent); }
 .tier h3 { font-size:1.15rem; }
@@ -732,9 +734,30 @@ footer { margin-top: var(--s4); padding-top: var(--s5); }
 .pl-foot span:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 /* pricing, visible */
+
+@media (min-width: 640px) { .tiers { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1100px) { .tiers { grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--s4); } }
+@media (min-width: 1100px) { .tier .pic .shot { height: 192px; overflow: hidden; } }
+
+.tier h3 { font-size: 1.1rem; }
+.tier .price { font-size: 1.35rem; }
+
 .pricing-cta { margin-top: var(--s5); display:flex; justify-content:center; }
 #join-form button[type=submit] { width:100%; }
 .tier .soon { display:inline-block; margin-right:6px; padding:1px 8px; border:1px solid var(--accent); border-radius:999px; font:600 .72rem/1.5 var(--font-body); color:var(--accent); }
+
+
+/* v11 spacing: the hero gets room, every section gets air. */
+:root { --section-gap: 72px; }
+@media (min-width: 880px) { :root { --section-gap: 112px; } }
+@media (min-width: 1200px) { :root { --section-gap: 128px; } }
+.hero { padding-top: clamp(40px, 6vw, 88px); padding-bottom: clamp(64px, 7vw, 112px); }
+.hero .copy { gap: var(--s5); }
+.hero h1 { font-size: clamp(2.3rem, 1.2rem + 3.8vw, 4.3rem); line-height: 1.03; max-width: 15ch; }
+.hero .lead { margin-top: var(--s2); }
+.hero .cta { margin-top: var(--s2); }
+@media (min-width: 641px) { .hero .visual { padding: var(--s6); } }
+@media (min-width: 880px) { .hero { gap: clamp(48px, 6vw, 96px); } }
 
 /* mobile: keep the page short. The carousel carries the visuals; cards keep their labels and prices. */
 @media (max-width: 640px) {
@@ -749,6 +772,131 @@ footer { margin-top: var(--s4); padding-top: var(--s5); }
   .car-arrows { display:none; }
   .car-bar { justify-content:center; }
 }
+/* ---- v12: sticky nav with language switch and always-visible CTA ---- */
+html { overflow-x: clip; }
+.top { position: sticky; top: 0; z-index: 60; padding: var(--s3) 0; }
+.top::before { content:""; position:absolute; z-index:-1; top:0; bottom:0; left:50%; width:100vw; max-width:100vw; transform:translateX(-50%); background: var(--bg); border-bottom:1px solid var(--rule); }
+.sec[id], .join { scroll-margin-top: 84px; }
+.topnav { gap: var(--s4); }
+.lang { display:inline-flex; border:1px solid var(--rule); border-radius: var(--radius); overflow:hidden; font-size:.85rem; font-weight:600; flex:none; }
+.lang a { padding: 7px 9px; min-height:36px; display:inline-flex; align-items:center; text-decoration:none; color: var(--muted); }
+.lang a[aria-current="true"] { background: var(--accent); color: var(--accent-ink); }
+.top-join .short { display:inline; }
+.top-join .long { display:none; }
+@media (min-width: 520px) { .top-join .short { display:none; } .top-join .long { display:inline; } }
+@media (max-width: 760px) { .topnav { gap: var(--s3); } .top .brand span { font-size:1.05rem; } }
+@media (max-width: 479px) { .lang a[aria-current="true"] { display:none; } }
+@media (max-width: 400px) { .top .brand span { display:none; } }
+@media (min-width: 360px) { .top .brand span { display:inline; } }
+
+/* ---- v12: two decision cases ---- */
+.cases { display:grid; gap: var(--s5); align-items:start; }
+@media (min-width: 760px) { .cases { grid-template-columns: 1fr 1fr; gap: var(--s5); } }
+@media (min-width: 1060px) { .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.case { display:grid; gap: var(--s3); align-content:start; }
+.case h3 { font-size:1.15rem; }
+.case p { margin:0; color: var(--muted); font-size:.97rem; }
+.case .pic { margin:0; }
+.m-saved { grid-template-columns: auto 1fr; align-items:center; }
+.m-saved small { grid-column: 2; }
+
+/* ---- v12: the log and the gate view ---- */
+.logs { display:grid; gap: var(--s5); align-items:start; }
+@media (min-width: 880px) { .logs { grid-template-columns: 1.15fr .85fr; } }
+.logs .pic { margin:0; }
+.m-sub { display:block; color: var(--muted); font-size:11px; font-weight:400; margin-top:2px; }
+.m-row > span { min-width:0; }
+
+/* ---- v12: traffic light cards ---- */
+.chips { max-width: 900px; }
+.levels li .m-light { justify-self:start; }
+.levels li p { margin:0; font-size:.97rem; }
+
+/* ---- v12: tools list ---- */
+.tools-list { list-style:none; margin:0; padding:0; display:grid; align-content:start; }
+.tools-list li { display:flex; justify-content:space-between; gap: var(--s4); align-items:baseline; padding: var(--s3) 0; border-top:1px solid var(--rule); }
+.tools-list li:first-child { border-top:0; }
+.tools-list b { font-weight:600; }
+.tools-list span { color: var(--muted); font-size:.9rem; text-align:right; }
+
+/* ---- v12: pricing, price first ---- */
+.tier { gap: var(--s3); }
+.tier .price { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.2rem); }
+
+/* ---- v12: part of Maskin ---- */
+.platform { background: var(--surface); border:1px solid var(--rule); border-radius: calc(var(--radius) + 8px); padding: var(--s6); display:grid; gap: var(--s4); justify-items:start; }
+.platform h2 { margin:0; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem); line-height:1.1; }
+.platform .intro { margin:0; max-width: 56ch; }
+.platform .btn { margin-top: var(--s2); }
+.points { list-style:none; margin:0; padding:0; display:grid; gap: var(--s2); }
+.points li { padding-left: 24px; position:relative; }
+.points li::before { content:""; position:absolute; left:0; top:.55em; width:8px; height:8px; border-radius:50%; background: var(--accent); }
+@media (max-width: 640px) { .platform { padding: var(--s5); } }
+
+/* ---- v13: problem cards ---- */
+.problems { display:grid; gap: var(--s4); }
+.problem { background: var(--surface); border:1px solid var(--rule); border-radius: calc(var(--radius) + 8px); padding: var(--s4); display:grid; gap: var(--s2); align-content:start; }
+.problem h3 { font-size:1.05rem; margin:0; }
+.problem p { margin:0; color: var(--muted); font-size:.95rem; }
+@media (min-width: 760px) { .problems { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---- v13: project practices ---- */
+.practices { display:grid; gap: var(--s4); }
+.practice { border-top:2px solid var(--accent); padding-top: var(--s3); display:grid; gap: var(--s1); align-content:start; }
+.practice b { font: var(--display-weight) 1.05rem/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.practice span { color: var(--muted); font-size:.95rem; }
+@media (min-width: 640px) { .practices { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .practices { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---- v13: the river ---- */
+.flow { display:grid; gap: var(--s3); background: color-mix(in srgb, var(--accent) 7%, var(--bg)); border:1px solid var(--rule); border-radius: calc(var(--radius) + 10px); padding: var(--s4); }
+.flow-step { position:relative; background: var(--surface); border:1px solid var(--rule); border-radius: calc(var(--radius) + 4px); padding: var(--s4); display:grid; gap: 5px; align-content:start; }
+.flow-step .n { width:26px; height:26px; border-radius:50%; background: var(--accent); color: var(--accent-ink); display:grid; place-items:center; font:600 12px/1 var(--font-body); margin-bottom: var(--s1); }
+.flow-step b { font-size:1.02rem; }
+.flow-step > span:last-child { color: var(--muted); font-size:.93rem; }
+@media (min-width: 880px) {
+  .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); padding: var(--s5); }
+  .flow-step::after { content:""; position:absolute; top:44px; right:-19px; width:10px; height:10px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform: rotate(-45deg); opacity:.55; }
+  .flow-step:last-child::after { display:none; }
+}
+.flow-branch { display:flex; align-items:center; gap: var(--s2); margin-top: var(--s3); color: var(--muted); font-size:.95rem; }
+
+/* ---- v13: gate strip ---- */
+.gates { list-style:none; margin:0 0 var(--s5); padding:0; display:flex; flex-wrap:wrap; gap: var(--s2); font-size:.9rem; }
+.gates li { border:1px solid var(--rule); background: var(--surface); border-radius:999px; padding: 5px 12px; color: var(--muted); }
+.gates li.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight:600; }
+
+/* ---- v14: background context card ---- */
+.context { background: var(--surface); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius: calc(var(--radius) + 8px); padding: var(--s5); display:grid; gap: var(--s4); }
+.context-list { list-style:none; margin:0; padding:0; display:grid; gap: var(--s3); }
+.context-list li { display:grid; gap:2px; align-content:start; }
+.context-list b { font: var(--display-weight) 1.02rem/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.context-list span { color: var(--muted); font-size:.95rem; }
+.context-note { border-top:1px solid var(--rule); padding-top: var(--s3); }
+.context .fine { margin:0; }
+@media (min-width: 880px) { .context-list { grid-template-columns: repeat(3, 1fr); gap: var(--s5); } }
+.m-box { justify-self:start; }
+
+/* ---- v15: the everyday chat case ---- */
+.chat-shot { max-width: 760px; margin: 0; }
+.chat-shot .shot-body { gap: var(--s2); }
+
+/* ---- v15: two-up blocks ---- */
+.two-up { display:grid; gap: var(--s4); }
+.block { border-top:2px solid var(--accent); padding-top: var(--s3); display:grid; gap: var(--s1); align-content:start; }
+.block b { font: var(--display-weight) 1.02rem/1.2 var(--font-display); }
+.block span { color: var(--muted); font-size:.95rem; }
+@media (min-width: 700px) { .two-up { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s5); } }
+
+/* ---- v17: trimmed sections ---- */
+.gate-shot { max-width: 760px; margin: 0 auto; }
+.fine + .context { margin-top: var(--s5); }
+.gate-shot .pic { margin:0; }
+/* ---- v19: quieter language switch so the CTA leads ---- */
+.lang { border:1px solid var(--rule); background: transparent; border-radius: var(--radius); font-size:.82rem; font-weight:500; }
+.lang a { padding: 6px 8px; min-height:32px; color: var(--muted); }
+.lang a[aria-current="true"] { background: transparent; color: var(--ink); font-weight:600; }
+.lang a:hover { color: var(--ink); }
 </style>
 <script>document.documentElement.className+=" js"</script>
 <meta name="page-type" content="waitlist">
@@ -761,46 +909,50 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
 
 <div class="wrap">
   <header class="top" data-section="header">
-    <a class="brand" href="#top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32H0z M16 9a7 7 0 1 0 0 14a7 7 0 1 0 0-14z"></path></svg><span>Protokol</span></a>
+    <a class="brand" href="https://protokol.vaerksted.ai/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32H0z M16 9a7 7 0 1 0 0 14a7 7 0 1 0 0-14z"></path></svg><span>Protokol</span></a>
     <nav class="topnav" aria-label="Page">
-      <a class="navlink" href="#how">How it works</a>
+      <a class="navlink" href="#river">How it works</a>
       <a class="navlink" href="#pricing">Pricing</a>
       <a class="navlink" href="#questions">Questions</a>
-      <a class="btn top-join" href="#join" data-focus-email="">Join the waitlist</a>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="https://protokol.vaerksted.ai/" hreflang="en" lang="en" aria-current="true" title="English">EN</a>
+        <a href="https://protokol.vaerksted.ai/da/" hreflang="da" lang="da" title="Dansk">DA</a>
+      </div>
+      <a class="btn top-join" href="#join" data-focus-email=""><span class="long">Join the waitlist</span><span class="short">Join</span></a>
     </nav>
   </header>
 
-  <main id="top">
+    <main id="top">
     <section class="hero" data-section="hero">
       <div class="copy">
-        <h1>A record of the decisions your AI helps make</h1>
-        <p class="lead">Protokol asks what is missing, rates how much a decision matters, and keeps the record.</p>
+        <h1>A record of every decision your AI makes</h1>
+        <p class="lead">AI now approves claims, rejects applications and prices risk. Protokol makes sure a person reviews the decisions that matter, and keeps the record of who decided and who approved.</p>
         <div class="cta">
           <a class="btn" href="#join" data-focus-email="">Join the waitlist</a>
-          <a class="link" href="#how">See how it works</a>
+          <a class="link" href="#river">See how it works</a>
         </div>
       </div>
       <div class="visual" data-slot="hero-visual">
         <div class="car" data-carousel aria-roledescription="carousel" aria-label="How Protokol works">
           <div class="car-view">
-            <div class="car-slide on" data-slide data-name="Say it" role="group" aria-roledescription="slide" aria-label="Step 1 of 3: Say it">
-              <p class="car-kicker">1. Say it</p>
-              <figure class="pic"><div class="shot" role="img" aria-label="A chat. You say a loan application was turned down with the AI's suggestion. Protokol asks who reviewed it and what it was based on. You answer."><div class="shot-bar"><i></i><i></i><i></i><b>Chat</b></div><div class="shot-body"><div class="msg me">We turned down a loan application today, with the AI’s suggestion.</div><div class="msg bot"><span class="who">Protokol</span>Who reviewed it, and what was it based on?</div><div class="msg me">The caseworker. The credit file and the income statement.</div></div></div></figure>
+            <div class="car-slide on" data-slide data-name="Decides" role="group" aria-roledescription="slide" aria-label="Step 1 of 3: The system decides">
+              <p class="car-kicker">1. The system decides</p>
+              <figure class="pic"><div class="shot" role="img" aria-label="A decision record. Claim CL-4417 is declined by model 2.3 and rated red. Nobody has reviewed it, so it is held."><div class="shot-bar"><i></i><i></i><i></i><b>Decision</b></div><div class="shot-body"><div class="m-result"><div class="m-light a"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level a">Red</span><span class="m-title">Claim CL-4417 declined</span><span class="m-reason">The model declined it. A person must review.</span></div></div><div class="m-facts"><span>Decided by</span><span>Model 2.3</span><span>Reviewed by</span><span>Nobody yet</span><span>Status</span><span>Waiting for a person</span></div></div></div></figure>
             </div>
-            <div class="car-slide" data-slide data-name="Rate it" role="group" aria-roledescription="slide" aria-label="Step 2 of 3: Rate it" aria-hidden="true">
-              <p class="car-kicker">2. Rate it</p>
-              <figure class="pic"><div class="shot" role="img" aria-label="An amber rating for the decision, with the reason and two facts: the applicant is affected, and the decision can be undone."><div class="shot-bar"><i></i><i></i><i></i><b>Rating</b></div><div class="shot-body"><div class="m-result"><div class="m-light b lg"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level b">Amber</span><span class="m-title">Loan application turned down</span><span class="m-reason">A caseworker should look at it again.</span></div></div><div class="m-facts"><span>People affected</span><span>Applicant</span><span>Can be undone</span><span>Yes</span></div></div></div></figure>
+            <div class="car-slide" data-slide data-name="Reviews" role="group" aria-roledescription="slide" aria-label="Step 2 of 3: A person reviews it" aria-hidden="true">
+              <p class="car-kicker">2. A person reviews it</p>
+              <figure class="pic"><div class="shot" role="img" aria-label="A review screen. The model declined the claim on policy 4.2, clause 7. The reviewer can approve the decline or change it."><div class="shot-bar"><i></i><i></i><i></i><b>Review</b></div><div class="shot-body"><div class="m-head"><span class="m-label">Claim CL-4417</span><span class="m-pill">Red</span></div><div class="m-facts"><span>Model says</span><span>Pre-existing condition</span><span>Policy</span><span>4.2, clause 7</span><span>Confidence</span><span>0.91</span></div><span class="m-btn">Approve the decline</span><span class="m-box">Change the decision</span></div></div></figure>
             </div>
-            <div class="car-slide" data-slide data-name="Find it" role="group" aria-roledescription="slide" aria-label="Step 3 of 3: Find it" aria-hidden="true">
-              <p class="car-kicker">3. Find it</p>
-              <figure class="pic"><div class="shot" role="img" aria-label="The log. A search for loan shows three records with amber, red and green ratings."><div class="shot-bar"><i></i><i></i><i></i><b>Protokol</b></div><div class="shot-body"><div class="m-search"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><em>loan</em></div><div class="m-rows"><div class="m-row"><span class="m-dot b"></span><span>Loan application turned down</span><span class="m-tag">Amber</span></div><div class="m-row"><span class="m-dot a"></span><span>Loan over the set amount granted</span><span class="m-tag">Red</span></div><div class="m-row"><span class="m-dot c"></span><span>Loan reminder letter reworded</span><span class="m-tag">Green</span></div></div></div></div></figure>
+            <div class="car-slide" data-slide data-name="Log" role="group" aria-roledescription="slide" aria-label="Step 3 of 3: It is on the record" aria-hidden="true">
+              <p class="car-kicker">3. It is on the record</p>
+              <figure class="pic"><div class="shot" role="img" aria-label="The log. A search for claim shows three records with red, amber and green ratings."><div class="shot-bar"><i></i><i></i><i></i><b>Protokol</b></div><div class="shot-body"><div class="m-search"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><em>claim</em></div><div class="m-rows"><div class="m-row"><span class="m-dot a"></span><span>Extra 40,000 DKK on a claim</span><span class="m-tag">Red</span></div><div class="m-row"><span class="m-dot b"></span><span>Claim over the set amount</span><span class="m-tag">Amber</span></div><div class="m-row"><span class="m-dot c"></span><span>Reminder letter reworded</span><span class="m-tag">Green</span></div></div></div></div></figure>
             </div>
           </div>
           <div class="car-bar">
             <div class="car-dots">
-              <button class="car-dot" type="button" data-go aria-current="true">Say it</button>
-              <button class="car-dot" type="button" data-go>Rate it</button>
-              <button class="car-dot" type="button" data-go>Find it</button>
+              <button class="car-dot" type="button" data-go aria-current="true">Decides</button>
+              <button class="car-dot" type="button" data-go>Reviews</button>
+              <button class="car-dot" type="button" data-go>Record</button>
             </div>
             <div class="car-arrows">
               <button class="car-arrow" type="button" data-prev aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
@@ -812,160 +964,177 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       </div>
     </section>
 
-    <section class="sec" data-section="why" aria-labelledby="why-h">
-      <h2 id="why-h">When someone asks why</h2>
-      <p class="intro">When a customer or an auditor asks why, the answer is often spread across systems, mails and memory.</p>
-      <p class="intro">Protokol keeps one record: what was decided, what it was based on, and who reviewed it.</p>
-    </section>
-
-    <section class="sec" data-section="app" aria-labelledby="app-h">
-      <div class="split">
-        <div>
-          <h2 id="app-h">The log, in a browser</h2>
-          <p class="intro">On Free, every decision is a plain file. Protokol reads them in a web page you run yourself.</p>
-          <p class="intro">Search, filter by colour and open a record. Keep it on your computer, or host it so a team opens the same log.</p>
-        </div>
-        <figure class="pic"><div class="shot pl" role="img" aria-label="The Protokol web log. A search field, a list of four decisions with red, amber and green ratings, and one open record showing when it was decided, by which model, what it was based on, who reviewed it, the outcome and the review date. Sample data.">
-          <div class="pl-top">
-            <span class="pl-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32H0z M16 9a7 7 0 1 0 0 14a7 7 0 1 0 0-14z"></path></svg>Protokol</span>
-            <span class="pl-search"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Search records</span>
-            <span class="pl-user">SK</span>
-          </div>
-          <div class="pl-filters"><span class="pl-chip on">All</span><span class="pl-chip">Red</span><span class="pl-chip">Amber</span><span class="pl-chip">Green</span><span class="pl-export">Export</span></div>
-          <div class="pl-body">
-            <div class="pl-list">
-              <div class="pl-row sel"><span class="m-dot b"></span><span><b>Loan application turned down</b><small>9 Dec · Caseworker</small></span></div>
-              <div class="pl-row"><span class="m-dot a"></span><span><b>Claim over the set amount</b><small>8 Dec · Risk team</small></span></div>
-              <div class="pl-row"><span class="m-dot c"></span><span><b>Reminder letter reworded</b><small>8 Dec · Caseworker</small></span></div>
-              <div class="pl-row"><span class="m-dot b"></span><span><b>Supplier contract cancelled</b><small>5 Dec · Finance</small></span></div>
-            </div>
-            <div class="pl-detail">
-              <div class="m-head"><span class="m-level b">Amber</span></div>
-              <h4>Loan application turned down</h4>
-              <dl class="m-rec"><dt>When</dt><dd>9 Dec 2026, 14:32</dd><dt>Decided by</dt><dd>AI model, version 2.3</dd><dt>Based on</dt><dd>Credit file, income statement</dd><dt>Reviewed by</dt><dd>Caseworker</dd><dt>Outcome</dt><dd><span class="m-pill">Accepted</span></dd><dt>Review on</dt><dd>9 Mar 2027</dd></dl>
-              <p class="pl-note">A caseworker should look at it again.</p>
-            </div>
-          </div>
-          <div class="pl-foot"><span>~/Documents/decisions</span><span>4 records</span></div>
-        </div></figure>
+    <section class="sec" data-section="why" id="why" aria-labelledby="why-h">
+      <h2 id="why-h">Why this matters now</h2>
+      <p class="intro">AI now decides about people inside systems that keep no useful record. When a claim, a loan or a treatment goes wrong, nobody can show who decided or who checked.</p>
+      <div class="problems">
+        <article class="problem">
+          <h3>The model decides in the dark</h3>
+          <p>It declines a claim or scores a patient. The person affected never learns what decided.</p>
+        </article>
+        <article class="problem">
+          <h3>The reviewer leaves no trace</h3>
+          <p>Someone approves or overrides in a queue. Nothing is written down.</p>
+        </article>
+        <article class="problem">
+          <h3>The proof is missing</h3>
+          <p>A customer, an auditor or a board asks why. The answer is spread across a chat, a mail and memory.</p>
+        </article>
+      </div>
+      <p class="fine">At one insurer, 300,000 claims were denied in two months, at about 1.2 seconds each.</p>
+      <div class="context">
+        <p class="intro">Credit, insurance and emergency health triage are on the EU high-risk list. The duties start on 2 December 2027, less than a year away. This is the decision log and the gate review projects already run, now that AI decides too.</p>
       </div>
     </section>
 
-    <section class="sec" data-section="how" id="how" aria-labelledby="how-h">
-      <h2 id="how-h">How it works</h2>
-      <p class="intro">You use AI for more decisions than before. Protokol rates each one, so the risky and compliance-heavy decisions stand out.</p>
-      <ol class="steps">
-        <li><strong>Say it</strong><div class="mini"><div class="msg me">We turned down a loan application today.</div><div class="msg bot"><span class="who">Protokol</span>Who reviewed it, and what was it based on?</div></div><span>Say the decision in the AI tool you use. Protokol asks what is missing.</span></li>
-        <li><strong>Rate it</strong><div class="mini"><div class="m-result"><div class="m-light b"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level b">Amber</span><span class="m-reason">A caseworker should look at it again.</span></div></div></div><span>Protokol rates five things and gives the decision a colour, with the reason.</span></li>
-        <li><strong>Find it</strong><div class="mini"><div class="m-search"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><em>loan</em></div><div class="m-rows"><div class="m-row"><span class="m-dot b"></span><span>Loan application turned down</span><span class="m-tag">Amber</span></div></div></div><span>Search the log by name, date or colour, and open the record.</span></li>
-      </ol>
+    <section class="sec" data-section="river" id="river" aria-labelledby="river-h">
+      <h2 id="river-h">How it works</h2>
+      <p class="intro">Every decision takes the same path. Most stop at the record.</p>
+      <div class="flow">
+        <div class="flow-step"><span class="n">1</span><b>The system decides</b><span>A model scores, ranks or declines.</span></div>
+        <div class="flow-step"><span class="n">2</span><b>Protokol rates it</b><span>How much is at stake, in the moment.</span></div>
+        <div class="flow-step"><span class="n">3</span><b>A person reviews</b><span>High risk waits for a named reviewer to approve or change it.</span></div>
+        <div class="flow-step"><span class="n">4</span><b>The record</b><span>Who decided, who approved, on what basis, and when.</span></div>
+      </div>
+      <p class="flow-branch"><span class="m-dot a"></span>Outside the mandate, it also goes to the committee.</p>
+    </section>
+
+    <section class="sec" data-section="cases" id="cases" aria-labelledby="cases-h">
+      <h2 id="cases-h">What a record looks like</h2>
+      <p class="intro">Three decisions about people. The model decides, a person reviews, the outcome is written down.</p>
+      <div class="cases">
+        <article class="case">
+          <h3>Insurance claims</h3>
+          <figure class="pic"><div class="shot" role="img" aria-label="A decision record. Claim CL-4417 is declined by model 2.3, rated red, and waiting for a claims handler to review it."><div class="shot-bar"><i></i><i></i><i></i><b>Record</b></div><div class="shot-body"><div class="m-head"><span class="m-level a">Red</span><span class="m-pill">Changed by a person</span></div><span class="m-title">Claim CL-4417 declined</span><dl class="m-rec"><dt>Decided by</dt><dd>Model 2.3, 09:41</dd><dt>Reviewed by</dt><dd>Mette Holm, claims handler</dd><dt>Action</dt><dd>Overturned, 15:02</dd></dl></div></div></figure>
+          <p>The handler overturns the decline. The record shows the model, the handler and the change.</p>
+        </article>
+        <article class="case">
+          <h3>Credit</h3>
+          <figure class="pic"><div class="shot" role="img" aria-label="A decision record. Application 5521 is declined by model 3.0 and approved by a credit officer, Lena Fischer."><div class="shot-bar"><i></i><i></i><i></i><b>Record</b></div><div class="shot-body"><div class="m-head"><span class="m-level a">Red</span><span class="m-pill">Approved by a person</span></div><span class="m-title">Application 5521 declined</span><dl class="m-rec"><dt>Decided by</dt><dd>Model 3.0, 08:12</dd><dt>Reviewed by</dt><dd>Lena Fischer, credit officer</dd><dt>Action</dt><dd>Approved, 14 Jan 09:20</dd></dl></div></div></figure>
+          <p>The applicant asks why. The record answers with the model, the officer and the basis.</p>
+        </article>
+        <article class="case">
+          <h3>Health</h3>
+          <figure class="pic"><div class="shot" role="img" aria-label="A decision record. A prior authorisation is denied by model 1.8 and changed by a doctor, A. Saleh."><div class="shot-bar"><i></i><i></i><i></i><b>Record</b></div><div class="shot-body"><div class="m-head"><span class="m-level b">Amber</span><span class="m-pill">Changed by two clinicians</span></div><span class="m-title">Prior authorisation denied</span><dl class="m-rec"><dt>Decided by</dt><dd>Model 1.8, 07:45</dd><dt>Reviewed by</dt><dd>Dr A. Saleh, Dr K. Lund</dd><dt>Action</dt><dd>Changed, 09:12</dd></dl></div></div></figure>
+          <p>Two clinicians overturn the model. Both are on the record, with the time.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" data-section="chat" aria-labelledby="chat-h">
+      <h2 id="chat-h">Every day, in the chat</h2>
+      <p class="intro">Most decisions never reach a meeting. They are agreed in a message, and forgotten by Friday.</p>
+      <figure class="pic chat-shot"><div class="shot" role="img" aria-label="A chat. A person says a loan application was turned down. Protokol asks who reviewed it and what it was based on. The person answers, and Protokol records it as amber, for the owner to look at again."><div class="shot-bar"><i></i><i></i><i></i><b>AI assistant</b></div><div class="shot-body"><div class="msg me">We turned down a loan application today.</div><div class="msg bot"><span class="who">Protokol</span>Who reviewed it, and what was it based on?</div><div class="msg me">The caseworker. Credit file and income statement.</div><div class="msg bot"><span class="who">Protokol</span>Recorded. Amber: the owner should look at it again.</div><div class="m-saved b"><span class="m-dot b"></span><span>Loan application turned down</span><small>Caseworker · 14:32 · Amber</small></div></div></div><figcaption>One line from the person is enough. Protokol asks the two questions that make a record.</figcaption></figure>
+    </section>
+
+    <section class="sec" data-section="builders" aria-labelledby="builders-h">
+      <h2 id="builders-h">If you build agents</h2>
+      <p class="intro">Your agent decides hundreds of times a night. Every decision writes a record, and the trail is one search away.</p>
+      <div class="two-up">
+        <div class="block"><b>Volume</b><span>Thousands of records a day, one file per decision or one hosted log.</span></div>
+        <div class="block"><b>By customer, by day, by rule</b><span>Find every decision an agent made, and what it was based on.</span></div>
+        <div class="block"><b>No change to the model</b><span>Point the agent at a folder, or connect it to Cloud.</span></div>
+      </div>
+    </section>
+
+    <section class="sec" data-section="record" aria-labelledby="record-h">
+      <h2 id="record-h">What goes in the record</h2>
+      <div class="two-up">
+        <div class="block"><b>In the record</b><span>The decision, the basis as you state it, the model and version, the people and the time.</span></div>
+        <div class="block"><b>Where it lives</b><span>A folder on your computer, our cloud, or storage you own.</span></div>
+        <div class="block"><b>Who reads it</b><span>You, and the people you name. Nothing is sent to us on Free.</span></div>
+        <div class="block"><b>How long</b><span>Until you delete it. Export any time.</span></div>
+      </div>
+    </section>
+
+    <section class="sec" data-section="gate" id="gate" aria-labelledby="gate-h">
+      <h2 id="gate-h">When a decision goes to the committee</h2>
+      <p class="intro">Some decisions sit outside the mandate. They go to the steering committee with the reason and the record.</p>
+      <div class="gate-shot"><figure class="pic"><div class="shot" role="img" aria-label="The gate view for a steering committee meeting. Three decisions are listed: raise the claim limit, change supplier, add two weeks to the pilot, each tagged with why it needs the committee.">
+          <div class="shot-bar"><i></i><i></i><i></i><b>Steering committee · 14 Jan</b></div>
+          <div class="shot-body">
+            <div class="m-head"><span class="m-label">For the steering committee</span><span class="m-pill">3 decisions</span></div>
+            <div class="m-rows">
+              <div class="m-row"><span class="m-dot a"></span><span>Raise the claim limit to 50,000<small class="m-sub">Outside the mandate</small></span><span class="m-tag">Red</span></div>
+              <div class="m-row"><span class="m-dot b"></span><span>Change supplier for the Nordic contract<small class="m-sub">Above 100,000 DKK</small></span><span class="m-tag">Amber</span></div>
+              <div class="m-row"><span class="m-dot b"></span><span>Add two weeks to the pilot<small class="m-sub">Scope change</small></span><span class="m-tag">Amber</span></div>
+            </div>
+            <span class="m-note">Collected from 12 decisions this month.</span>
+          </div>
+        </div><figcaption>What goes to the gate, and why.</figcaption></figure>
+      </div>
+      <p class="fine">Each row opens the record: what was decided, what it was based on, and who reviewed it.</p>
+    </section>
+
+    <section class="sec" data-section="rating" id="rating" aria-labelledby="rating-h">
+      <h2 id="rating-h">How a decision is rated</h2>
+      <p class="intro">Protokol rates every decision itself. Nobody types a rating.</p>
+      <ul class="levels">
+        <li>
+          <div class="m-light a lg"><i></i><i></i><i></i></div>
+          <p><strong>Red.</strong> Over a limit you set, outside the mandate, or hard to undo. Held until a person reviews and approves it. Outside the mandate, two people and the committee.</p>
+        </li>
+        <li>
+          <div class="m-light b lg"><i></i><i></i><i></i></div>
+          <p><strong>Amber.</strong> Someone should look at it again. Marked for the owner, with the reason.</p>
+        </li>
+        <li>
+          <div class="m-light c lg"><i></i><i></i><i></i></div>
+          <p><strong>Green.</strong> Routine. Recorded, and nobody is asked.</p>
+        </li>
+      </ul>
+      <p class="intro factors-h">It weighs five things</p>
+      <ul class="chips">
+        <li>Risk</li><li>Money involved</li><li>People affected</li><li>Impact now and later</li><li>Whether it can be undone</li>
+      </ul>
+      <p class="backing"><span>Beside the colour.</span> Whether a person reviewed it, and whether it is backed by a source. A person can change the rating, and the change is on the record.</p>
     </section>
 
     <section class="sec" data-section="runs" aria-labelledby="runs-h">
-      <h2 id="runs-h">On your computer, or in the cloud</h2>
+      <h2 id="runs-h">On your computer, or in our cloud</h2>
       <p class="intro">Start with one person. Move to Cloud when the log has to be reached from more than one place.</p>
       <div class="runs">
         <article class="run">
           <span class="run-tag">Free</span>
           <h3>On your computer</h3>
           <p>One person, one machine. The log is a local web page and the records are plain files.</p>
-          <ul><li>Files in a folder you choose.</li><li>Works offline.</li><li>Nothing is sent to us.</li></ul>
+          <ul><li>Files in a folder you choose.</li><li>Works offline. Nothing is sent to us.</li></ul>
         </article>
         <article class="run cloud">
           <span class="run-tag">Cloud</span>
           <h3>In the cloud</h3>
           <p>One log, reached from any computer and from web or phone AI tools.</p>
-          <ul><li>In our cloud at 29 DKK, or in storage you own at 59 DKK.</li><li>No computer has to stay on.</li><li>Sharing and roles with Teams.</li></ul>
+          <ul><li>Our cloud, or storage you own.</li><li>Every version kept. Sharing and roles with Teams.</li></ul>
         </article>
       </div>
-      <p class="fine">Cloud connects to Claude on the web. Web and phone tools connect through a connector.</p>
     </section>
 
-    <section class="sec" data-section="get" aria-labelledby="get-h">
-      <h2 id="get-h">The traffic light</h2>
-      <p class="intro">How much a decision matters, in one colour. It is not a legal risk class.</p>
-      <ul class="levels"><li><figure class="pic"><div class="shot" role="img" aria-label="A red result: Decline a claim over the set amount. Over the amount you set, and hard to undo."><div class="shot-bar"><i></i><i></i><i></i><b>Rating</b></div><div class="shot-body"><div class="m-result"><div class="m-light a"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level a">Red</span><span class="m-title">Decline a claim over the set amount</span><span class="m-reason">Over the amount you set. Hard to undo.</span></div></div></div></div></figure><p><strong>Red.</strong> A claim over an amount you set, or a decision that is hard to undo.</p></li><li><figure class="pic"><div class="shot" role="img" aria-label="An amber result: Loan application turned down. A caseworker should look at it again."><div class="shot-bar"><i></i><i></i><i></i><b>Rating</b></div><div class="shot-body"><div class="m-result"><div class="m-light b"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level b">Amber</span><span class="m-title">Loan application turned down</span><span class="m-reason">A caseworker should look at it again.</span></div></div></div></div></figure><p><strong>Amber.</strong> A loan decision a caseworker should look at again.</p></li><li><figure class="pic"><div class="shot" role="img" aria-label="A green result: Reword a standard letter. A routine case."><div class="shot-bar"><i></i><i></i><i></i><b>Rating</b></div><div class="shot-body"><div class="m-result"><div class="m-light c"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level c">Green</span><span class="m-title">Reword a standard letter</span><span class="m-reason">A routine case.</span></div></div></div></div></figure><p><strong>Green.</strong> A routine case.</p></li></ul>
-      <p class="intro factors-h">It looks at</p>
-      <ul class="chips">
-        <li>Risk</li><li>Money involved</li><li>People affected</li><li>Impact now and later</li><li>Whether it can be undone</li>
-      </ul>
-      <p class="backing"><span>Shown beside the colour, does not change it.</span> Whether it was checked with others or backed by a source.</p>
-    </section>
-
-    <section class="sec" data-section="tools" aria-labelledby="tools-h">
+    <section class="sec" data-section="tools" id="tools" aria-labelledby="tools-h">
       <h2 id="tools-h">Works where you work</h2>
-      <p class="intro">You talk to Protokol in the AI tool you already use. Free runs on tools that can open a local folder. Cloud reaches the ones that live on the web.</p>
-      <div class="tablist" role="tablist" aria-label="Choose your AI tool"><button class="tab" role="tab" id="tab-claude" aria-controls="tp-claude" aria-selected="true" tabindex="0" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Claude</button><button class="tab" role="tab" id="tab-claude-code" aria-controls="tp-claude-code" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" x2="20" y1="19" y2="19"></line></svg>Claude Code</button><button class="tab" role="tab" id="tab-chatgpt" aria-controls="tp-chatgpt" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>ChatGPT</button><button class="tab" role="tab" id="tab-grok" aria-controls="tp-grok" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 2-2-2-2"></path><path d="M11 13h4"></path><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect></svg>Grok Build</button><button class="tab" role="tab" id="tab-hermes" aria-controls="tp-hermes" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>Hermes Agent</button><button class="tab" role="tab" id="tab-vscode" aria-controls="tp-vscode" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>VS Code</button></div>
-      <div class="tabpanels">
-<div class="tabpanel" role="tabpanel" id="tp-claude" aria-labelledby="tab-claude" tabindex="0">
-<div class="tp-copy"><div><h3>Claude Desktop, Cowork</h3><span class="chk">Checked 9 Dec 2026</span></div>
-<ol class="howto"><li>Choose a folder in Claude Desktop or Cowork. Your records are saved there as plain files.</li><li>Say the decision to Claude. Protokol asks what is missing.</li><li>Protokol saves who decided, what it was based on and who reviewed it.</li><li>Protokol gives it red, amber or green. Search the records any time.</li></ol>
-<div class="install" data-install-slot="claude" data-install-label="Add to Claude" hidden=""></div><p class="good"><b>Good to know</b>Needs a paid Claude plan: Pro, Max, Ultra, Team or Enterprise.</p><p class="good web"><b>On the web</b>Claude on the web uses Cloud, on every plan, Free included.</p></div>
-<figure class="pic"><div class="shot app t-claude" role="img" aria-label="Claude desktop app. The Cowork tab is open. You say a loan application was turned down. Claude asks who reviewed it and what it was based on. You answer, and Claude says it is saved with an amber rating."><div class="app-bar"><i></i><i></i><i></i><b>Claude</b></div>
-<div class="app-body"><aside class="app-side"><span class="sd-new"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"></path></svg> New chat</span><span class="sd-i">Chats</span><span class="sd-i">Projects</span><span class="sd-i">Artifacts</span><span class="sd-h">Recents</span><span class="sd-i sel">Loan application</span><span class="sd-i">Claim review</span><span class="sd-i">Letter wording</span></aside>
-<div class="app-main"><div class="seg"><span>Chat</span><span class="on">Cowork</span><span>Code</span></div>
-<div class="thread"><div class="u">We turned down a loan application today, with the AI’s suggestion.</div><div class="a">Who reviewed it, and what was it based on?</div><div class="u">The caseworker. The credit file and the income statement.</div><div class="a">Saved. Amber: a caseworker should look at it again.</div><div class="rec"><span class="m-dot b"></span><span>Loan application turned down</span><small>Amber · Record saved</small></div></div>
-<div class="composer"><span class="ph">Reply to Claude…</span><div class="cbar"><span class="ic"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"></path></svg></span><span class="model">Sonnet <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></span><span class="send"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></span></div></div></div></div></div><figcaption>A conversation in Claude. Sample text only.</figcaption></figure>
-<dl class="facts"><div><dt>Opens</dt><dd>A folder you choose</dd></div><div><dt>Uses</dt><dd>Standing instructions, skills</dd></div></dl></div>
-<div class="tabpanel" role="tabpanel" id="tp-claude-code" aria-labelledby="tab-claude-code" tabindex="0">
-<div class="tp-copy"><div><h3>Claude Code</h3><span class="chk">Checked 9 Dec 2026</span></div>
-<ol class="howto"><li>Start Claude Code in a folder. It loads skills and CLAUDE.md, and your records are saved there.</li><li>Say the decision in Claude Code. Protokol asks what is missing.</li><li>Protokol saves who decided, what it was based on and who reviewed it.</li><li>Protokol gives it red, amber or green. Search the records any time.</li></ol>
-<div class="install" data-install-slot="claude-code" data-install-label="Add to Claude Code" hidden=""></div><p class="good"><b>Good to know</b>Needs a Pro, Max or Ultra plan, or a Console account.</p></div>
-<figure class="pic"><div class="shot app term t-cc" role="img" aria-label="Claude Code in a terminal. You say a loan application was turned down. Claude Code asks who reviewed it and what it was based on. You answer, and it says it is saved with an amber rating."><div class="app-bar"><i></i><i></i><i></i><b>Terminal</b></div>
-<div class="app-body"><div class="app-main"><div class="welcome"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"></path></svg><span>Welcome to Claude Code</span></div>
-<div class="tl"><span class="pr">&gt;</span> We turned down a loan application today, with the AI’s suggestion.</div><div class="tl"><span class="bl">●</span> Who reviewed it, and what was it based on?</div><div class="tl"><span class="pr">&gt;</span> The caseworker. The credit file and the income statement.</div><div class="tl"><span class="bl">●</span> Saved. Amber: a caseworker should look at it again.</div>
-<div class="tbox"><span class="pr">&gt;</span> <span class="cur"></span></div><div class="thint">? for shortcuts</div></div></div></div><figcaption>A conversation in Claude Code. Sample text only.</figcaption></figure>
-<dl class="facts"><div><dt>Opens</dt><dd>The folder it starts in</dd></div><div><dt>Uses</dt><dd>Skills, CLAUDE.md</dd></div></dl></div>
-<div class="tabpanel" role="tabpanel" id="tp-chatgpt" aria-labelledby="tab-chatgpt" tabindex="0">
-<div class="tp-copy"><div><h3>ChatGPT desktop app, ChatGPT Work</h3><span class="chk">Checked 9 Dec 2026</span></div>
-<ol class="howto"><li>Open a local folder in ChatGPT Work. It reads AGENTS.md, skills and only the files the task needs.</li><li>Tell ChatGPT Work the decision. Protokol asks what is missing.</li><li>Protokol saves who decided, what it was based on and who reviewed it.</li><li>Protokol gives it red, amber or green. Search the records any time.</li></ol>
-<div class="install" data-install-slot="chatgpt" data-install-label="Add to ChatGPT" hidden=""></div><p class="good"><b>Good to know</b>Needs a Plus, Pro, Business or Enterprise plan.</p><!-- v8 REMOVED 1/3 (ChatGPT tab): "On the web: ChatGPT on the web uses Cloud, through a custom connector on Business, Enterprise and Edu plans only. Not on mobile." Put back after a Danish account test passes. --></div>
-<figure class="pic"><div class="shot app t-gpt" role="img" aria-label="ChatGPT desktop app. You say a loan application was turned down. ChatGPT asks who reviewed it and what it was based on. You answer, and ChatGPT says it is saved with an amber rating."><div class="app-bar"><i></i><i></i><i></i><b>ChatGPT</b></div>
-<div class="app-body"><aside class="app-side"><span class="sd-new"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"></path></svg> New chat</span><span class="sd-i">Search chats</span><span class="sd-i">Library</span><span class="sd-h">Chats</span><span class="sd-i sel">Loan application</span><span class="sd-i">Claim review</span><span class="sd-i">Letter wording</span></aside>
-<div class="app-main"><div class="gtop">ChatGPT <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></div>
-<div class="thread"><div class="u">We turned down a loan application today, with the AI’s suggestion.</div><div class="a">Who reviewed it, and what was it based on?</div><div class="u">The caseworker. The credit file and the income statement.</div><div class="a">Saved. Amber: a caseworker should look at it again.</div><div class="rec"><span class="m-dot b"></span><span>Loan application turned down</span><small>Amber · Record saved</small></div></div>
-<div class="composer pill"><span class="ic"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"></path></svg></span><span class="ph">Ask anything</span><span class="ic"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 6v4M6 3.5v9M9 5.5v5M12 4v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"></path></svg></span><span class="send"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></span></div></div></div></div><figcaption>A conversation in ChatGPT. Sample text only.</figcaption></figure>
-<dl class="facts"><div><dt>Opens</dt><dd>A local folder, only the files the task needs</dd></div><div><dt>Uses</dt><dd>AGENTS.md, skills</dd></div></dl></div>
-<div class="tabpanel" role="tabpanel" id="tp-grok" aria-labelledby="tab-grok" tabindex="0">
-<div class="tp-copy"><div><h3>Grok Build</h3><span class="chk">Checked 9 Dec 2026</span></div>
-<ol class="howto"><li>Open Grok Build in the terminal on macOS or Linux. It loads skills and AGENTS.md.</li><li>Say your decision to Grok Build. Protokol asks what is missing.</li><li>Protokol saves who decided, what it was based on and who reviewed it.</li><li>Protokol gives it red, amber or green. Search the records any time.</li></ol>
-<div class="install" data-install-slot="grok" data-install-label="Add to Grok Build" hidden=""></div><p class="good"><b>Good to know</b>A terminal app for macOS and Linux. Your records are plain files in a folder you choose.</p></div>
-<figure class="pic"><div class="shot app term t-term" role="img" aria-label="Grok Build in a terminal window. You say a loan application was turned down. It asks who reviewed it and what it was based on. You answer, and it says it is saved with an amber rating."><div class="app-bar"><i></i><i></i><i></i><b>Grok Build</b></div>
-<div class="app-body"><div class="app-main"><div class="tl"><span class="pr">&gt;</span> We turned down a loan application today, with the AI’s suggestion.</div><div class="tl"><span class="bl">●</span> Who reviewed it, and what was it based on?</div><div class="tl"><span class="pr">&gt;</span> The caseworker. The credit file and the income statement.</div><div class="tl"><span class="bl">●</span> Saved. Amber: a caseworker should look at it again.</div>
-<div class="tbox"><span class="pr">&gt;</span> <span class="cur"></span></div></div></div></div><figcaption>A conversation in a terminal. Sample text only.</figcaption></figure>
-<dl class="facts"><div><dt>Uses</dt><dd>Skills, AGENTS.md</dd></div></dl></div>
-<div class="tabpanel" role="tabpanel" id="tp-hermes" aria-labelledby="tab-hermes" tabindex="0">
-<div class="tp-copy"><div><h3>Hermes Agent</h3><span class="chk">Checked 9 Dec 2026</span></div>
-<ol class="howto"><li>Start Hermes Agent in a folder. It reads AGENTS.md and similar files there, and reads and writes the files you allow.</li><li>Tell Hermes Agent the decision. Protokol asks what is missing.</li><li>Protokol saves who decided, what it was based on and who reviewed it.</li><li>Protokol gives it red, amber or green. Search the records any time.</li></ol>
-<div class="install" data-install-slot="hermes" data-install-label="Add to Hermes Agent" hidden=""></div><p class="good"><b>Good to know</b>Open source. Bring your own model.</p></div>
-<figure class="pic"><div class="shot app term t-term" role="img" aria-label="Hermes Agent in a terminal window. You say a loan application was turned down. It asks who reviewed it and what it was based on. You answer, and it says it is saved with an amber rating."><div class="app-bar"><i></i><i></i><i></i><b>Hermes Agent</b></div>
-<div class="app-body"><div class="app-main"><div class="tl"><span class="pr">&gt;</span> We turned down a loan application today, with the AI’s suggestion.</div><div class="tl"><span class="bl">●</span> Who reviewed it, and what was it based on?</div><div class="tl"><span class="pr">&gt;</span> The caseworker. The credit file and the income statement.</div><div class="tl"><span class="bl">●</span> Saved. Amber: a caseworker should look at it again.</div>
-<div class="tbox"><span class="pr">&gt;</span> <span class="cur"></span></div></div></div></div><figcaption>A conversation in a terminal. Sample text only.</figcaption></figure>
-<dl class="facts"><div><dt>Uses</dt><dd>AGENTS.md and similar files in the working folder</dd></div></dl></div>
-<div class="tabpanel" role="tabpanel" id="tp-vscode" aria-labelledby="tab-vscode" tabindex="0">
-<div class="tp-copy"><div><h3>VS Code with GitHub Copilot</h3><span class="chk">Checked 9 Dec 2026</span></div>
-<ol class="howto"><li>Open your workspace folder and use agent mode. It loads skills and AGENTS.md or Copilot instructions.</li><li>Say the decision in agent mode. Protokol asks what is missing.</li><li>Protokol saves who decided, what it was based on and who reviewed it.</li><li>Protokol gives it red, amber or green. Search the records any time.</li></ol>
-<div class="install" data-install-slot="vscode" data-install-label="Add to VS Code" hidden=""></div><p class="good"><b>Good to know</b>Works on every Copilot plan, Free included.</p></div>
-<figure class="pic"><div class="shot app t-vsc" role="img" aria-label="VS Code with the GitHub Copilot chat panel in agent mode. A folder called decisions is open. You say a loan application was turned down. Copilot asks who reviewed it. You answer, and Copilot says it is saved with an amber rating."><div class="app-bar"><i></i><i></i><i></i><b>decisions – Visual Studio Code</b></div>
-<div class="app-body"><nav class="act" aria-hidden="true"><span></span><span></span><span></span><span></span></nav>
-<aside class="app-side"><span class="sd-h">Explorer</span><span class="sd-i">▾ decisions</span><span class="sd-i f sel">loan-turned-down.txt</span><span class="sd-i f">claim-over-amount.txt</span><span class="sd-i f">letter-reworded.txt</span></aside>
-<div class="app-main"><div class="chat-h">Chat</div>
-<div class="thread"><div class="u">We turned down a loan application today, with the AI’s suggestion.</div><div class="a">Who reviewed it, and what was it based on?</div><div class="u">The caseworker. The credit file and the income statement.</div><div class="a">Saved. Amber: a caseworker should look at it again.</div><div class="rec"><span class="m-dot b"></span><span>Loan application turned down</span><small>Amber · Record saved</small></div></div>
-<div class="composer"><span class="ph">Ask Copilot</span><div class="cbar"><span class="mode">Agent <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></span><span class="send"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></span></div></div></div></div></div><figcaption>A conversation in the Copilot chat panel. Sample text only.</figcaption></figure>
-<dl class="facts"><div><dt>Opens</dt><dd>Your workspace folder, in agent mode</dd></div><div><dt>Uses</dt><dd>Skills, AGENTS.md or Copilot instructions</dd></div></dl></div>
+      <p class="intro">Say the decision in the AI tool you already use.</p>
+      <div class="split">
+        <ul class="tools-list">
+          <li><b>ChatGPT</b><span>Plus or higher</span></li>
+          <li><b>Claude</b><span>Paid plan</span></li>
+          <li><b>Claude Code</b><span>Pro or higher</span></li>
+          <li><b>VS Code with Copilot</b><span>Free plan too</span></li>
+          <li><b>Grok Build</b><span>macOS and Linux</span></li>
+          <li><b>Hermes Agent</b><span>Open source, own model</span></li>
+          <li><b>Any agent that reads a folder</b><span>AGENTS.md or skills</span></li>
+        </ul>
+        <figure class="pic"><div class="shot" role="img" aria-label="A generic AI assistant chat. A loan application is turned down, the assistant asks what it was based on, and Protokol records it as amber."><div class="shot-bar"><i></i><i></i><i></i><b>AI assistant</b></div><div class="shot-body"><div class="msg me">We turned down a loan application today.</div><div class="msg bot"><span class="who">Assistant</span>Why was it turned down, and who reviewed it?</div><div class="msg me">Credit file and income statement. The caseworker.</div><div class="m-saved b"><span class="m-dot b"></span><span>Loan application turned down</span><small>Amber · Owner asked to review</small></div></div></div><figcaption>Sample conversation. The same in every tool in the list.</figcaption></figure>
       </div>
-      <p class="fine join-note">Want this in your tool? <a href="#join" data-focus-email="">Join the waitlist</a>.</p>
-      <p class="fine">This list is what each vendor documented on the date shown. It can change, and the tools do not endorse Protokol.</p>
+      <p class="fine">Free runs in tools that open a local folder. Cloud reaches web and phone tools through the connector.</p>
     </section>
 
     <section class="sec" data-section="tiers" id="pricing" aria-labelledby="tiers-h">
-      <h2 id="tiers-h">What it costs</h2>
-      <p class="intro">Free to start. Pay when the log needs to leave your computer.</p>
+      <h2 id="tiers-h">Pricing</h2>
+      <p class="intro">Free to start. Pay when the log has to be hosted or shared.</p>
       <div class="tiers">
-        <div class="tier"><figure class="pic"><div class="shot" role="img" aria-label="A folder on your computer holding one plain text file per decision."><div class="shot-bar"><i></i><i></i><i></i><b>Your computer</b></div><div class="shot-body"><span class="m-path">Documents / decisions</span><div class="m-rows"><div class="m-file"><span class="m-doc"></span>loan-turned-down.txt</div><div class="m-file"><span class="m-doc"></span>claim-over-amount.txt</div><div class="m-file"><span class="m-doc"></span>letter-reworded.txt</div></div></div></div><figcaption>Plain text files in a folder you choose.</figcaption></figure><h3>Free</h3><p class="price">0 DKK<span class="vat">a month</span></p><p>Plain files in a folder you choose, read in a web log on your own computer. Works offline, nothing sent to us, and no limit on how many decisions you keep.</p></div>
-        <div class="tier" data-featured=""><figure class="pic"><div class="shot" role="img" aria-label="A cloud log where a record shows two versions, version 2 and version 1, both kept."><div class="shot-bar"><i></i><i></i><i></i><b>Cloud</b></div><div class="shot-body"><div class="m-rows"><div class="m-row"><span>Loan application turned down</span><span class="m-tag">Version 2</span></div><div class="m-row"><span>Loan application turned down</span><span class="m-tag">Version 1</span></div></div><span class="m-note">In our cloud, every change is kept.</span></div></div><figcaption>Earlier versions can be seen.</figcaption></figure><h3>Cloud</h3><p class="price">29 DKK a month<span class="vat">incl. VAT</span></p><p>The same log over the internet for one person, kept in our cloud. Every change is kept, Claude on the web reaches it through the connector, and you can export the log.</p></div>
-        <div class="tier"><figure class="pic"><div class="shot" role="img" aria-label="A folder in storage you own, holding the decision files, with only the fingerprints kept by Vaerksted."><div class="shot-bar"><i></i><i></i><i></i><b>Your storage</b></div><div class="shot-body"><span class="m-path">Your bucket / decisions</span><div class="m-rows"><div class="m-file"><span class="m-doc"></span>loan-turned-down.txt</div><div class="m-file"><span class="m-doc"></span>claim-over-amount.txt</div></div><span class="m-note">Only the fingerprints leave your storage.</span></div></div><figcaption>The records stay in your storage.</figcaption></figure><h3>Own storage</h3><p class="price">59 DKK a month<span class="vat">incl. VAT</span></p><p>Everything in Cloud for one person, with the records kept in storage you own. We hold only the fingerprints, so an old entry cannot be changed unnoticed.</p></div>
-        <div class="tier"><figure class="pic"><div class="shot" role="img" aria-label="A sharing screen with two groups, one that can edit and one that can view."><div class="shot-bar"><i></i><i></i><i></i><b>Share</b></div><div class="shot-body"><div class="m-rows"><div class="m-row"><span>Risk team</span><span class="m-role on">Can edit</span></div><div class="m-row"><span>Caseworkers</span><span class="m-role">Can view</span></div></div></div></div><figcaption>Choose who can edit and who can view.</figcaption></figure><h3>Teams</h3><p class="price">99 DKK per user a month<span class="vat">excl. VAT</span></p><p>Cloud for a team in our cloud, with sharing and roles, per user. 123.75 DKK incl. VAT per user.</p></div>
+        <div class="tier"><h3>Free</h3><p class="price">0 DKK<span class="vat">a month</span></p><p>Plain files in a folder you choose, read in a web log on your computer. Works offline, and no limit on how many decisions you keep.</p></div>
+        <div class="tier" data-featured=""><h3>Cloud</h3><p class="price">29 DKK<span class="vat">a month, incl. VAT</span></p><p>One log in our cloud, reached from any computer and from web AI tools. Every version kept, and you can export the log.</p></div>
+        <div class="tier"><h3>Own storage</h3><p class="price">59 DKK<span class="vat">a month, incl. VAT</span></p><p>Cloud, with the records kept in storage you own. We hold only a fingerprint of each record, so a change can be detected on export.</p></div>
+        <div class="tier"><h3>Teams</h3><p class="price">99 DKK<span class="vat">per user a month, excl. VAT</span><span class="vat">123.75 DKK incl. VAT</span></p><p>Cloud for a team in our cloud, with sharing and roles.</p></div>
       </div>
       <p class="pricing-cta"><a class="btn" href="#join" data-focus-email="">Join the waitlist</a></p>
     </section>
@@ -973,14 +1142,31 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
     <section class="sec" data-section="faq" id="questions" aria-labelledby="faq-h">
       <h2 id="faq-h">Questions</h2>
       <div class="faq">
-        <details><summary>Does it work with ChatGPT?</summary><p>Yes, in the ChatGPT desktop app, with ChatGPT Work and a local folder. Available on Plus, Pro, Business and Enterprise. Plans can change.</p></details>
-        <details><summary>Does it decide for me?</summary><p>No. It asks what is missing, rates the decision and keeps the record. You decide.</p></details>
-        <details><summary>Where are my records?</summary><p>Free: plain files on your computer. Cloud: Vaerksted’s cloud, 29 DKK. Own storage: your own storage, 59 DKK.</p></details>
-        <details><summary>Can more than one person use it?</summary><p>Cloud keeps the log in the cloud, so you can reach it from any computer. Teams adds sharing and roles.</p></details>
+        <details><summary>Does it decide for me?</summary><p>No. The system decides inside your tool. Protokol makes the record and puts the high-risk ones in front of a person to review and approve.</p></details>
+        <details><summary>Was the decision made by the AI or by a person?</summary><p>Both are on the record: the model and version that decided, and the person who reviewed and approved it.</p></details>
+        <details><summary>What happens to a red decision?</summary><p>It is held until a person reviews and approves it. If it is outside the mandate, two people and the committee see it.</p></details>
+        <details><summary>Where are my records?</summary><p>Free: plain files on your computer. Cloud: in our cloud. Own storage: in storage you own.</p></details>
+        <details><summary>Can more than one person use it?</summary><p>Yes. Cloud reaches the same log from any computer, and Teams adds sharing and roles.</p></details>
+        <details><summary>Is it only for AI decisions?</summary><p>No. A decision taken in a meeting or an email is recorded the same way. AI decisions are simply the ones nobody was logging.</p></details>
         <details><summary>Can I export my records?</summary><p>Yes. Every record is plain markdown, and Cloud can export the log.</p></details>
-        <details><summary>Does it watch what we do?</summary><p>No. It records what you or your tool reports. It does not read chats, watch screens or detect decisions on its own.</p></details>
-        <details><summary>Is it legal advice, or does it make us compliant?</summary><p>No. It is a record you keep. It does not replace legal advice, your own AI logs or your obligations.</p></details>
-        <details><summary>What does it cost?</summary><p>Free costs nothing. Cloud is 29 DKK a month incl. VAT and own storage is 59 DKK a month incl. VAT. Teams is 99 DKK per user a month excl. VAT, 123.75 DKK incl. VAT.</p></details>
+        <details><summary>Which AI tools work?</summary><p>ChatGPT, Claude, Claude Code, VS Code, Grok Build and any agent that reads a folder. Web tools reach it through the connector.</p></details>
+        <details><summary>Does it watch what we do?</summary><p>No. It records only the decisions you or your tool write into it. It does not read chats or watch screens.</p></details>
+        <details><summary>Is it legal advice, or does it make us compliant?</summary><p>No. It is a record you keep. It does not replace legal advice or your own obligations.</p></details>
+        <details><summary>What does it cost?</summary><p>Free costs nothing. Cloud is 29 DKK a month incl. VAT. Own storage is 59 DKK a month incl. VAT. Teams is 99 DKK per user a month excl. VAT, 123.75 DKK incl. VAT.</p></details>
+      </div>
+    </section>
+
+    <section class="sec" data-section="maskin" aria-labelledby="maskin-h">
+      <div class="platform">
+        <h2 id="maskin-h">Part of Maskin</h2>
+        <p class="intro">Protokol is one piece of Maskin, where you hire digital employees for specific jobs.</p>
+        <ul class="points">
+          <li>Hire a digital employee for a job.</li>
+          <li>Set the mandate: what it may decide.</li>
+          <li>See every decision it makes, and what needs a person.</li>
+        </ul>
+        <p class="intro">It works beside other agentic systems. Anything that can read a folder or reach a connector can keep its record here.</p>
+        <p><a class="btn" href="https://maskin.io">See Maskin</a></p>
       </div>
     </section>
 
@@ -1012,9 +1198,8 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
   </main>
 
   <footer data-section="footer">
-    <div class="row"><span>Mesh Firm ApS, CVR 41245271, Vesterbrogade 26, 1620 København V.</span><span>Contact: <a href="mailto:hej@vaerksted.ai">hej@vaerksted.ai</a></span></div>
-    <div class="row"><span>This page counts visits and waitlist sign-ups, using PostHog hosted in the EU. No cookies, nothing stored on your device, no recording, and we keep only your country, not your IP address. Your email is never sent to PostHog.</span></div>
-    <div class="row"><span>© 2026 Vaerksted</span><a href="https://maskin.io/privacy/">Privacy</a></div>
+    <div class="row"><span>© 2026 Vaerksted</span><span><a href="https://vaerksted.ai">vaerksted.ai</a></span><span><a href="mailto:hej@vaerksted.ai">hej@vaerksted.ai</a></span><span><a href="https://maskin.io/privacy/">Privacy</a></span></div>
+    <div class="row"><span>This page counts visits and waitlist sign-ups with PostHog, hosted in the EU. No cookies, nothing stored on your device, no recording, and we keep only your country, not your IP address.</span></div>
   </footer>
 </div>
 
