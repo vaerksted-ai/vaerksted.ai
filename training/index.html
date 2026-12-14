@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=8f61741c">
+  <link rel="stylesheet" href="/assets/site.css?v=70f59686">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,26 +89,50 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How to learn about AI as a product manager?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pick a real task, such as turning interview notes into a problem statement or a draft spec into edge-case tests. Do it with AI, then compare the result with how you did the task before. This helps you see where AI adds value, where it gets things wrong, and what you need to check."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI do product management?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI can help cluster discovery notes, draft fluent specs, apply prioritisation criteria and challenge roadmap assumptions. It can also miss the comment that matters, write for an unconfirmed problem, or apply criteria that aren't right. It doesn't replace product judgement. Use it to test your thinking, and check its output against the source material and your team's context."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What does AI training for product teams cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A half-day leader session is 19,500 kr for up to 10 people. A full-day team workshop is 38,000 kr for up to 20. A programme of four half-day sessions over about six weeks is 80,000 kr for up to 20. Prices are per group, in DKK excluding VAT, with one list price and no discounts."
+            "text": "The leader session costs 19,500 kr for up to 10 people. The full-day team workshop costs 38,000 kr for up to 20 people. The programme costs 80,000 kr for up to 20 people and includes four half-day team sessions over about six weeks. Prices are per group, in DKK, ex VAT. Every format has a 30-day follow-up."
           }
         },
         {
           "@type": "Question",
-          "name": "How long does it take?",
+          "name": "How long does AI training for a product team take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A leader session is half a day, a team workshop is one full day, and the programme is four half-day team sessions over about six weeks."
+            "text": "Choose a half-day leader session, a full-day team workshop, or a programme of four half-day team sessions over about six weeks. Each format ends with a 30-day follow-up. The workshop day follows your team's work, with time for discovery, specs, prioritisation and the roadmap, as well as a first version of the playbook."
           }
         },
         {
           "@type": "Question",
-          "name": "What does it include?",
+          "name": "What does AI training for product teams include?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Hands-on work on your team's own material across discovery, specs, roadmap and prioritisation. You leave with a written playbook and a prompt and skill library built from your work. It does not include a certificate."
+            "text": "Every format uses your team's own discovery notes, roadmap and specs, not sample cases. The team works through its product work with AI and leaves with a written playbook and a prompt and skill library built from its own work. Every format also includes a 30-day follow-up. It doesn't include a certificate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the best AI courses for product managers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check that it runs on your own discovery notes, roadmap and specs, and shows you where AI gets it wrong. It should end with a playbook your team keeps, and someone should look at what stuck after a month. This gives you practice on real work, shared ways of working and a follow-up beyond the course."
           }
         }
       ]
@@ -212,10 +236,30 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       </section>
 
       <section class="block">
-        <h2>What it fixes</h2>
+        <h2>In short</h2>
         <div class="prose">
-          <p>Much AI training teaches a tool: people leave knowing how to write a prompt, then write specs the way they always did. We start from your team's own notes, roadmap and specs, work through them with AI in the room, and finish with a playbook your team keeps using. The measure is simple: next sprint, does the team do part of its job differently?</p>
-          <p>It is for product teams and the people who lead them, in companies that want a change in how the team works rather than a certificate for one person. It is training for a company team, not an open-enrolment course.</p>
+          <ul>
+            <li>Three group formats: leader session, 19,500 kr; team workshop, 38,000 kr; programme, 80,000 kr, all ex VAT.</li>
+            <li>Every format uses your team's own discovery notes, roadmap and specs, not sample cases.</li>
+            <li>Your team gets a written playbook, a prompt and skill library, and a 30-day follow-up.</li>
+            <li>Sebastian leads the training. He has trained 250+ product managers in AI, lean and agile.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Why most AI training doesn't change how a product team works</h2>
+        <div class="prose">
+          <p>Much AI training teaches a tool. People leave knowing how to write a prompt, then return to old habits. The work that decides whether a product team is good is finding the real problem, deciding what not to build, and writing something engineers can act on. That work rarely gets practised with AI on real material.</p>
+          <p>We start with your team's notes, roadmap and specs, and work through them with AI in the room. You leave with a playbook your team keeps using. The measure is simple: next sprint, does the team do part of its job differently?</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Who this is for</h2>
+        <div class="prose">
+          <p>This is for product teams and the people who lead them. It's training for a company team, not an open-enrolment course.</p>
+          <p>It's a good fit if your team already uses AI tools but each person does it differently, or leadership has asked for "AI in product" without defining what that means for discovery and delivery.</p>
         </div>
       </section>
 
@@ -230,13 +274,62 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           <div class="step">
             <span class="step-num">Full day</span>
             <h3>Team workshop</h3>
-            <p>The day follows your team's work, not a slide deck. You bring recent discovery notes, the current roadmap, one or two specs in progress and a list of the AI tools you use; anything sensitive stays under your own rules. We start with discovery and look hard at where the output is wrong, then work through specs, prioritisation and the roadmap, and close by agreeing a 30-day check-in. <strong>You leave with worked examples on your own material, a first playbook and a starter prompt and skill library.</strong></p>
+            <p>The day follows your team's work, not a slide deck. <strong>You leave with worked examples on your own material, a first playbook and a starter prompt and skill library.</strong></p>
           </div>
           <div class="step">
             <span class="step-num">About six weeks</span>
             <h3>Programme</h3>
             <p>Four half-day team sessions, for teams that want the change to hold across more than one roadmap cycle. It builds on your own work, like the workshop. <strong>You leave with a prompt and skill library that grows with your work, a playbook that has been tested in practice and a 30-day follow-up.</strong></p>
           </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>What a full-day team workshop looks like</h2>
+        <div class="prose">
+          <p>The day follows your team's work, not a slide deck.</p>
+          <h3>Morning</h3>
+          <ol>
+            <li>Start from your work and agree what "better" means.</li>
+            <li>Use AI on discovery notes to find themes, problem statements and open questions, then check where its output is wrong.</li>
+          </ol>
+          <h3>Afternoon</h3>
+          <ol start="3">
+            <li>Work on specs and prioritisation, test edge cases and pressure-test the backlog.</li>
+            <li>Use AI to challenge assumptions and gaps in the roadmap.</li>
+            <li>Build a prompt and skill library, and write the first version of your playbook.</li>
+          </ol>
+          <p style="margin-top: 16px">We close by agreeing a 30-day check-in.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Where AI helps product work, and where it misleads</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Discovery:</strong> AI clusters notes quickly, but can smooth over the specific comment that matters most. Read the source quotes.</li>
+            <li><strong>Specs:</strong> AI writes fluent specs, even for unconfirmed problems. Use it to find missing edge cases and assumptions.</li>
+            <li><strong>Prioritisation:</strong> AI applies criteria consistently across a long backlog, but can't tell you if the criteria are right.</li>
+            <li><strong>Roadmaps:</strong> Ask AI to argue against your roadmap to expose weak assumptions. Ask it to write one and you get an average of everyone else's.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Before the day: what to bring</h2>
+        <div class="prose">
+          <p>Bring recent discovery notes or interview recordings, your current roadmap, one or two specs in progress, and the list of AI tools you already use. Sensitive material stays under your team's rules. We agree together what is safe to put in front of a model.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>What your team takes away</h2>
+        <div class="prose">
+          <ul>
+            <li>A written playbook for what to hand to AI, check, or keep with a person.</li>
+            <li>A prompt and skill library built from your team's own work.</li>
+            <li>A 30-day follow-up to see what stuck and adjust the playbook.</li>
+          </ul>
         </div>
       </section>
 
@@ -278,16 +371,28 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <h2>Questions</h2>
         <div class="faq">
           <details>
+            <summary>How to learn about AI as a product manager?</summary>
+            <p>Pick a real task, such as turning interview notes into a problem statement or a draft spec into edge-case tests. Do it with AI, then compare the result with how you did the task before. This helps you see where AI adds value, where it gets things wrong, and what you need to check.</p>
+          </details>
+          <details>
+            <summary>Can AI do product management?</summary>
+            <p>AI can help cluster discovery notes, draft fluent specs, apply prioritisation criteria and challenge roadmap assumptions. It can also miss the comment that matters, write for an unconfirmed problem, or apply criteria that aren't right. It doesn't replace product judgement. Use it to test your thinking, and check its output against the source material and your team's context.</p>
+          </details>
+          <details>
             <summary>What does AI training for product teams cost?</summary>
-            <p>A half-day leader session is 19,500 kr for up to 10 people. A full-day team workshop is 38,000 kr for up to 20. A programme of four half-day sessions over about six weeks is 80,000 kr for up to 20. Prices are per group, in DKK excluding VAT, with one list price and no discounts.</p>
+            <p>The leader session costs 19,500 kr for up to 10 people. The full-day team workshop costs 38,000 kr for up to 20 people. The programme costs 80,000 kr for up to 20 people and includes four half-day team sessions over about six weeks. Prices are per group, in DKK, ex VAT. Every format has a 30-day follow-up.</p>
           </details>
           <details>
-            <summary>How long does it take?</summary>
-            <p>A leader session is half a day, a team workshop is one full day, and the programme is four half-day team sessions over about six weeks.</p>
+            <summary>How long does AI training for a product team take?</summary>
+            <p>Choose a half-day leader session, a full-day team workshop, or a programme of four half-day team sessions over about six weeks. Each format ends with a 30-day follow-up. The workshop day follows your team's work, with time for discovery, specs, prioritisation and the roadmap, as well as a first version of the playbook.</p>
           </details>
           <details>
-            <summary>What does it include?</summary>
-            <p>Hands-on work on your team's own material across discovery, specs, roadmap and prioritisation. You leave with a written playbook and a prompt and skill library built from your work. It does not include a certificate.</p>
+            <summary>What does AI training for product teams include?</summary>
+            <p>Every format uses your team's own discovery notes, roadmap and specs, not sample cases. The team works through its product work with AI and leaves with a written playbook and a prompt and skill library built from its own work. Every format also includes a 30-day follow-up. It doesn't include a certificate.</p>
+          </details>
+          <details>
+            <summary>What are the best AI courses for product managers?</summary>
+            <p>Check that it runs on your own discovery notes, roadmap and specs, and shows you where AI gets it wrong. It should end with a playbook your team keeps, and someone should look at what stuck after a month. This gives you practice on real work, shared ways of working and a follow-up beyond the course.</p>
           </details>
         </div>
       </section>

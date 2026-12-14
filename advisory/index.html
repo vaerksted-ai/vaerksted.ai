@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=8f61741c">
+  <link rel="stylesheet" href="/assets/site.css?v=70f59686">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -97,10 +97,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the difference between AI advisory and AI consulting?",
+          "name": "What is AI advisory?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The terms overlap. As we use them, advisory is guidance and a plan that your own people carry out, with a first use case in use in your team's work. Værksted does not build, ship or run systems for clients. If you need a supplier for that, we say so and you hire one separately."
+            "text": "AI advisory helps your leadership team decide where AI is worth using in your product and technology work. The work produces a ranked map with the reasoning, a prioritised plan with one owner and one measure per item, and one use case in use in the team's own work. Værksted gives advice and plans, not delivery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is AI advisory different from AI consulting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The label varies between providers. At Værksted, the work follows a defined sequence: map where AI pays off, make a prioritised plan, then guide your team through one use case in its own work. Your team does the work. Værksted gives advice and plans, not delivery, and does not build, ship or run systems for clients."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does AI advisory cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Planning costs 105,000 kr ex VAT. It covers 10 days, about 8 days over about 4 weeks and 2 days of follow-up advice about 30 days later. The first use case costs 52,500 kr ex VAT for 5 days over about 4 weeks. Extra days are 10,500 kr per day. Scope is fixed in writing before work starts."
           }
         },
         {
@@ -108,7 +124,15 @@
           "name": "Who does the work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sebastian leads the advisory. Your team does the work on its own product and delivery, and we guide, challenge and help get the first use case into use."
+            "text": "Your team does the work, while Værksted guides, challenges and unblocks. Planning is for a leadership team of up to 8. For the first use case, your team works on one item from the plan in its own day-to-day work, with a short playbook to repeat it. Værksted advises, rather than building or running a system for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we get funding for AI advisory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sebastian is an approved SMV:Digital advisor. Danish SMEs with a CVR number and at least 2 full-time staff can apply. The grant pays 50% of an external advisor's fee, as a grant of 50,000 to 150,000 kr, so the fee must be at least 100,000 kr. Applications are scored and grants are not guaranteed, and rounds open at set times. Planning at 105,000 kr can be assessed. Check Virksomhedsguiden for terms."
           }
         },
         {
@@ -116,7 +140,7 @@
           "name": "How do we get started?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Book a call or email hej@vaerksted.ai. On the call we talk about your team and what has been tried. If advisory is the right fit, we agree scope in writing before any work starts. If it is not, we say so."
+            "text": "Book a call or email hej@vaerksted.ai. We'll talk through your goals and check if the work fits. If it does, we agree the scope in writing before starting. Værksted works in English and Danish. You'll need a leadership sponsor, access to the people doing the work, and a real piece of work to test."
           }
         }
       ]
@@ -220,10 +244,34 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       </section>
 
       <section class="block">
-        <h2>What it fixes</h2>
+        <h2>In short</h2>
         <div class="prose">
-          <p>Most teams already have licences and a few pilots. What is missing is a clear view of where AI changes the result, a plan with a name against every item, and one use case that lives in the daily work instead of a demo. You leave with a map, a plan and a working use case, not a deck about AI in general.</p>
-          <p>It is built for CPOs, CTOs, heads of product and engineering, and founders who lead product and tech. It is not for you if you want a vendor to build or run a system: Værksted gives advice and plans, not delivery. For team skills, see <a href="/training/">training and workshops</a>.</p>
+          <ul>
+            <li>A ranked map, a prioritised plan with owners and measures, and one use case in use in the team's own work.</li>
+            <li>Fixed-scope offers: planning at 105,000 kr and a first use case at 52,500 kr, ex VAT.</li>
+            <li>For product and technology leaders with AI tools who need direction, ownership and a first result.</li>
+            <li>Værksted gives advice and plans, not delivery.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>The problem</h2>
+        <div class="prose">
+          <p>Most teams already have licences, a few pilots and an enthusiastic person leading the way. The tools save minutes here and there, but do not change how the team decides, builds or ships.</p>
+          <p>When that person gets busy, pilots stall. There's no clear owner, no result, and nothing to point to in the next budget conversation.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Who this is for</h2>
+        <div class="prose">
+          <ul>
+            <li>CPOs, CTOs, heads of product and heads of engineering.</li>
+            <li>Founders who lead product and technology themselves.</li>
+            <li>Leadership teams with AI tools or pilots that need direction, ownership and a first result.</li>
+          </ul>
+          <p style="margin-top: 16px">It is probably not the right fit if you want a vendor to build or run a system for you, or a general introduction to AI. For team skills, see <a href="/training/">training and workshops</a>.</p>
         </div>
       </section>
 
@@ -243,11 +291,35 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           <div class="step">
             <span class="step-num">Phase 3</span>
             <h3>A first use case, in use</h3>
-            <p>We pick one item from the plan and get it into your team's own work. Your team does the work, and we guide, challenge and unblock. Choose one that is used daily, has a named owner, can be measured with a number you already track, and is small enough to succeed. <strong>You get a working use case and a short playbook to repeat it.</strong></p>
+            <p>We pick one item from the plan and get it into your team's own work. Your team does the work, and we guide, challenge and unblock. <strong>You get a working use case and a short playbook to repeat it.</strong></p>
           </div>
         </div>
-        <div class="prose" style="margin-top: 32px">
-          <p>It starts with an intro call and a written scope before any work begins. You bring a sponsor on the leadership team, access to the people who do the work, and one real piece of work to test on.</p>
+      </section>
+
+      <section class="block">
+        <h2>How an engagement runs</h2>
+        <div class="prose">
+          <ol>
+            <li>Intro call to understand what you need and check whether the work fits.</li>
+            <li>We agree the scope in writing before work starts.</li>
+            <li>Planning, with a review at the end of each phase and two days of follow-up advice about 30 days later.</li>
+            <li>One use case from the plan, with a review at the end.</li>
+            <li>Handover when the use case is in the team's work and the plan is with its owners, with a recommendation on what comes next and who carries it.</li>
+          </ol>
+          <p style="margin-top: 16px">You bring a leadership sponsor, access to the people who do the work, and one real piece of work to test. It matters more that it's real than that it's perfect.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>What makes a good first use case</h2>
+        <div class="prose">
+          <p>Pick the one that can show a result soon.</p>
+          <ul>
+            <li>It's used in the daily work.</li>
+            <li>It has a named owner.</li>
+            <li>You can measure it with a number you already track.</li>
+            <li>It's small enough to succeed and teach you something.</li>
+          </ul>
         </div>
       </section>
 
@@ -274,7 +346,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
             <li>He created LEGO Life as a master's thesis at LEGO Future Lab (launched 2017, 8M+ active users) and held product leadership roles at momondo, KAYAK, TELUS and Trackunit.</li>
             <li>Since 2020 he has given advisory and interim product leadership through Mesh Firm, including for Ørsted, BEC, Recright and LEGO Ventures.</li>
           </ul>
-          <p style="margin-top: 16px">Værksted is an EU-registered company in Copenhagen. Sebastian and Magnus have been building together since 2020: Sebastian co-built Maskin with Magnus, and Værksted builds Skjald. Read the <a href="/cases/">cases</a>.</p>
+          <p style="margin-top: 16px">Værksted is an EU-registered company in Copenhagen. Sebastian and Magnus have been building together since 2020.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Why Værksted</h2>
+        <div class="prose">
+          <p>The advice comes from people who build with AI themselves. Sebastian co-built Maskin with Magnus, and Værksted builds Skjald. See the <a href="/cases/">cases</a> and the <a href="/#principles">principles we work by</a> on the home page.</p>
         </div>
       </section>
 
@@ -289,16 +368,28 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <h2>Questions</h2>
         <div class="faq">
           <details>
-            <summary>What is the difference between AI advisory and AI consulting?</summary>
-            <p>The terms overlap. As we use them, advisory is guidance and a plan that your own people carry out, with a first use case in use in your team's work. Værksted does not build, ship or run systems for clients. If you need a supplier for that, we say so and you hire one separately.</p>
+            <summary>What is AI advisory?</summary>
+            <p>AI advisory helps your leadership team decide where AI is worth using in your product and technology work. The work produces a ranked map with the reasoning, a prioritised plan with one owner and one measure per item, and one use case in use in the team's own work. Værksted gives advice and plans, not delivery.</p>
+          </details>
+          <details>
+            <summary>How is AI advisory different from AI consulting?</summary>
+            <p>The label varies between providers. At Værksted, the work follows a defined sequence: map where AI pays off, make a prioritised plan, then guide your team through one use case in its own work. Your team does the work. Værksted gives advice and plans, not delivery, and does not build, ship or run systems for clients.</p>
+          </details>
+          <details>
+            <summary>How much does AI advisory cost?</summary>
+            <p>Planning costs 105,000 kr ex VAT. It covers 10 days, about 8 days over about 4 weeks and 2 days of follow-up advice about 30 days later. The first use case costs 52,500 kr ex VAT for 5 days over about 4 weeks. Extra days are 10,500 kr per day. Scope is fixed in writing before work starts.</p>
           </details>
           <details>
             <summary>Who does the work?</summary>
-            <p>Sebastian leads the advisory. Your team does the work on its own product and delivery, and we guide, challenge and help get the first use case into use.</p>
+            <p>Your team does the work, while Værksted guides, challenges and unblocks. Planning is for a leadership team of up to 8. For the first use case, your team works on one item from the plan in its own day-to-day work, with a short playbook to repeat it. Værksted advises, rather than building or running a system for you.</p>
+          </details>
+          <details>
+            <summary>Can we get funding for AI advisory?</summary>
+            <p>Sebastian is an approved SMV:Digital advisor. Danish SMEs with a CVR number and at least 2 full-time staff can apply. The grant pays 50% of an external advisor's fee, as a grant of 50,000 to 150,000 kr, so the fee must be at least 100,000 kr. Applications are scored and grants are not guaranteed, and rounds open at set times. Planning at 105,000 kr can be assessed. Check <a href="https://virksomhedsguiden.dk/content/ydelser/digitalisering-raadgivertilskud/00f2ddc0-76bb-4cb8-b15c-989ed1228c3d/">Virksomhedsguiden</a> for terms.</p>
           </details>
           <details>
             <summary>How do we get started?</summary>
-            <p>Book a call or email hej@vaerksted.ai. On the call we talk about your team and what has been tried. If advisory is the right fit, we agree scope in writing before any work starts. If it is not, we say so.</p>
+            <p><a href="https://vaerksted.ai/bookseb">Book a call</a> or email <a href="mailto:hej@vaerksted.ai?subject=vaerksted.ai%2Fadvisory%2F&amp;body=How%20did%20you%20find%20us%3F%20%2F%20Hvordan%20fandt%20du%20os%3F%0A%0A">hej@vaerksted.ai</a>. We'll talk through your goals and check if the work fits. If it does, we agree the scope in writing before starting. Værksted works in English and Danish. You'll need a leadership sponsor, access to the people doing the work, and a real piece of work to test.</p>
           </details>
         </div>
       </section>
