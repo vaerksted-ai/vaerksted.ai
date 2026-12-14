@@ -51,7 +51,17 @@ updated: 2026-12-10
 }
 </script>
 
+{{> starfield}}
 <section class="hero">
+  {{> rune-ring}}
+  <div class="brand-lockup">
+    <svg class="rune-mark" viewBox="0 0 12 20" fill="none" aria-hidden="true">
+      <defs><linearGradient id="wunjoGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="m1"/><stop offset="38%" class="m2"/><stop offset="52%" class="m3"/><stop offset="72%" class="m4"/><stop offset="100%" class="m5"/></linearGradient></defs>
+      <path stroke="url(#wunjoGold)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" d="M3 1v18M3 1l7 5.5L3 12"/>
+    </svg>
+    <div class="wordmark">V<span class="ae">æ</span>rksted</div>
+    {{> rune-strip}}
+  </div>
   <h1>Single AI tools that fit your stack. Experts who help you use them.</h1>
   <p class="sub">For owners and leaders who want AI to change how their business works.</p>
   <div class="actions">
@@ -62,22 +72,53 @@ updated: 2026-12-10
 
 <section class="tools" id="tools" aria-labelledby="tools-h">
   <h2 class="section-title" id="tools-h">AI tools</h2>
-  <div class="tool-grid">
-    <article class="tool">
-      <div class="tool-head"><span class="tile" aria-hidden="true">M</span><h3><a href="https://maskin.io">Maskin</a></h3></div>
-      <p>Open-source workspace for people and AI agents to work on shared insights, bets and tasks. For small teams that run AI agents. <a class="inline" href="/cases/maskin/">Read the case</a></p>
-      <div class="tool-links"><a class="btn btn-ghost btn-sm" href="https://maskin.io" data-cta="product_maskin">Open maskin.io</a></div>
+  <div class="product-list">
+    <article class="product-row">
+      <a class="row-link" href="https://maskin.io" aria-label="Maskin" data-cta="product_maskin"></a>
+      <div class="product-num">01</div>
+      <div class="product-head">
+        <h3 class="product-name">Maskin</h3>
+        <p class="product-desc">A shared workspace for people and AI agents</p>
+      </div>
+      <div class="product-body">
+        <p>Open-source workspace for people and AI agents to work on shared insights, bets and tasks. <a class="inline" href="/cases/maskin/">Read the case</a></p>
+      </div>
+      <div class="product-action">
+        <a class="btn btn-ghost btn-sm" href="https://maskin.io" data-cta="product_maskin">Open maskin.io</a>
+        <svg class="row-arrow" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg>
+      </div>
     </article>
-    <article class="tool">
-      <div class="tool-head"><span class="tile" aria-hidden="true">S</span><h3><a href="https://skjald.app">Skjald</a></h3></div>
-      <p>Meeting notes for professionals. It records, transcribes and writes up decisions, actions and speakers, on your device by default. <a class="inline" href="/cases/skjald/">Read the case</a></p>
-      <div class="tool-links"><a class="btn btn-ghost btn-sm" href="https://skjald.app" data-cta="product_skjald">Open skjald.app</a></div>
+    <article class="product-row">
+      <a class="row-link" href="https://skjald.app" aria-label="Skjald" data-cta="product_skjald"></a>
+      <div class="product-num">02</div>
+      <div class="product-head">
+        <h3 class="product-name">Skjald</h3>
+        <p class="product-desc">Meeting notes that write up decisions</p>
+      </div>
+      <div class="product-body">
+        <p>Meeting notes that record, transcribe and write up decisions, actions and speakers, on your device by default. <a class="inline" href="/cases/skjald/">Read the case</a></p>
+      </div>
+      <div class="product-action">
+        <a class="btn btn-ghost btn-sm" href="https://skjald.app" data-cta="product_skjald">Open skjald.app</a>
+        <svg class="row-arrow" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg>
+      </div>
     </article>
     <!--protokol-->
-    <article class="tool">
-      <div class="tool-head"><span class="tile" aria-hidden="true">P</span><h3><a href="https://protokol.vaerksted.ai/?src=home">Protokol</a></h3><span class="badge">In testing</span></div>
-      <p>A record of the decisions your AI helps make: who decided, what it was based on, who reviewed it. Rated red, amber or green.</p>
-      <div class="tool-links"><a class="btn btn-ghost btn-sm" href="https://protokol.vaerksted.ai/?src=home" data-cta="product_protokol">Join the waitlist</a></div>
+    <article class="product-row">
+      <a class="row-link" href="https://protokol.vaerksted.ai/?src=home" aria-label="Protokol" data-cta="product_protokol"></a>
+      <div class="product-num">03</div>
+      <div class="product-head">
+        <h3 class="product-name">Protokol</h3>
+        <p class="product-desc">A record of what your AI decided</p>
+        <span class="badge">In testing</span>
+      </div>
+      <div class="product-body">
+        <p>A record of the decisions your AI helps make: who decided, what it was based on, who reviewed it.</p>
+      </div>
+      <div class="product-action">
+        <a class="btn btn-ghost btn-sm" href="https://protokol.vaerksted.ai/?src=home" data-cta="product_protokol">Join the waitlist</a>
+        <svg class="row-arrow" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg>
+      </div>
     </article>
     <!--/protokol-->
   </div>

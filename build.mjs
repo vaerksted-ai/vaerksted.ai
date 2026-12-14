@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://vaerksted.ai';
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-const FONTS = 'https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
 // Protokol shows in the nav, the tools row and the footer only while this is true. One switch, one commit.
 const PROTOKOL_LIVE = true;
 // Sindre AI publishes the Maskin code, so "Sindre AI" and the sindre-ai repo URL are allowed; a bare mention of the retired name is not.
