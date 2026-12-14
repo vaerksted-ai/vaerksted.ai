@@ -887,6 +887,11 @@ html { overflow-x: clip; }
 .block b { font: var(--display-weight) 1.02rem/1.2 var(--font-display); }
 .block span { color: var(--muted); font-size:.95rem; }
 @media (min-width: 700px) { .two-up { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s5); } }
+
+/* ---- v17: trimmed sections ---- */
+.gate-shot { max-width: 760px; margin: 0 auto; }
+.fine + .context { margin-top: var(--s5); }
+.gate-shot .pic { margin:0; }
 </style>
 <script>document.documentElement.className+=" js"</script>
 <meta name="page-type" content="waitlist">
@@ -901,7 +906,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
   <header class="top" data-section="header">
     <a class="brand" href="https://protokol.vaerksted.ai/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32H0z M16 9a7 7 0 1 0 0 14a7 7 0 1 0 0-14z"></path></svg><span>Protokol</span></a>
     <nav class="topnav" aria-label="Page">
-      <a class="navlink" href="#river">How it works</a>
+      <a class="navlink" href="#cases">How it works</a>
       <a class="navlink" href="#pricing">Pricing</a>
       <a class="navlink" href="#questions">Questions</a>
       <div class="lang" role="group" aria-label="Language">
@@ -916,10 +921,10 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
     <section class="hero" data-section="hero">
       <div class="copy">
         <h1>A record of every decision your AI makes</h1>
-        <p class="lead">AI now approves claims, rejects applications and prices risk. Protokol rates each decision, holds the high-risk ones for a person to review and approve, and keeps the record of who decided and who approved.</p>
+        <p class="lead">AI now approves claims, rejects applications and prices risk. Protokol makes sure a person reviews the decisions that matter, and keeps the record of who decided and who approved.</p>
         <div class="cta">
           <a class="btn" href="#join" data-focus-email="">Join the waitlist</a>
-          <a class="link" href="#river">See how it works</a>
+          <a class="link" href="#cases">See how it works</a>
         </div>
       </div>
       <div class="visual" data-slot="hero-visual">
@@ -954,53 +959,32 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       </div>
     </section>
 
-    <section class="sec" data-section="problem" aria-labelledby="problem-h">
-      <h2 id="problem-h">AI decides about people now</h2>
-      <p class="intro">Claims, applications and triage. Most of it happens inside a system, and nobody outside it can see who decided.</p>
+    <section class="sec" data-section="why" id="why" aria-labelledby="why-h">
+      <h2 id="why-h">Why this matters now</h2>
+      <p class="intro">AI now decides about people inside systems that keep no useful record. When a claim, a loan or a treatment goes wrong, nobody can show who decided or who checked.</p>
       <div class="problems">
         <article class="problem">
-          <h3>The model decides, nobody sees it</h3>
-          <p>It declines a claim, scores a patient, rejects an application. The person affected is never told what decided.</p>
+          <h3>The model decides in the dark</h3>
+          <p>It declines a claim or scores a patient. The person affected never learns what decided.</p>
         </article>
         <article class="problem">
-          <h3>A person reviews, nothing is written</h3>
-          <p>Someone approves or overrides in a queue. By Friday nobody can say who, or why.</p>
+          <h3>The reviewer leaves no trace</h3>
+          <p>Someone approves or overrides in a queue. Nothing is written down.</p>
         </article>
         <article class="problem">
-          <h3>The regulator asks for the record</h3>
-          <p>The Act expects human oversight and logs from December 2027. The team has neither, and rebuilds both by hand.</p>
+          <h3>The proof is missing</h3>
+          <p>A customer, an auditor or a board asks why. The answer is spread across a chat, a mail and memory.</p>
         </article>
       </div>
-      <p class="fine">In one documented case, an insurer denied 300,000 claims in two months, at about 1.2 seconds each. Source: ProPublica, 2023.</p>
-    </section>
-
-    <section class="sec" data-section="context" aria-labelledby="context-h">
-      <h2 id="context-h">The direction is already set</h2>
-      <p class="intro">EU rules put credit, insurance and emergency health triage on the high-risk list. The duties start on 2 December 2027.</p>
+      <p class="fine">At one insurer, 300,000 claims were denied in two months, at about 1.2 seconds each.</p>
       <div class="context">
-        <ul class="context-list">
-          <li><b>Oversight</b><span>The person must understand the output, override it, or stop the system.</span></li>
-          <li><b>Logs</b><span>The organisation using the system keeps them, for at least six months.</span></li>
-          <li><b>High risk</b><span>Credit, insurance and health are named in the Act.</span></li>
-        </ul>
-        <div class="context-note"><p class="fine">Protokol is a record you keep. It is not a compliance product, and it does not make you compliant.</p></div>
-      </div>
-    </section>
-
-    <section class="sec" data-section="practice" aria-labelledby="practice-h">
-      <h2 id="practice-h">The same discipline, with AI added</h2>
-      <p class="intro">Protokol keeps what project management already does, and covers the decisions AI now makes.</p>
-      <div class="practices">
-        <div class="practice"><b>Decision log</b><span>What was decided, when, by whom, and on what basis.</span></div>
-        <div class="practice"><b>Mandate</b><span>What the project may decide without asking.</span></div>
-        <div class="practice"><b>Scope</b><span>What was committed, and what falls outside it.</span></div>
-        <div class="practice"><b>Gates</b><span>What goes to the steering committee, and when.</span></div>
+        <p class="intro">Credit, insurance and emergency health triage are on the EU high-risk list. The duties start on 2 December 2027, less than a year away. This is the decision log and the gate review projects already run, now that AI decides too.</p>
       </div>
     </section>
 
     <section class="sec" data-section="river" id="river" aria-labelledby="river-h">
-      <h2 id="river-h">How a decision moves</h2>
-      <p class="intro">Every decision takes the same path. Most stop at the log.</p>
+      <h2 id="river-h">How it works</h2>
+      <p class="intro">Every decision takes the same path. Most stop at the record.</p>
       <div class="flow">
         <div class="flow-step"><span class="n">1</span><b>The system decides</b><span>A model scores, ranks or declines.</span></div>
         <div class="flow-step"><span class="n">2</span><b>Protokol rates it</b><span>How much is at stake, in the moment.</span></div>
@@ -1010,9 +994,9 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       <p class="flow-branch"><span class="m-dot a"></span>Outside the mandate, it also goes to the committee.</p>
     </section>
 
-    <section class="sec" data-section="cases" aria-labelledby="cases-h">
-      <h2 id="cases-h">Where it decides about people</h2>
-      <p class="intro">The system decides, a person signs, the record keeps both.</p>
+    <section class="sec" data-section="cases" id="cases" aria-labelledby="cases-h">
+      <h2 id="cases-h">What a record looks like</h2>
+      <p class="intro">Three decisions about people. The model decides, a person reviews, the outcome is written down.</p>
       <div class="cases">
         <article class="case">
           <h3>Insurance claims</h3>
@@ -1059,38 +1043,10 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
     </section>
 
     <section class="sec" data-section="gate" id="gate" aria-labelledby="gate-h">
-      <h2 id="gate-h">Thursday, at the gate</h2>
-      <p class="intro">The committee sees the decisions, and why each one is there.</p>
-      <ul class="gates">
-        <li>Gate 1 · Scope</li>
-        <li>Gate 2 · Build</li>
-        <li class="on">Gate 3 · Launch</li>
-      </ul>
-      <div class="logs">
-        <figure class="pic"><div class="shot pl" role="img" aria-label="The Protokol web log. A search field, a list of four decisions with red, amber and green ratings, and one open record showing when it was decided, by which model, what it was based on, who reviewed it, the outcome and the review date. Sample data.">
-          <div class="pl-top">
-            <span class="pl-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32H0z M16 9a7 7 0 1 0 0 14a7 7 0 1 0 0-14z"></path></svg>Protokol</span>
-            <span class="pl-search"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Search records</span>
-            <span class="pl-user">SK</span>
-          </div>
-          <div class="pl-filters"><span class="pl-chip on">All</span><span class="pl-chip">Red</span><span class="pl-chip">Amber</span><span class="pl-chip">Green</span><span class="pl-export">Export</span></div>
-          <div class="pl-body">
-            <div class="pl-list">
-              <div class="pl-row sel"><span class="m-dot a"></span><span><b>Extra 40,000 DKK on a claim</b><small>9 Dec · Agent</small></span></div>
-              <div class="pl-row"><span class="m-dot b"></span><span><b>Claim review moved up</b><small>8 Dec · Risk team</small></span></div>
-              <div class="pl-row"><span class="m-dot c"></span><span><b>Reminder letter reworded</b><small>8 Dec · Caseworker</small></span></div>
-              <div class="pl-row"><span class="m-dot b"></span><span><b>Supplier contract cancelled</b><small>5 Dec · Finance</small></span></div>
-            </div>
-            <div class="pl-detail">
-              <div class="m-head"><span class="m-level a">Red</span><span class="m-pill">Changed by a person</span></div>
-              <h4>Extra 40,000 DKK on a claim</h4>
-              <dl class="m-rec"><dt>When</dt><dd>9 Dec 2026, 14:32</dd><dt>Decided by</dt><dd>AI model, version 2.3</dd><dt>Based on</dt><dd>Claim file, policy 4.2</dd><dt>Reviewed by</dt><dd>Mette Holm</dd><dt>Action</dt><dd>Overturned</dd><dt>Initiative</dt><dd>Claims automation</dd><dt>Gate</dt><dd>Steering committee, 14 Jan</dd></dl>
-            </div>
-          </div>
-          <div class="pl-foot"><span>~/Documents/decisions</span><span>4 records</span></div>
-        </div><figcaption>Every decision, on your computer or in the cloud.</figcaption></figure>
-        <figure class="pic"><div class="shot" role="img" aria-label="The gate view for a steering committee meeting. Three decisions are listed: raise the claim limit, change supplier, add two weeks to the pilot, each tagged with why it needs the committee.">
-          <div class="shot-bar"><i></i><i></i><i></i><b>Gate 3 · 14 Jan</b></div>
+      <h2 id="gate-h">When a decision goes to the committee</h2>
+      <p class="intro">Some decisions sit outside the mandate. They go to the steering committee with the reason and the record.</p>
+      <div class="gate-shot"><figure class="pic"><div class="shot" role="img" aria-label="The gate view for a steering committee meeting. Three decisions are listed: raise the claim limit, change supplier, add two weeks to the pilot, each tagged with why it needs the committee.">
+          <div class="shot-bar"><i></i><i></i><i></i><b>Steering committee · 14 Jan</b></div>
           <div class="shot-body">
             <div class="m-head"><span class="m-label">For the steering committee</span><span class="m-pill">3 decisions</span></div>
             <div class="m-rows">
@@ -1102,7 +1058,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
           </div>
         </div><figcaption>What goes to the gate, and why.</figcaption></figure>
       </div>
-      <p class="fine">Each row opens the record: what was decided, what it was based on, and who confirmed it.</p>
+      <p class="fine">Each row opens the record: what was decided, what it was based on, and who reviewed it.</p>
     </section>
 
     <section class="sec" data-section="rating" id="rating" aria-labelledby="rating-h">
@@ -1189,7 +1145,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
         <details><summary>Is it only for AI decisions?</summary><p>No. A decision taken in a meeting or an email is recorded the same way. AI decisions are simply the ones nobody was logging.</p></details>
         <details><summary>Can I export my records?</summary><p>Yes. Every record is plain markdown, and Cloud can export the log.</p></details>
         <details><summary>Which AI tools work?</summary><p>ChatGPT, Claude, Claude Code, VS Code, Grok Build and any agent that reads a folder. Web tools reach it through the connector.</p></details>
-        <details><summary>Does it watch what we do?</summary><p>No. It records what you or your tool reports. It does not read chats or watch screens.</p></details>
+        <details><summary>Does it watch what we do?</summary><p>No. It records only the decisions you or your tool write into it. It does not read chats or watch screens.</p></details>
         <details><summary>Is it legal advice, or does it make us compliant?</summary><p>No. It is a record you keep. It does not replace legal advice or your own obligations.</p></details>
         <details><summary>What does it cost?</summary><p>Free costs nothing. Cloud is 29 DKK a month incl. VAT. Own storage is 59 DKK a month incl. VAT. Teams is 99 DKK per user a month excl. VAT, 123.75 DKK incl. VAT.</p></details>
       </div>
