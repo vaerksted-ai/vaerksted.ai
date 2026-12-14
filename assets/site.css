@@ -338,6 +338,8 @@ html[lang="da"] .hero h1 { font-size: clamp(34px, 4.4vw, 54px); }
   margin-bottom: 12px;
 }
 .prose li:last-child { margin-bottom: 0; padding-bottom: 0; }
+.prose ol { max-width: 34em; padding-left: 24px; }
+.prose ol li { border-left: 0; padding-left: 0; }
 .steps { display: grid; gap: 32px; max-width: 34em; }
 .step h3 { font-size: 22px; line-height: 1.25; margin-bottom: 8px; }
 .step p { color: var(--muted); }
