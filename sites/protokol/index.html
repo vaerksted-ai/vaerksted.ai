@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protokol: a log of decisions | Vaerksted</title>
-<meta name="description" content="Protokol records every decision your AI makes, rates how much it matters, and holds the risky ones until someone confirms. Join the waitlist.">
+<meta name="description" content="Protokol keeps the decision log projects already run, and rates and records the decisions AI now makes. Join the waitlist.">
 <link rel="canonical" href="https://protokol.vaerksted.ai/">
 <link rel="alternate" hreflang="en" href="https://protokol.vaerksted.ai/">
 <link rel="alternate" hreflang="da" href="https://protokol.vaerksted.ai/da/">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="en">
 <meta property="og:url" content="https://protokol.vaerksted.ai/">
 <meta property="og:title" content="Protokol: a record of the decisions your AI helps make">
-<meta property="og:description" content="Protokol records every decision your AI makes, rates how much it matters, and holds the risky ones until someone confirms. Join the waitlist.">
+<meta property="og:description" content="Protokol keeps the decision log projects already run, and rates and records the decisions AI now makes. Join the waitlist.">
 <meta property="og:image" content="https://protokol.vaerksted.ai/protokol-share.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -792,6 +792,7 @@ html { overflow-x: clip; }
 /* ---- v12: two decision cases ---- */
 .cases { display:grid; gap: var(--s5); align-items:start; }
 @media (min-width: 760px) { .cases { grid-template-columns: 1fr 1fr; gap: var(--s5); } }
+@media (min-width: 1060px) { .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .case { display:grid; gap: var(--s3); align-content:start; }
 .case h3 { font-size:1.15rem; }
 .case p { margin:0; color: var(--muted); font-size:.97rem; }
@@ -831,6 +832,39 @@ html { overflow-x: clip; }
 .points li { padding-left: 24px; position:relative; }
 .points li::before { content:""; position:absolute; left:0; top:.55em; width:8px; height:8px; border-radius:50%; background: var(--accent); }
 @media (max-width: 640px) { .platform { padding: var(--s5); } }
+
+/* ---- v13: problem cards ---- */
+.problems { display:grid; gap: var(--s4); }
+.problem { background: var(--surface); border:1px solid var(--rule); border-radius: calc(var(--radius) + 8px); padding: var(--s4); display:grid; gap: var(--s2); align-content:start; }
+.problem h3 { font-size:1.05rem; margin:0; }
+.problem p { margin:0; color: var(--muted); font-size:.95rem; }
+@media (min-width: 760px) { .problems { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---- v13: project practices ---- */
+.practices { display:grid; gap: var(--s4); }
+.practice { border-top:2px solid var(--accent); padding-top: var(--s3); display:grid; gap: var(--s1); align-content:start; }
+.practice b { font: var(--display-weight) 1.05rem/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.practice span { color: var(--muted); font-size:.95rem; }
+@media (min-width: 640px) { .practices { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .practices { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---- v13: the river ---- */
+.flow { display:grid; gap: var(--s3); background: color-mix(in srgb, var(--accent) 7%, var(--bg)); border:1px solid var(--rule); border-radius: calc(var(--radius) + 10px); padding: var(--s4); }
+.flow-step { position:relative; background: var(--surface); border:1px solid var(--rule); border-radius: calc(var(--radius) + 4px); padding: var(--s4); display:grid; gap: 5px; align-content:start; }
+.flow-step .n { width:26px; height:26px; border-radius:50%; background: var(--accent); color: var(--accent-ink); display:grid; place-items:center; font:600 12px/1 var(--font-body); margin-bottom: var(--s1); }
+.flow-step b { font-size:1.02rem; }
+.flow-step > span:last-child { color: var(--muted); font-size:.93rem; }
+@media (min-width: 880px) {
+  .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); padding: var(--s5); }
+  .flow-step::after { content:""; position:absolute; top:44px; right:-19px; width:10px; height:10px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform: rotate(-45deg); opacity:.55; }
+  .flow-step:last-child::after { display:none; }
+}
+.flow-branch { display:flex; align-items:center; gap: var(--s2); margin-top: var(--s3); color: var(--muted); font-size:.95rem; }
+
+/* ---- v13: gate strip ---- */
+.gates { list-style:none; margin:0 0 var(--s5); padding:0; display:flex; flex-wrap:wrap; gap: var(--s2); font-size:.9rem; }
+.gates li { border:1px solid var(--rule); background: var(--surface); border-radius:999px; padding: 5px 12px; color: var(--muted); }
+.gates li.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight:600; }
 </style>
 <script>document.documentElement.className+=" js"</script>
 <meta name="page-type" content="waitlist">
@@ -845,7 +879,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
   <header class="top" data-section="header">
     <a class="brand" href="https://protokol.vaerksted.ai/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32H0z M16 9a7 7 0 1 0 0 14a7 7 0 1 0 0-14z"></path></svg><span>Protokol</span></a>
     <nav class="topnav" aria-label="Page">
-      <a class="navlink" href="#log">The log</a>
+      <a class="navlink" href="#river">How it works</a>
       <a class="navlink" href="#pricing">Pricing</a>
       <a class="navlink" href="#questions">Questions</a>
       <div class="lang" role="group" aria-label="Language">
@@ -859,11 +893,11 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
     <main id="top">
     <section class="hero" data-section="hero">
       <div class="copy">
-        <h1>A record of every decision your AI makes</h1>
-        <p class="lead">Protokol captures the decision, rates how much it matters, and holds the risky ones until someone confirms.</p>
+        <h1>The decision log, now that AI decides too</h1>
+        <p class="lead">Protokol rates each decision as it happens, holds the risky ones until two people confirm, and keeps one record you can search later.</p>
         <div class="cta">
           <a class="btn" href="#join" data-focus-email="">Join the waitlist</a>
-          <a class="link" href="#log">See the log</a>
+          <a class="link" href="#river">See how it works</a>
         </div>
       </div>
       <div class="visual" data-slot="hero-visual">
@@ -898,20 +932,61 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       </div>
     </section>
 
-    <section class="sec" data-section="why" aria-labelledby="why-h">
-      <h2 id="why-h">When someone asks why</h2>
-      <p class="intro">Your AI decides faster than anyone can follow. When a customer, an auditor or the board asks why, the answer is spread across chats, mail and memory.</p>
-      <p class="intro">Protokol keeps one record per decision: what was decided, what it was based on, who confirmed it, and how much it mattered.</p>
+    <section class="sec" data-section="problem" aria-labelledby="problem-h">
+      <h2 id="problem-h">What goes missing</h2>
+      <p class="intro">Projects have kept decision logs for years. AI made the gap wider.</p>
+      <div class="problems">
+        <article class="problem">
+          <h3>The AI decides quietly</h3>
+          <p>It approves, declines or routes a case inside a chat. The reasoning never leaves the chat.</p>
+        </article>
+        <article class="problem">
+          <h3>The decision is in a thread</h3>
+          <p>It was agreed in a call, an email and a Slack thread. Nobody wrote down what was agreed.</p>
+        </article>
+        <article class="problem">
+          <h3>The gate asks for a list</h3>
+          <p>Before the steering committee meets, someone rebuilds the decisions by hand, from memory.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" data-section="practice" aria-labelledby="practice-h">
+      <h2 id="practice-h">The same discipline, with AI added</h2>
+      <p class="intro">Protokol keeps what project management already does, and covers the decisions AI now makes.</p>
+      <div class="practices">
+        <div class="practice"><b>Decision log</b><span>What was decided, when, by whom, and on what basis.</span></div>
+        <div class="practice"><b>Mandate</b><span>What the project may decide without asking.</span></div>
+        <div class="practice"><b>Scope</b><span>What was committed, and what falls outside it.</span></div>
+        <div class="practice"><b>Gates</b><span>What goes to the steering committee, and when.</span></div>
+      </div>
+    </section>
+
+    <section class="sec" data-section="river" id="river" aria-labelledby="river-h">
+      <h2 id="river-h">How a decision moves</h2>
+      <p class="intro">Every decision takes the same path. Most stop at the log.</p>
+      <div class="flow">
+        <div class="flow-step"><span class="n">1</span><b>It happens</b><span>In a chat, a meeting or a ticket.</span></div>
+        <div class="flow-step"><span class="n">2</span><b>Protokol rates it</b><span>Red, amber or green, in the moment.</span></div>
+        <div class="flow-step"><span class="n">3</span><b>Someone confirms</b><span>Amber goes to the owner. Red needs two people.</span></div>
+        <div class="flow-step"><span class="n">4</span><b>It is in the log</b><span>With the basis, the people and the date.</span></div>
+      </div>
+      <p class="flow-branch"><span class="m-dot a"></span>Red outside the mandate also goes to the gate.</p>
     </section>
 
     <section class="sec" data-section="cases" aria-labelledby="cases-h">
-      <h2 id="cases-h">The AI decides, or you do</h2>
-      <p class="intro">Both end up in the same log.</p>
+      <h2 id="cases-h">Tuesday, in the chat</h2>
+      <p class="intro">The decisions that never reach a meeting still get a record.</p>
       <div class="cases">
         <article class="case">
           <h3>When the AI decides</h3>
           <figure class="pic"><div class="shot" role="img" aria-label="An AI approves an extra payment. Protokol records it with the model, the version, what it was based on and a red rating."><div class="shot-bar"><i></i><i></i><i></i><b>AI assistant</b></div><div class="shot-body"><div class="msg me">Approved 40,000 DKK extra on the claim.</div><div class="msg bot"><span class="who">Protokol</span>Recorded. Red: over the limit you set.</div><div class="m-saved a"><span class="m-dot a"></span><span>Extra 40,000 DKK on a claim</span><small>Model 2.3 · 14:32 · Red</small></div></div></div></figure>
           <p>Recorded as it happens, with the model, the version and what it was based on.</p>
+        </article>
+        <article class="case">
+          <h3>When it was agreed in a meeting</h3>
+          <figure class="pic"><div class="shot" role="img" aria-label="A chat after a meeting. Someone says the launch was moved to March. Protokol records it as amber because it changes the agreed scope."><div class="shot-bar"><i></i><i></i><i></i><b>AI assistant</b></div><div class="shot-body"><div class="msg me">We agreed to push the launch to March.</div><div class="msg bot"><span class="who">Protokol</span>Recorded. Amber: it changes the agreed scope.</div><div class="m-saved b"><span class="m-dot b"></span><span>Launch moved to March</span><small>Meeting · 11:20 · Amber</small></div></div></div></figure>
+          <p>Typed in one line after the call, with the reason and who agreed.</p>
         </article>
         <article class="case">
           <h3>When it is high risk</h3>
@@ -921,9 +996,14 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
       </div>
     </section>
 
-    <section class="sec" data-section="log" id="log" aria-labelledby="log-h">
-      <h2 id="log-h">The log</h2>
-      <p class="intro">Every record in one web page. Search, filter by colour, open the record. Agents can read it before they act.</p>
+    <section class="sec" data-section="gate" id="gate" aria-labelledby="gate-h">
+      <h2 id="gate-h">Thursday, at the gate</h2>
+      <p class="intro">The committee sees the decisions, and why each one is there.</p>
+      <ul class="gates">
+        <li>Gate 1 · Scope</li>
+        <li>Gate 2 · Build</li>
+        <li class="on">Gate 3 · Launch</li>
+      </ul>
       <div class="logs">
         <figure class="pic"><div class="shot pl" role="img" aria-label="The Protokol web log. A search field, a list of four decisions with red, amber and green ratings, and one open record showing when it was decided, by which model, what it was based on, who reviewed it, the outcome and the review date. Sample data.">
           <div class="pl-top">
@@ -960,6 +1040,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
           </div>
         </div><figcaption>What goes to the gate, and why.</figcaption></figure>
       </div>
+      <p class="fine">Each row opens the record: what was decided, what it was based on, and who confirmed it.</p>
     </section>
 
     <section class="sec" data-section="rating" id="rating" aria-labelledby="rating-h">
@@ -1018,7 +1099,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
           <li><b>Hermes Agent</b><span>Open source, own model</span></li>
           <li><b>Any agent that reads a folder</b><span>AGENTS.md or skills</span></li>
         </ul>
-        <figure class="pic"><div class="shot" role="img" aria-label="A generic AI assistant chat. A loan application is turned down, the assistant asks what it was based on, and Protokol records it as amber."><div class="shot-bar"><i></i><i></i><i></i><b>AI assistant</b></div><div class="shot-body"><div class="msg me">We turned down a loan application today.</div><div class="msg bot"><span class="who">Assistant</span>Why was it turned down, and who reviewed it?</div><div class="msg me">Credit file and income statement. The caseworker.</div><div class="m-saved b"><span class="m-dot b"></span><span>Loan application turned down</span><small>Amber · Recorded</small></div></div></div><figcaption>Sample conversation. The same in every tool in the list.</figcaption></figure>
+        <figure class="pic"><div class="shot" role="img" aria-label="A generic AI assistant chat. A loan application is turned down, the assistant asks what it was based on, and Protokol records it as amber."><div class="shot-bar"><i></i><i></i><i></i><b>AI assistant</b></div><div class="shot-body"><div class="msg me">We turned down a loan application today.</div><div class="msg bot"><span class="who">Assistant</span>Why was it turned down, and who reviewed it?</div><div class="msg me">Credit file and income statement. The caseworker.</div><div class="m-saved b"><span class="m-dot b"></span><span>Loan application turned down</span><small>Amber · Owner asked to review</small></div></div></div><figcaption>Sample conversation. The same in every tool in the list.</figcaption></figure>
       </div>
       <p class="fine">Free runs in tools that open a local folder. Cloud reaches web and phone tools through the connector.</p>
     </section>
@@ -1042,6 +1123,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
         <details><summary>What happens to a red decision?</summary><p>It is held until two people confirm. If it is outside the mandate, it goes to the manager or the steering committee.</p></details>
         <details><summary>Where are my records?</summary><p>Free: plain files on your computer. Cloud: in our cloud. Own storage: in storage you own.</p></details>
         <details><summary>Can more than one person use it?</summary><p>Yes. Cloud reaches the same log from any computer, and Teams adds sharing and roles.</p></details>
+        <details><summary>Is it only for AI decisions?</summary><p>No. A decision taken in a meeting or an email is recorded the same way. AI decisions are simply the ones nobody was logging.</p></details>
         <details><summary>Can I export my records?</summary><p>Yes. Every record is plain markdown, and Cloud can export the log.</p></details>
         <details><summary>Which AI tools work?</summary><p>ChatGPT, Claude, Claude Code, VS Code, Grok Build and any agent that reads a folder. Web tools reach it through the connector.</p></details>
         <details><summary>Does it watch what we do?</summary><p>No. It records what you or your tool reports. It does not read chats or watch screens.</p></details>
@@ -1071,7 +1153,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
         <form id="join-form" method="post" action="" data-endpoint="https://maskin.io/capture/decision-log-waitlist" novalidate="" data-err-email="Enter a valid email address." data-err-consent="Tick the box to continue." data-err-bot="Please wait a moment for the bot check to finish, then try again." data-msg-fail="Something went wrong. Please try again in a minute." data-msg-sending="Sending…">
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
           <input type="hidden" name="source" id="src" value="direct">
-          <input type="hidden" name="consent_version" value="decision-log-v3">
+          <input type="hidden" name="consent_version" value="decision-log-v4">
           <div>
             <label class="field" for="email">Your email</label>
             <input type="email" id="email" name="email" required="" autocomplete="email" placeholder="you@example.com" aria-describedby="email-err">
