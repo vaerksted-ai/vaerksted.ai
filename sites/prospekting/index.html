@@ -1411,7 +1411,7 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
     fetch(f.getAttribute('data-endpoint'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, price_view: '', tool: '', source: f.source.value, consent: true, consent_version: f.consent_version.value, turnstile_token: tok.value })
+      body: JSON.stringify({ email: email, source: f.source.value, consent: true, consent_version: f.consent_version.value, turnstile_token: tok.value })
     })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && d.ok === true, error: d.error }; }); })
       .then(function (res) {
