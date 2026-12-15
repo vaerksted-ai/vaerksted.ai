@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Prospekt: know who to call at Danish firms | Vaerksted</title>
-<meta name="description" content="Prospekt finds Danish firms, names the managing director, and reads a direct number or the firm's own work email from its site. It returns an allowed or not allowed answer for calling. Sign up.">
+<meta name="description" content="Prospekt is a tool for finding Danish firms and the person to call. Sign up and we email you how you get in within one working day.">
 <link rel="canonical" href="https://prospekt.vaerksted.ai/">
 <link rel="alternate" hreflang="en" href="https://prospekt.vaerksted.ai/">
 <link rel="alternate" hreflang="x-default" href="https://prospekt.vaerksted.ai/">
@@ -13,10 +13,10 @@
 <meta property="og:locale" content="en">
 <meta property="og:url" content="https://prospekt.vaerksted.ai/">
 <meta property="og:title" content="Prospekt: know who to call at Danish firms">
-<meta property="og:description" content="Find Danish firms, the managing director and a way to reach them, with an allowed or not allowed answer for calling. Sign up.">
+<meta property="og:description" content="Prospekt is a tool for finding Danish firms and the person to call. Sign up and we email you how you get in within one working day.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Prospekt: know who to call at Danish firms">
-<meta name="twitter:description" content="Find Danish firms, the managing director and a way to reach them, with an allowed or not allowed answer for calling. Sign up.">
+<meta name="twitter:description" content="Prospekt is a tool for finding Danish firms and the person to call. Sign up and we email you how you get in within one working day.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230d5c4e' fill-rule='evenodd' d='M16 0a16 16 0 1 1 0 32a16 16 0 1 1 0-32z M10 10h12v12H10z'/%3E%3C/svg%3E">
 <style>
 /* Self-hosted fonts, SIL Open Font Licence 1.1: Jost (Owen Earl), IBM Plex Sans (IBM). Latin subset. */
@@ -1027,332 +1027,54 @@ html { overflow-x: clip; }
 
 .mini-site .body span { overflow-wrap: anywhere; }
 
+
+/* Day-one page: single-column hero, own-test proof, and no price block. */
+.hero { grid-template-columns: minmax(0, 1fr); }
+a.tag { text-decoration: none; }
+a.tag:hover { color: var(--ink); }
+.own-test { border-left: 3px solid var(--accent); padding-left: var(--s4); max-width: var(--measure); display: grid; gap: var(--s2); }
+.own-test h2 { font-size: 1.15rem; }
+.own-test p { color: var(--muted); }
 </style>
 <script>document.documentElement.className+=" js"</script>
-<meta name="page-type" content="waitlist">
+<meta name="page-type" content="landing_page">
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session identify reset opt_in_capturing opt_out_capturing set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_heatmaps:false,capture_dead_clicks:false,capture_exceptions:false,disable_session_recording:true,enable_recording_console_log:false,defaults:'2025-05-24',before_send:function(e){if(e&&e.properties){var m=document.querySelector('meta[name="page-type"]');e.properties.page_type=m?m.content:'other';e.properties.language=(document.documentElement.lang||'en').split('-')[0]}return e}});
 </script>
 </head>
 <body>
-
 <div class="wrap">
   <header class="top" data-section="header">
-    <a class="brand" href="https://prospekt.vaerksted.ai/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16 0a16 16 0 1 1 0 32a16 16 0 1 1 0-32z M10 10h12v12H10z"></path></svg><span>Prospekt</span></a>
-    <nav class="topnav" aria-label="Page">
-      <a class="navlink" href="#how">How it works</a>
-      <a class="navlink" href="#questions">Questions</a>
-      <a class="btn top-join" href="#join" data-focus-email=""><span class="long">Sign up</span><span class="short">Sign up</span></a>
-    </nav>
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16 0a16 16 0 1 1 0 32a16 16 0 1 1 0-32z M10 10h12v12H10z"></path></svg><span>Prospekt</span></a>
+    <a class="tag" href="https://vaerksted.ai">A Vaerksted product</a>
   </header>
 
   <main id="top">
     <section class="hero" data-section="hero">
       <div class="copy">
         <h1>Know who to call at Danish firms</h1>
-        <p class="lead">Prospekt finds Danish firms and the person to call: the managing director, a number or own email from the firm's site, and whether calling is allowed.</p>
+        <p class="lead">Prospekt is a tool for finding Danish firms and the person to call.</p>
         <div class="cta">
-          <a class="btn" href="#join" data-focus-email="">Sign up</a>
-          <a class="link" href="#how">See how it works</a>
+          <a class="btn" href="#join" data-focus-email>Sign up</a>
         </div>
       </div>
-      <div class="visual" data-slot="hero-visual">
-        <figure class="pic hero-card">
-          <div class="shot">
-            <div class="shot-bar"><i></i><i></i><i></i><b>Prospekt · record</b></div>
-            <div class="shot-body">
-              <div class="m-head"><span class="m-label">Firm</span><span class="m-pill">Allowed to call</span></div>
-              <span class="m-title">Nordisk Metal A/S</span>
-              <dl class="m-rec">
-                <dt>CVR</dt><dd>12 34 56 78</dd>
-                <dt>Managing director</dt><dd>Mette Holm</dd>
-                <dt>Direct</dt><dd>+45 12 34 56 78</dd>
-                <dt>Register</dt><dd>Read 14 Dec 2026</dd>
-                <dt>Firm site</dt><dd>Read 14 Dec 2026</dd>
-              </dl>
-            </div>
-          </div>
-          <figcaption>Sample record. Placeholder firm and number.</figcaption>
-        </figure>
-      </div>
     </section>
 
-    <section class="sec" data-section="why" id="why" aria-labelledby="why-h">
-      <h2 id="why-h">Finding the list is the hard part</h2>
-      <p class="intro">You have something to sell and no one to call. The list, the person and the number are the work before the work.</p>
-      <div class="problems">
-        <article class="problem">
-          <h3>Lists go stale</h3>
-          <p>The list you bought last year has the wrong person and a switchboard number.</p>
-        </article>
-        <article class="problem">
-          <h3>The person is hidden</h3>
-          <p>The managing director is named in the register. A way to reach them is not.</p>
-        </article>
-        <article class="problem">
-          <h3>Searching is not selling</h3>
-          <p>Every hour spent looking is an hour not starting conversations.</p>
-        </article>
-        <article class="problem">
-          <h3>Firms to skip</h3>
-          <p>Some firms have advertising protection. A list built by hand makes that easy to miss.</p>
-        </article>
-      </div>
-      <p class="costline"><span><b>A list of 50 firms is 50 register lookups, 50 site reads, and a check on each firm before you dial.</b></span></p>
-    </section>
-
-    <section class="sec" data-section="agentic" id="agentic" aria-labelledby="agentic-h">
-      <h2 id="agentic-h">Your agent cannot find who to call</h2>
-      <p class="intro">An agent can write, plan and code. It cannot call a firm it cannot find. Prospekt turns a customer profile into records: the managing director, a route to reach them, and a calling answer.</p>
-      <div class="agentic">
-        <ul class="agentic-points">
-          <li><b>The web is pages</b><span>It is built for people, one page at a time. An agent needs an answer it can use, not another tab.</span></li>
-          <li><b>Intent becomes records</b><span>Describe the firms you want. Prospekt returns matching Danish firms as records, not links.</span></li>
-          <li><b>The call is yours</b><span>Prospekt returns the record and an allowed or not allowed answer. It never sends a message or makes a call.</span></li>
-        </ul>
-        <figure class="pic">
-          <div class="webvs" role="img" aria-label="On the left, a stack of web pages. An arrow points to a single firm record on the right.">
-            <div><div class="pagestack"><div class="pg"></div><div class="pg"></div><div class="pg"></div></div><span class="cap">Pages, one at a time</span></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div>
-              <div class="one-record"><b>Nordisk Metal A/S</b><span>Mette Holm</span><span>+45 12 34 56 78</span><span class="pill">Allowed</span></div>
-              <span class="cap">One record</span>
-            </div>
-          </div>
-          <figcaption>The web gives an agent pages. Prospekt gives it a record.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="sec" data-section="river" id="how" aria-labelledby="how-h">
-      <h2 id="how-h">How it works</h2>
-      <p class="intro">Ask in plain words. Read the record. Start calling.</p>
-      <div class="flow">
-        <div class="flow-step"><span class="n">1</span><b>Ask</b><span>Danish firms that fit your customer profile, in plain words.</span>
-          <div class="mini"><div class="mini-q">Manufacturers in Jutland, 20 to 100 staff, no software team.</div></div>
-        </div>
-        <div class="flow-step"><span class="n">2</span><b>Search</b><span>The open register returns the firm, the managing director and whether it has advertising protection.</span>
-          <div class="mini">
-            <div class="mini-row"><b>Nordisk Metal</b><span>MD: yes</span></div>
-            <div class="mini-row"><b>Jyderup Stål</b><span>MD: yes</span></div>
-            <div class="mini-row"><b>Havnens Rustfri</b><span>Protected</span></div>
-          </div>
-        </div>
-        <div class="flow-step"><span class="n">3</span><b>Read</b><span>The firm's own site gives a direct number or its own work email, when it has one.</span>
-          <div class="mini">
-            <div class="mini-site"><div class="bar"></div><div class="body"><span>Kontakt</span><span class="hl">+45 12 34 56 78</span><span>mette@nordiskmetal.dk</span></div></div>
-          </div>
-        </div>
-        <div class="flow-step"><span class="n">4</span><b>Get the record</b><span>One card in the chat: firm, person, contact and the call answer.</span>
-          <div class="mini"><div class="mini-rec"><b>Nordisk Metal</b><span>Mette Holm</span><span>+45 12 34 56 78</span><span class="ok">Allowed</span></div></div>
-        </div>
-      </div>
-      <p class="flow-branch"><span class="m-dot"></span>Danish firms only. Nothing is sent for you.</p>
-    </section>
-
-    <section class="sec" data-section="chat" id="chat" aria-labelledby="chat-h">
-      <h2 id="chat-h">The record arrives in the chat</h2>
-      <p class="intro">This is what your agent sees when it asks Prospekt.</p>
-      <div class="chat-wrap">
-        <div class="chat" data-chat data-stage="2">
-          <div class="chat-top">
-            <span class="chat-ico" aria-hidden="true">P</span>
-            <div><b>Prospekt</b><small>MCP tool · Maskin</small></div>
-          </div>
-          <div class="thread">
-            <div class="msg me" data-step="0"><span class="who">You</span>Manufacturers in Jutland, 20 to 100 staff, no software team. I need the managing director and a number I can call.</div>
-            <div class="msg bot" data-step="1"><span class="who">Agent</span>Searching the company register, then the firm websites.</div>
-            <div class="calls" data-step="1">
-              <div class="call"><span class="dot" aria-hidden="true"></span><b>Company register</b><span>18 firms</span></div>
-              <div class="call"><span class="dot" aria-hidden="true"></span><b>Firm websites</b><span>15 read</span></div>
-              <div class="call"><span class="dot" aria-hidden="true"></span><b>Call check</b><span>15 checked</span></div>
-            </div>
-            <div class="msg bot" data-step="2"><span class="who">Agent</span>14 firms are allowed to call. One is not, and three are left out.</div>
-            <div class="appcard" data-step="2">
-              <div class="app-top">
-                <span class="chat-ico" aria-hidden="true">P</span>
-                <div><b>Prospekt</b><small>18 firms · 14 allowed · 1 not allowed · 3 skipped</small></div>
-                <span class="m-pill">Sample</span>
-              </div>
-              <div class="app-list">
-                <details class="firm" open>
-                  <summary><span class="f-name">Nordisk Metal A/S</span><span class="f-meta">Mette Holm · +45 12 34 56 78</span><span class="f-tag">Allowed</span></summary>
-                  <dl>
-                    <dt>CVR</dt><dd>12 34 56 78</dd>
-                    <dt>Managing director</dt><dd>Mette Holm</dd>
-                    <dt>Direct</dt><dd>+45 12 34 56 78</dd>
-                    <dt>Call answer</dt><dd>Allowed</dd>
-                    <dt>Register</dt><dd class="src">Read 14 Dec 2026</dd>
-                    <dt>Firm site</dt><dd class="src">Read 14 Dec 2026</dd>
-                  </dl>
-                </details>
-                <details class="firm">
-                  <summary><span class="f-name">Jyderup Stål ApS</span><span class="f-meta">Henrik Dahl · no direct number</span><span class="f-tag miss">Missing</span></summary>
-                  <dl>
-                    <dt>CVR</dt><dd>87 65 43 21</dd>
-                    <dt>Managing director</dt><dd>Henrik Dahl</dd>
-                    <dt>Direct</dt><dd>Missing on the firm site</dd>
-                    <dt>Call answer</dt><dd>Allowed</dd>
-                    <dt>Register</dt><dd class="src">Read 14 Dec 2026</dd>
-                    <dt>Firm site</dt><dd class="src">Read 14 Dec 2026</dd>
-                  </dl>
-                </details>
-                <details class="firm">
-                  <summary><span class="f-name">Vest Emballage A/S</span><span class="f-meta">Lars Bo Nielsen · +45 12 34 56 80</span><span class="f-tag no">Not allowed</span></summary>
-                  <dl>
-                    <dt>CVR</dt><dd>23 45 67 89</dd>
-                    <dt>Managing director</dt><dd>Lars Bo Nielsen</dd>
-                    <dt>Direct</dt><dd>+45 12 34 56 80</dd>
-                    <dt>Call answer</dt><dd>Not allowed</dd>
-                    <dt>Register</dt><dd class="src">Read 14 Dec 2026</dd>
-                  </dl>
-                </details>
-                <details class="firm">
-                  <summary><span class="f-name">Havnens Rustfri A/S</span><span class="f-meta">Advertising protection</span><span class="f-tag no">Skipped</span></summary>
-                  <dl>
-                    <dt>Reason</dt><dd>Advertising protection</dd>
-                    <dt>Contact</dt><dd>Not returned</dd>
-                  </dl>
-                </details>
-              </div>
-              <div class="app-foot">Sample data. Placeholder firms, people and numbers.</div>
-            </div>
-          </div>
-        </div>
-        <div class="chat-bar" role="group" aria-label="Chat steps">
-          <button class="tab" type="button" data-chat-go="0" aria-pressed="false">1 Ask</button>
-          <button class="tab" type="button" data-chat-go="1" aria-pressed="false">2 Tools</button>
-          <button class="tab" type="button" data-chat-go="2" aria-pressed="true">3 Record</button>
-          <button class="replay" type="button" data-chat-replay>Replay</button>
-        </div>
-        <p class="sr" id="chat-status" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <section class="sec" data-section="returns" id="returns" aria-labelledby="returns-h">
-      <h2 id="returns-h">What comes back</h2>
-      <p class="intro">One answer, with a source and a date on every value.</p>
-      <div class="two-up">
-        <div class="block"><b>The firm</b><span>From the open company register.</span></div>
-        <div class="block"><b>The person</b><span>The managing director, named.</span></div>
-        <div class="block"><b>A way to reach them</b><span>A direct number, or the firm's own work email from its site.</span></div>
-        <div class="block"><b>Whether to call</b><span>Allowed or not allowed, with the register as the source.</span></div>
-        <div class="block"><b>What is missing</b><span>A gap stays a gap. The record never guesses a value.</span></div>
-      </div>
-      <div class="proof">
-        <div class="stat"><b>33 of 34</b><span>firms without advertising protection had a managing director named.</span></div>
-        <div class="stat"><b>7 of 20</b><span>firms checked had a reachable number or the firm's own work email.</span></div>
-      </div>
-      <p class="fine">Our own test on 49 Danish manufacturing firms, early December 2026. The sample leans to larger A/S firms; 2 of 49 were in Copenhagen.</p>
-    </section>
-
-    <section class="sec" data-section="sources" id="sources" aria-labelledby="sources-h">
-      <h2 id="sources-h">Where the record comes from</h2>
-      <p class="intro">Two public sources, one record. Nothing is filled in by guesswork.</p>
-      <div class="sources">
-        <article class="source">
-          <h3>Open company register</h3>
-          <p>Firms, the managing director, industry and size, and whether the firm is advertising-protected.</p>
-        </article>
-        <article class="source">
-          <h3>The firm's own website</h3>
-          <p>A direct phone number, or the firm's own work email, read from its own pages.</p>
-        </article>
-        <article class="source">
-          <h3>Your agent, in Maskin</h3>
-          <p>Prospekt runs as a tool inside Maskin. The agent asks in plain words and the record returns as a card in the chat.</p>
-        </article>
-      </div>
-      <div class="whybetter">
-        <h3>Why this beats a page</h3>
-        <ul>
-          <li>One call returns a record you can act on, not a page you still have to read.</li>
-          <li>A missing number stays missing. The record never fills the gap.</li>
-          <li>Advertising-protected firms are left out before they reach your list.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="sec" data-section="compare" id="compare" aria-labelledby="compare-h">
-      <h2 id="compare-h">Three ways to build a list</h2>
-      <p class="intro">The difference is the hours before the first call, and whether you can see where each value came from.</p>
-      <div class="compare">
-        <article class="approach">
-          <h3>Searching by hand</h3>
-          <dl>
-            <dt>Time</dt><dd>Register and site, firm by firm.</dd>
-            <dt>The person</dt><dd>You find the managing director.</dd>
-            <dt>The number</dt><dd>You hunt for it on the site.</dd>
-            <dt>The call answer</dt><dd>You check protection yourself.</dd>
-          </dl>
-        </article>
-        <article class="approach">
-          <h3>A bought list</h3>
-          <dl>
-            <dt>Time</dt><dd>Starts with a list, then you check it.</dd>
-            <dt>The person</dt><dd>Whoever the list was built around.</dd>
-            <dt>The number</dt><dd>Often a switchboard, rarely a source.</dd>
-            <dt>The call answer</dt><dd>You check protection yourself.</dd>
-          </dl>
-        </article>
-        <article class="approach us">
-          <h3>Prospekt</h3>
-          <dl>
-            <dt>Time</dt><dd>One ask returns matching firms.</dd>
-            <dt>The person</dt><dd>The managing director, named.</dd>
-            <dt>The number</dt><dd>A direct number or the firm's own work email.</dd>
-            <dt>The call answer</dt><dd>Allowed or not allowed, in the record.</dd>
-          </dl>
-        </article>
-      </div>
-    </section>
-
-
-    <section class="sec" data-section="limits" id="limits" aria-labelledby="limits-h">
-      <h2 id="limits-h">What Prospekt does not do</h2>
-      <ul class="points">
-        <li>It does not send anything, or make calls.</li>
-        <li>It covers Danish firms only.</li>
-        <li>It skips firms with advertising protection.</li>
-        <li>It does not guess a missing value. Missing stays missing.</li>
-        <li>It names the managing director, not a promised owner.</li>
-      </ul>
-    </section>
-
-    <section class="sec" data-section="faq" id="questions" aria-labelledby="faq-h">
-      <h2 id="faq-h">Questions</h2>
-      <div class="faq">
-        <details><summary>What does Prospekt do?</summary><p>It finds Danish firms that fit your customer profile, names the managing director, and reads a direct number or the firm's own work email from its site.</p></details>
-        <details><summary>What do I get when I sign up?</summary><p>Leave your email and a person replies within one working day with how you get in. Pricing is shared in that reply.</p></details>
-        <details><summary>Where do the values come from?</summary><p>The open company register and the firm's own website. The record shows where each value was read, and the date.</p></details>
-        <details><summary>Will it find the owner?</summary><p>It names the managing director. It does not promise a named owner.</p></details>
-        <details><summary>Does it send emails or make calls?</summary><p>No. It never sends anything and never makes a call.</p></details>
-        <details><summary>What happens to protected firms?</summary><p>Firms with advertising protection are skipped before they reach your list.</p></details>
-        <details><summary>How current are the values?</summary><p>Each value is read when the lookup runs, and the record shows the date it was read. Prospekt never guesses a missing value.</p></details>
-        <details><summary>Where does it run?</summary><p>Inside Maskin, as a tool your agent calls. The result comes back as a card in the chat.</p></details>
-        <details><summary>Do I need a CVR number to start?</summary><p>No. Describe the firms you want in plain words, and Prospekt searches the register.</p></details>
-      </div>
-    </section>
-
-    <section class="sec" data-section="maskin" aria-labelledby="maskin-h">
-      <div class="platform">
-        <h2 id="maskin-h">Part of Maskin</h2>
-        <p class="intro">Prospekt is one piece of Maskin, where you hire digital employees for specific jobs.</p>
-        <ul class="points">
-          <li>Hire a digital employee for a job.</li>
-          <li>Let it prospect with Prospekt.</li>
-          <li>See who it found, and who to call.</li>
-        </ul>
-        <p><a class="btn" href="https://maskin.io">See Maskin</a></p>
+    <section class="sec" data-section="proof" aria-labelledby="proof-h">
+      <div class="own-test">
+        <h2 id="proof-h">Our own test</h2>
+        <p>In the Vaerksted team&rsquo;s own test on Danish manufacturing firms in early December 2026, a managing director was named for 33 of 34 firms that were not advertising-protected. A reachable number or own work email on the firm&rsquo;s own site was found for 7 of 20 firms checked.</p>
       </div>
     </section>
 
     <section class="sec" data-section="join">
       <div class="join" id="join" aria-labelledby="join-h">
         <h2 id="join-h">Sign up to Prospekt</h2>
-        <p class="intro">Leave your email and a person replies within one working day with how you get in. Pricing is shared in that reply.</p>
-        <form id="join-form" method="post" action="" data-endpoint="https://maskin.io/capture/prospekting-signup" novalidate data-err-email="Enter a valid email address." data-err-consent="Tick the box to continue." data-err-bot="Please wait a moment for the bot check to finish, then try again." data-msg-fail="Something went wrong. Please try again in a minute." data-msg-sending="Sending…">
+        <p class="intro">Leave your email. Within 1 working day we email you how you get in.</p>
+        <form id="join-form" method="post" action="" data-endpoint="https://maskin.io/capture/prospekting-signup" novalidate
+              data-err-email="Enter a valid email address." data-err-consent="Tick the box to continue." data-err-bot="Please wait a moment for the bot check to finish, then try again."
+              data-msg-fail="Something went wrong. Please try again in a minute." data-msg-sending="Sending…">
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
           <input type="hidden" name="source" id="src" value="direct">
           <input type="hidden" name="consent_version" value="prospekting-v1">
@@ -1362,20 +1084,23 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
             <p class="err" id="email-err" hidden></p>
           </div>
           <div>
-            <label class="consent"><input type="checkbox" name="consent" value="true" required aria-describedby="consent-err"><span>I agree that the Vaerksted team may email me about Prospekt and ask a couple of questions. I can unsubscribe at any time.</span></label>
+            <label class="consent"><input type="checkbox" name="consent" value="true" required aria-describedby="consent-err"><span>I agree that the Vaerksted team may email me about Prospekt and ask a couple of questions about how I use it. I can unsubscribe at any time.</span></label>
             <p class="err" id="consent-err" hidden></p>
           </div>
+          <!-- Bot check. Site key is public by design (Cloudflare widget maskin-io-marketplace, hostnames maskin.io and vaerksted.ai). -->
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAE7u04BI31PIQGYS"></div>
           <div><button class="btn" type="submit">Sign up</button></div>
+          <p class="small">We store your email, where you came from, the sign-up time and the wording you agreed to, in our email tool (Resend), on the Prospekt list. A bot check from Cloudflare runs on this form. <a href="https://maskin.io/privacy/">Privacy</a></p>
           <p class="status" id="status" role="status" aria-live="polite" hidden></p>
         </form>
-        <div class="done" id="done" hidden><h3>Thanks.</h3><p>You will get an email within 1 working day that says how you get in, and what it costs.</p></div>
+        <div class="done" id="done" hidden><h3>Thanks.</h3><p>You will get an email within 1 working day that says how you get in.</p></div>
       </div>
     </section>
   </main>
 
   <footer data-section="footer">
-    <div class="row"><span>© 2026 Vaerksted</span><span><a href="https://vaerksted.ai">vaerksted.ai</a></span><span><a href="mailto:hej@vaerksted.ai">hej@vaerksted.ai</a></span><span><a href="https://maskin.io/privacy/">Privacy</a></span></div>
+    <div class="row"><span>Mesh Firm ApS, CVR 41245271, Vesterbrogade 26, 1620 København V.</span><span><a href="https://vaerksted.ai">vaerksted.ai</a></span><span>Contact: <a href="mailto:hej@vaerksted.ai">hej@vaerksted.ai</a></span><span><a href="https://maskin.io/privacy/">Privacy</a></span></div>
+    <div class="row"><span>&copy; 2026 Vaerksted</span></div>
     <div class="row"><span>This page counts visits and Prospekt sign-ups with PostHog, hosted in the EU. No cookies, nothing stored on your device, no recording, and we keep only your country, not your IP address.</span></div>
   </footer>
 </div>
@@ -1427,45 +1152,5 @@ posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https
   });
 })();
 </script>
-<script>
-(function () {
-  var chat = document.querySelector('[data-chat]');
-  if (!chat) return;
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-chat-go]'));
-  var replay = document.querySelector('[data-chat-replay]');
-  var status = document.getElementById('chat-status');
-  var reduce = false;
-  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  var timers = [], started = false, current = -1;
-  var lines = ['Step 1 of 3: you ask.', 'Step 2 of 3: the agent calls the tools.', 'Step 3 of 3: the record arrives.'];
-  function stop() { timers.forEach(clearTimeout); timers = []; }
-  function draw(n) {
-    current = n;
-    chat.setAttribute('data-stage', String(n));
-    tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(+t.getAttribute('data-chat-go') === n)); });
-    if (status) status.textContent = lines[n] || '';
-  }
-  function play() {
-    stop();
-    if (reduce) { draw(2); return; }
-    draw(0);
-    timers.push(setTimeout(function () { draw(1); }, 1200));
-    timers.push(setTimeout(function () { draw(2); }, 2600));
-  }
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () { stop(); started = true; draw(+t.getAttribute('data-chat-go')); });
-  });
-  if (replay) replay.addEventListener('click', function () { play(); });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting && !started) { started = true; play(); io.disconnect(); }
-      });
-    }, { threshold: 0.35 });
-    io.observe(chat);
-  } else { play(); }
-})();
-</script>
 </body>
 </html>
-
