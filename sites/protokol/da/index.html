@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="da">
-<head>
+<html lang="da"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protokol: en log over beslutninger | Vaerksted</title>
-<meta name="description" content="En registrering af de beslutninger, din AI er med til at træffe. Skriv dig på ventelisten til Protokol.">
+<meta name="description" content="Protokol fører den beslutningslog, projekterne allerede har, og vurderer og registrerer de beslutninger, AI'en nu træffer. Skriv dig på ventelisten.">
 <link rel="canonical" href="https://protokol.vaerksted.ai/da/">
 <link rel="alternate" hreflang="da" href="https://protokol.vaerksted.ai/da/">
 <link rel="alternate" hreflang="en" href="https://protokol.vaerksted.ai/">
@@ -15,7 +14,7 @@
 <meta property="og:locale:alternate" content="en">
 <meta property="og:url" content="https://protokol.vaerksted.ai/da/">
 <meta property="og:title" content="Protokol: en registrering af de beslutninger, din AI er med til at træffe">
-<meta property="og:description" content="Protokol holder styr på, hvem der besluttede, hvad beslutningen byggede på, og hvem der gennemgik den. Skriv dig på ventelisten.">
+<meta property="og:description" content="Protokol fører den beslutningslog, projekterne allerede har, og vurderer og registrerer de beslutninger, AI'en nu træffer. Skriv dig på ventelisten.">
 <meta property="og:image" content="https://protokol.vaerksted.ai/protokol-share.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +22,7 @@
 <meta property="og:image:alt" content="Protokol. En registrering af de beslutninger, din AI er med til at træffe. En eksempelregistrering med beslutningen, hvad den byggede på, hvem der gennemgik den, og en gul vurdering.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Protokol: en registrering af de beslutninger, din AI er med til at træffe">
-<meta name="twitter:description" content="Protokol holder styr på, hvem der besluttede, hvad beslutningen byggede på, og hvem der gennemgik den. Skriv dig på ventelisten.">
+<meta name="twitter:description" content="Protokol gemmer, hvem der traf beslutningen, hvad den byggede på, og hvem der gennemgik den. Skriv dig på ventelisten.">
 <meta name="twitter:image" content="https://protokol.vaerksted.ai/protokol-share.png">
 <meta name="twitter:image:alt" content="Protokol. En registrering af de beslutninger, din AI er med til at træffe. En eksempelregistrering med beslutningen, hvad den byggede på, hvem der gennemgik den, og en gul vurdering.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230b57c4' fill-rule='evenodd' d='M0 0h32v32H0z M16 9a7 7 0 1 0 0 14a7 7 0 1 0 0-14z'/%3E%3C/svg%3E">
@@ -424,14 +423,6 @@ footer a { color: inherit; }
 .fold details[open] summary::after { transform: rotate(45deg); }
 .fold-body { padding: var(--s2) 0 var(--s6); }
 
-/* language switch (new, see spec) */
-.top-r { display:flex; align-items:center; gap:var(--s3); }
-.lang { display:inline-flex; border:1px solid var(--rule); border-radius:var(--radius-pill); padding:2px; font-size:.85rem; }
-.lang a { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:32px; padding:0 var(--s3); border-radius:var(--radius-pill); color:var(--muted); text-decoration:none; }
-.lang a:hover { color:var(--ink); }
-.lang a[aria-current] { background:var(--accent); color:var(--accent-ink); }
-@media (max-width: 480px) { .top-r { width:100%; justify-content:space-between; } .tag { text-align:left; } }
-
 /* ===== v6: look pass. Same words, same facts. Cool white and navy ink, one azure, product pictures on a dotted stage, three clear signal cards, icon tabs, grouped closed rows. ===== */
 :root { --section-gap: 56px; --stage: light-dark(#eef3fb, #0e1829); --dot: light-dark(rgb(11 27 51 / .16), rgb(190 210 245 / .16)); --lift: light-dark(0 14px 30px -14px rgb(11 27 51 / .28), 0 14px 30px -14px rgb(0 0 0 / .7)); }
 @media (min-width: 880px) { :root { --section-gap: 80px; } }
@@ -459,10 +450,7 @@ body { font-size: 17px; line-height: 1.6; }
 .hero .agit { font-size: 1rem; }
 .hero .solve { padding-left: var(--s4); border-left: 3px solid var(--accent); font-size: 1.05rem; }
 @media (max-width: 640px) {
-  .hero .cta { display: none; }
   .hero .visual { display: block; padding: var(--s3); }
-  .hero .visual .shot-body > :nth-child(2), .hero .visual .shot-body > :nth-child(3), .hero .visual .m-input { display: none; }
-  .hero .visual figcaption { margin-top: var(--s3); }
 }
 
 /* join: one card, text left and form right on wide screens */
@@ -511,10 +499,6 @@ input[type=email] { background: var(--surface); }
 .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--s2) var(--s5); margin-bottom: 0; }
 .chips li { border: 0; background: none; padding: 0 0 0 28px; position: relative; border-radius: 0; }
 .chips li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 6px; height: 11px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(40deg); }
-/* v10: the sixth line is backing, not a factor: dot mark, muted, with its label under it */
-.chips li.backing { grid-column: 1 / -1; color: var(--muted); }
-.chips li.backing::before { width: 6px; height: 6px; border: 0; border-radius: 50%; background: var(--muted); top: .58em; left: 5px; transform: none; }
-.chips li.backing .note { display: block; font-size: .85rem; line-height: 1.45; margin-top: 2px; }
 .sec[data-section="get"] > .intro[style] { margin-top: var(--s6) !important; margin-bottom: var(--s3) !important; font-weight: 600; color: var(--ink); }
 
 /* tool tabs: one icon cell per tool */
@@ -607,217 +591,620 @@ footer { margin-top: var(--s4); padding-top: var(--s5); }
   .tabpanel { gap: var(--s3); }
   .steps li { padding: var(--s3) var(--s4) var(--s4); }
 }
+
+/* ===== v8: three web-ChatGPT lines removed (marked by "v8 REMOVED" comments), tech slots use PMM final wording. No CSS change. ===== */
+/* ===== v7: wider desktop page + technical section. Phone layout unchanged. ===== */
+@media (min-width: 1200px) {
+  :root { --page: 1320px; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 80px; }
+  .hero h1 { font-size: clamp(3rem, 1.2rem + 3.2vw, 4rem); max-width: 16ch; }
+  .hero .copy { max-width: 60ch; }
+  .join { padding: var(--s7); column-gap: 96px; }
+  .tabpanel { padding: var(--s7); column-gap: 72px; }
+  .steps { gap: var(--s6); }
+  .steps li { padding: var(--s6); }
+  .levels { gap: var(--s5); }
+  .folds, .faq { padding: 0 var(--s6); }
+  .fold summary { min-height: 68px; }
+  .fold summary h2 { font-size: 1.25rem; }
+  .faq summary { font-size: 1.1rem; }
+}
+.faq, .live { max-width: none; }
+.faq details p { max-width: 80ch; }
+
+/* technical section: four boxes in a row, then three detail cards */
+.flow { list-style: none; margin: 0 0 var(--s5); padding: 0; display: grid; gap: var(--s5); }
+.flow li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s1) var(--s4); align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: calc(var(--radius) + 8px); padding: var(--s4); }
+.flow li > svg { grid-row: 1 / span 2; width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--stage); color: var(--accent); }
+.flow li > strong { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.1rem; line-height: 1.2; align-self: end; }
+.flow li > span { color: var(--muted); font-size: .95rem; line-height: 1.35; align-self: start; }
+.flow li.core { border: 2px solid var(--accent); }
+.flow li.opt { border-style: dashed; border-color: var(--muted); }
+.flow .tagline { position: absolute; top: -11px; left: var(--s4); background: var(--bg); color: var(--muted); font-size: .78rem; font-weight: 600; padding: 0 var(--s2); line-height: 20px; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--s5) * -1 + 3px); width: 2px; height: calc(var(--s5) - 6px); background: var(--accent); transform: translateX(-1px); }
+.flow li:not(:last-child)::before { content: ""; position: absolute; left: 50%; bottom: calc(var(--s5) * -1 + 1px); width: 8px; height: 8px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: translateX(-5px) rotate(45deg); z-index: 1; }
+.flow li.opt::after, .flow li.opt::before { }
+.flow li:nth-last-child(2)::after { background: repeating-linear-gradient(to bottom, var(--accent) 0 4px, transparent 4px 8px); }
+@media (min-width: 880px) {
+  .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; align-items: stretch; }
+  .flow li { grid-template-columns: 1fr; justify-items: start; align-content: start; gap: var(--s2); padding: var(--s5); }
+  .flow li > svg { grid-row: auto; margin-bottom: var(--s2); }
+  .flow li:not(:last-child)::after { left: auto; right: -40px; bottom: auto; top: 50%; width: 40px; height: 2px; transform: translateY(-1px); }
+  .flow li:not(:last-child)::before { left: auto; right: -40px; bottom: auto; top: 50%; transform: translate(0, -5px) rotate(-45deg); }
+  .flow li:nth-last-child(2)::after { background: repeating-linear-gradient(to right, var(--accent) 0 4px, transparent 4px 8px); }
+}
+.tech { display: grid; gap: var(--s4); }
+@media (min-width: 880px) { .tech { grid-template-columns: repeat(3, minmax(0, 1fr)); background: none; border: 0; gap: var(--s5); } .tech > div { background: var(--surface); border: 1px solid var(--rule); border-radius: calc(var(--radius) + 8px); padding: var(--s5); gap: var(--s2); } .tech > div:first-child { border-top: 1px solid var(--rule); } }
+.tech { background: var(--surface); border: 1px solid var(--rule); border-radius: calc(var(--radius) + 8px); gap: 0; }
+.tech > div { padding: var(--s4); display: grid; gap: var(--s1); align-content: start; border-top: 1px solid var(--rule); }
+.tech > div:first-child { border-top: 0; }
+@media (min-width: 1200px) { .tech > div { padding: var(--s6) var(--s5); } }
+.tech h3 { font-size: 1.2rem; line-height: 1.2; }
+.tech p { color: var(--muted); font-size: 1rem; }
+.tech .m-light { margin-bottom: var(--s2); }
+.sec[data-section="tech"] > .fine { margin-top: var(--s5); max-width: none; font-weight: 500; color: var(--ink); padding-left: var(--s4); border-left: 3px solid var(--accent); }
+
+/* ===== v9: shorter hero, a carousel of the loop, the web log, local versus cloud, pricing up front, questions before the form. ===== */
+.topnav { display:flex; align-items:center; gap: var(--s5); font-size:.95rem; }
+.topnav .navlink { color:var(--muted); text-decoration:none; }
+.topnav .navlink:hover { color:var(--ink); }
+.topnav .top-join { min-height:42px; padding: var(--s2) var(--s4); font-size:.92rem; }
+@media (max-width: 760px) { .topnav .navlink { display:none; } .topnav { gap: var(--s3); } }
+.hero .cta { display:flex; align-items:center; gap: var(--s5); flex-wrap:wrap; }
+.hero .link { color:var(--ink); font-weight:600; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:2px; }
+.hero .link:hover { color:var(--accent); }
+
+/* carousel */
+.car { display:grid; gap: var(--s3); }
+.car-view { display:grid; }
+.car-slide { grid-area:1 / 1; display:grid; gap: var(--s2); opacity:0; visibility:hidden; transition: opacity .35s ease; }
+.car-slide.on { opacity:1; visibility:visible; }
+.car-kicker { font:600 .8rem/1.4 var(--font-body); letter-spacing:.02em; color:var(--muted); }
+.car-slide .pic { margin:0; }
+.car-slide .shot { box-shadow: var(--lift); }
+.car-bar { display:none; align-items:center; justify-content:space-between; gap: var(--s3); flex-wrap:wrap; }
+.js .car-bar { display:flex; }
+.car-dots { display:flex; gap:4px; flex-wrap:wrap; }
+.car-dot { min-height:36px; padding:0 var(--s3); border:1px solid var(--rule); background:var(--surface); color:var(--muted); border-radius:var(--radius-pill); font:600 .85rem/1 var(--font-body); cursor:pointer; }
+.car-dot:hover { border-color:var(--muted); color:var(--ink); }
+.car-dot[aria-current="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+.car-arrows { display:flex; gap:6px; }
+.car-arrow { width:38px; height:38px; display:grid; place-items:center; border:1px solid var(--rule); background:var(--surface); color:var(--ink); border-radius:50%; cursor:pointer; }
+.car-arrow:hover { border-color:var(--muted); }
+@media (max-width: 640px) { .hero .cta { gap: var(--s4); } .car-kicker { font-size:.75rem; } }
+
+/* two columns: text and the web log */
+.split { display:grid; gap: var(--s5); align-items:start; }
+@media (min-width: 880px) { .split { grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: var(--s6); } }
+
+/* the web log, drawn in CSS */
+.pl { background:var(--surface); }
+.pl-top { display:flex; align-items:center; gap: var(--s3); padding: 10px 12px; border-bottom:1px solid var(--rule); background:var(--bg); }
+.pl-brand { display:flex; align-items:center; gap:6px; font: var(--display-weight) 13px/1 var(--font-display); letter-spacing: var(--display-tracking); white-space:nowrap; }
+.pl-brand svg { width:16px; height:16px; color:var(--accent); }
+.pl-search { flex:1; min-width:0; min-height:30px; border:1px solid var(--rule); border-radius:6px; background:var(--surface); padding:0 var(--s2); display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; }
+.pl-user { width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; font:700 10px/1 var(--font-body); flex:none; }
+.pl-filters { display:flex; align-items:center; gap:6px; padding: 8px 12px; border-bottom:1px solid var(--rule); font-size:12px; flex-wrap:wrap; }
+.pl-chip { border:1px solid var(--rule); border-radius:999px; padding:3px 10px; color:var(--muted); }
+.pl-chip.on { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:600; }
+.pl-export { margin-left:auto; font-weight:600; color:var(--accent); }
+.pl-body { display:grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); min-height:320px; }
+.pl-list { border-right:1px solid var(--rule); padding:6px; display:grid; gap:2px; align-content:start; }
+.pl-row { display:grid; grid-template-columns:12px minmax(0,1fr); gap: var(--s2); align-items:start; padding: 8px 9px; border:1px solid transparent; border-radius:6px; }
+.pl-row.sel { background:var(--bg); border-color:var(--rule); box-shadow: inset 3px 0 0 var(--accent); }
+.pl-row .m-dot { margin-top:4px; }
+.pl-row b { display:block; font-size:12.5px; line-height:1.25; font-weight:600; }
+.pl-row small { display:block; color:var(--muted); font-size:11px; margin-top:2px; }
+.pl-detail { padding:12px; display:grid; gap: var(--s2); align-content:start; min-width:0; }
+.pl-detail h4 { font:600 14px/1.3 var(--font-body); margin:0; }
+.pl-detail .m-tag { color:var(--muted); font-size:11px; }
+.pl-detail .m-rec { font-size:12px; grid-template-columns: minmax(70px,36%) 1fr; }
+.pl-detail .m-rec dt, .pl-detail .m-rec dd { padding: 5px 0; }
+.pl-note { border-top:1px solid var(--rule); padding-top: var(--s2); color:var(--muted); font-size:11.5px; }
+.pl-foot { border-top:1px solid var(--rule); padding:6px 12px; display:flex; justify-content:space-between; gap: var(--s2); color:var(--muted); font-size:11px; flex-wrap:wrap; }
+@container (max-width: 520px) {
+  .pl-body { grid-template-columns: 1fr; min-height:0; }
+  .pl-list { display:none; }
+  .pl-filters .pl-chip:not(.on) { display:none; }
+}
+
+/* how it works: compact examples */
+.mini { background:var(--surface); border:1px solid var(--rule); border-radius: calc(var(--radius) + 2px); padding: var(--s3); display:grid; gap: var(--s2); align-content:center; min-height:112px; }
+.mini .msg { max-width:100%; font-size:13px; }
+.mini .m-search { font-size:12px; }
+.mini .m-row { padding:6px var(--s2); font-size:12px; }
+
+/* local or cloud */
+.runs { display:grid; gap: var(--s4); }
+@media (min-width: 880px) { .runs { grid-template-columns: 1fr 1fr; gap: var(--s5); } }
+.run { background:var(--surface); border:1px solid var(--rule); border-radius: calc(var(--radius) + 8px); padding: var(--s5); display:grid; gap: var(--s3); align-content:start; }
+.run.cloud { border:2px solid var(--accent); }
+.run h3 { font-size:1.35rem; }
+.run p { color:var(--muted); }
+.run ul { list-style:none; margin:0; padding:0; display:grid; gap: var(--s2); }
+.run li { position:relative; padding-left:26px; font-size:.98rem; }
+.run li::before { content:""; position:absolute; left:4px; top:.42em; width:6px; height:11px; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform: rotate(40deg); }
+.run-tag { justify-self:start; font:600 .78rem/1.6 var(--font-body); letter-spacing:0; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:0 var(--s3); }
+
+/* traffic light: the sixth line is backing, not a factor */
+.factors-h { margin-top: var(--s6); margin-bottom: var(--s3); font-weight:600; color:var(--ink); }
+.backing { margin-top: var(--s4); color:var(--muted); font-size:.95rem; max-width: 70ch; }
+.backing span { color:var(--ink); font-weight:600; }
+.sec[data-section="why"] p:last-child { color:var(--ink); font-weight:500; padding-left: var(--s4); border-left:3px solid var(--accent); }
+.tier .soon-line { margin-top:2px; }
+.pl-foot span:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* pricing, visible */
+
+@media (min-width: 640px) { .tiers { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1100px) { .tiers { grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--s4); } }
+@media (min-width: 1100px) { .tier .pic .shot { height: 192px; overflow: hidden; } }
+
+.tier h3 { font-size: 1.1rem; }
+.tier .price { font-size: 1.35rem; }
+
+.pricing-cta { margin-top: var(--s5); display:flex; justify-content:center; }
+#join-form button[type=submit] { width:100%; }
+.tier .soon { display:inline-block; margin-right:6px; padding:1px 8px; border:1px solid var(--accent); border-radius:999px; font:600 .72rem/1.5 var(--font-body); color:var(--accent); }
+
+
+/* v11 spacing: the hero gets room, every section gets air. */
+:root { --section-gap: 72px; }
+@media (min-width: 880px) { :root { --section-gap: 112px; } }
+@media (min-width: 1200px) { :root { --section-gap: 128px; } }
+.hero { padding-top: clamp(40px, 6vw, 88px); padding-bottom: clamp(64px, 7vw, 112px); }
+.hero .copy { gap: var(--s5); }
+.hero h1 { font-size: clamp(2.3rem, 1.2rem + 3.8vw, 4.3rem); line-height: 1.03; max-width: 15ch; }
+.hero .lead { margin-top: var(--s2); }
+.hero .cta { margin-top: var(--s2); }
+@media (min-width: 641px) { .hero .visual { padding: var(--s6); } }
+@media (min-width: 880px) { .hero { gap: clamp(48px, 6vw, 96px); } }
+
+/* mobile: keep the page short. The carousel carries the visuals; cards keep their labels and prices. */
+@media (max-width: 640px) {
+  .steps .mini, .levels .pic, .tier .pic { display:none; }
+  .steps li { padding: var(--s4); }
+  .steps li > span { grid-row: 2; }
+  .levels li { padding: var(--s4); }
+  .tier { padding: var(--s4); }
+  .hero .cta { display:grid; gap: var(--s3); justify-self:stretch; }
+  .hero .cta .btn { width:100%; }
+  .hero .link { border-bottom:0; justify-self:center; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+  .car-arrows { display:none; }
+  .car-bar { justify-content:center; }
+}
+/* ---- v12: sticky nav with language switch and always-visible CTA ---- */
+html { overflow-x: clip; }
+.top { position: sticky; top: 0; z-index: 60; padding: var(--s3) 0; }
+.top::before { content:""; position:absolute; z-index:-1; top:0; bottom:0; left:50%; width:100vw; max-width:100vw; transform:translateX(-50%); background: var(--bg); border-bottom:1px solid var(--rule); }
+.sec[id], .join { scroll-margin-top: 84px; }
+.topnav { gap: var(--s4); }
+.lang { display:inline-flex; border:1px solid var(--rule); border-radius: var(--radius); overflow:hidden; font-size:.85rem; font-weight:600; flex:none; }
+.lang a { padding: 7px 9px; min-height:36px; display:inline-flex; align-items:center; text-decoration:none; color: var(--muted); }
+.lang a[aria-current="true"] { background: var(--accent); color: var(--accent-ink); }
+.top-join .short { display:inline; }
+.top-join .long { display:none; }
+@media (min-width: 520px) { .top-join .short { display:none; } .top-join .long { display:inline; } }
+@media (max-width: 760px) { .topnav { gap: var(--s3); } .top .brand span { font-size:1.05rem; } }
+@media (max-width: 479px) { .lang a[aria-current="true"] { display:none; } }
+@media (max-width: 400px) { .top .brand span { display:none; } }
+@media (min-width: 360px) { .top .brand span { display:inline; } }
+
+/* ---- v12: two decision cases ---- */
+.cases { display:grid; gap: var(--s5); align-items:start; }
+@media (min-width: 760px) { .cases { grid-template-columns: 1fr 1fr; gap: var(--s5); } }
+@media (min-width: 1060px) { .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.case { display:grid; gap: var(--s3); align-content:start; }
+.case h3 { font-size:1.15rem; }
+.case p { margin:0; color: var(--muted); font-size:.97rem; }
+.case .pic { margin:0; }
+.m-saved { grid-template-columns: auto 1fr; align-items:center; }
+.m-saved small { grid-column: 2; }
+
+/* ---- v12: the log and the gate view ---- */
+.logs { display:grid; gap: var(--s5); align-items:start; }
+@media (min-width: 880px) { .logs { grid-template-columns: 1.15fr .85fr; } }
+.logs .pic { margin:0; }
+.m-sub { display:block; color: var(--muted); font-size:11px; font-weight:400; margin-top:2px; }
+.m-row > span { min-width:0; }
+
+/* ---- v12: traffic light cards ---- */
+.chips { max-width: 900px; }
+.levels li .m-light { justify-self:start; }
+.levels li p { margin:0; font-size:.97rem; }
+
+/* ---- v12: tools list ---- */
+.tools-list { list-style:none; margin:0; padding:0; display:grid; align-content:start; }
+.tools-list li { display:flex; justify-content:space-between; gap: var(--s4); align-items:baseline; padding: var(--s3) 0; border-top:1px solid var(--rule); }
+.tools-list li:first-child { border-top:0; }
+.tools-list b { font-weight:600; }
+.tools-list span { color: var(--muted); font-size:.9rem; text-align:right; }
+
+/* ---- v12: pricing, price first ---- */
+.tier { gap: var(--s3); }
+.tier .price { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.2rem); }
+
+/* ---- v12: part of Maskin ---- */
+.platform { background: var(--surface); border:1px solid var(--rule); border-radius: calc(var(--radius) + 8px); padding: var(--s6); display:grid; gap: var(--s4); justify-items:start; }
+.platform h2 { margin:0; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem); line-height:1.1; }
+.platform .intro { margin:0; max-width: 56ch; }
+.platform .btn { margin-top: var(--s2); }
+.points { list-style:none; margin:0; padding:0; display:grid; gap: var(--s2); }
+.points li { padding-left: 24px; position:relative; }
+.points li::before { content:""; position:absolute; left:0; top:.55em; width:8px; height:8px; border-radius:50%; background: var(--accent); }
+@media (max-width: 640px) { .platform { padding: var(--s5); } }
+
+/* ---- v13: problem cards ---- */
+.problems { display:grid; gap: var(--s4); }
+.problem { background: var(--surface); border:1px solid var(--rule); border-radius: calc(var(--radius) + 8px); padding: var(--s4); display:grid; gap: var(--s2); align-content:start; }
+.problem h3 { font-size:1.05rem; margin:0; }
+.problem p { margin:0; color: var(--muted); font-size:.95rem; }
+@media (min-width: 760px) { .problems { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---- v13: project practices ---- */
+.practices { display:grid; gap: var(--s4); }
+.practice { border-top:2px solid var(--accent); padding-top: var(--s3); display:grid; gap: var(--s1); align-content:start; }
+.practice b { font: var(--display-weight) 1.05rem/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.practice span { color: var(--muted); font-size:.95rem; }
+@media (min-width: 640px) { .practices { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .practices { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---- v13: the river ---- */
+.flow { display:grid; gap: var(--s3); background: color-mix(in srgb, var(--accent) 7%, var(--bg)); border:1px solid var(--rule); border-radius: calc(var(--radius) + 10px); padding: var(--s4); }
+.flow-step { position:relative; background: var(--surface); border:1px solid var(--rule); border-radius: calc(var(--radius) + 4px); padding: var(--s4); display:grid; gap: 5px; align-content:start; }
+.flow-step .n { width:26px; height:26px; border-radius:50%; background: var(--accent); color: var(--accent-ink); display:grid; place-items:center; font:600 12px/1 var(--font-body); margin-bottom: var(--s1); }
+.flow-step b { font-size:1.02rem; }
+.flow-step > span:last-child { color: var(--muted); font-size:.93rem; }
+@media (min-width: 880px) {
+  .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); padding: var(--s5); }
+  .flow-step::after { content:""; position:absolute; top:44px; right:-19px; width:10px; height:10px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform: rotate(-45deg); opacity:.55; }
+  .flow-step:last-child::after { display:none; }
+}
+.flow-branch { display:flex; align-items:center; gap: var(--s2); margin-top: var(--s3); color: var(--muted); font-size:.95rem; }
+
+/* ---- v13: gate strip ---- */
+.gates { list-style:none; margin:0 0 var(--s5); padding:0; display:flex; flex-wrap:wrap; gap: var(--s2); font-size:.9rem; }
+.gates li { border:1px solid var(--rule); background: var(--surface); border-radius:999px; padding: 5px 12px; color: var(--muted); }
+.gates li.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight:600; }
+
+/* ---- v14: background context card ---- */
+.context { background: var(--surface); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius: calc(var(--radius) + 8px); padding: var(--s5); display:grid; gap: var(--s4); }
+.context-list { list-style:none; margin:0; padding:0; display:grid; gap: var(--s3); }
+.context-list li { display:grid; gap:2px; align-content:start; }
+.context-list b { font: var(--display-weight) 1.02rem/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.context-list span { color: var(--muted); font-size:.95rem; }
+.context-note { border-top:1px solid var(--rule); padding-top: var(--s3); }
+.context .fine { margin:0; }
+@media (min-width: 880px) { .context-list { grid-template-columns: repeat(3, 1fr); gap: var(--s5); } }
+.m-box { justify-self:start; }
+
+/* ---- v15: the everyday chat case ---- */
+.chat-shot { max-width: 760px; margin: 0; }
+.chat-shot .shot-body { gap: var(--s2); }
+
+/* ---- v15: two-up blocks ---- */
+.two-up { display:grid; gap: var(--s4); }
+.block { border-top:2px solid var(--accent); padding-top: var(--s3); display:grid; gap: var(--s1); align-content:start; }
+.block b { font: var(--display-weight) 1.02rem/1.2 var(--font-display); }
+.block span { color: var(--muted); font-size:.95rem; }
+@media (min-width: 700px) { .two-up { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s5); } }
+
+/* ---- v17: trimmed sections ---- */
+.gate-shot { max-width: 760px; margin: 0 auto; }
+.fine + .context { margin-top: var(--s5); }
+.gate-shot .pic { margin:0; }
+/* ---- v19: quieter language switch so the CTA leads ---- */
+.lang { border:1px solid var(--rule); background: transparent; border-radius: var(--radius); font-size:.82rem; font-weight:500; }
+.lang a { padding: 6px 8px; min-height:32px; color: var(--muted); }
+.lang a[aria-current="true"] { background: transparent; color: var(--ink); font-weight:600; }
+.lang a:hover { color: var(--ink); }
 </style>
 <script>document.documentElement.className+=" js"</script>
+<meta name="page-type" content="waitlist">
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session identify reset opt_in_capturing opt_out_capturing set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_tfrEvZMAfNvPzmof6dHMndPEDuLe4wNdPDBTUJA66Zww',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_heatmaps:false,capture_dead_clicks:false,capture_exceptions:false,disable_session_recording:true,enable_recording_console_log:false,defaults:'2025-05-24',before_send:function(e){if(e&&e.properties){var m=document.querySelector('meta[name="page-type"]');e.properties.page_type=m?m.content:'other';e.properties.language=(document.documentElement.lang||'en').split('-')[0]}return e}});
+</script>
 </head>
 <body>
+
 <div class="wrap">
   <header class="top" data-section="header">
-    <a class="brand" href="#top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32H0z M16 9a7 7 0 1 0 0 14a7 7 0 1 0 0-14z"/></svg><span>Protokol</span></a>
-    <div class="top-r"><span class="tag">En log over beslutninger. Et Vaerksted-produkt.</span><nav class="lang" aria-label="Sprog"><a href="https://protokol.vaerksted.ai/" hreflang="en" lang="en" title="English">EN</a><a href="https://protokol.vaerksted.ai/da/" hreflang="da" lang="da" aria-current="true" title="Dansk">DA</a></nav></div>
+    <a class="brand" href="https://protokol.vaerksted.ai/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32H0z M16 9a7 7 0 1 0 0 14a7 7 0 1 0 0-14z"></path></svg><span>Protokol</span></a>
+    <nav class="topnav" aria-label="Side">
+      <a class="navlink" href="#river">Sådan fungerer det</a>
+      <a class="navlink" href="#pricing">Priser</a>
+      <a class="navlink" href="#questions">Spørgsmål</a>
+      <div class="lang" role="group" aria-label="Sprog">
+        <a href="https://protokol.vaerksted.ai/" hreflang="en" lang="en" title="English">EN</a>
+        <a href="https://protokol.vaerksted.ai/da/" hreflang="da" lang="da" aria-current="true" title="Dansk">DA</a>
+      </div>
+      <a class="btn top-join" href="#join" data-focus-email=""><span class="long">Skriv dig på ventelisten</span><span class="short">Tilmeld</span></a>
+    </nav>
   </header>
 
-  <main id="top">
+    <main id="top">
     <section class="hero" data-section="hero">
       <div class="copy">
-        <h1>En registrering af de beslutninger, din AI er med til at træffe</h1>
-        <p class="lead">Når et AI-system hjælper med at afgøre en skadessag, et lån eller en anden sag, skal man senere kunne se, hvad systemet foreslog, hvem der tjekkede det, og hvad der blev besluttet.</p>
-        <p class="agit">Når en kunde eller en revisor spørger hvorfor, er svaret ofte spredt ud over systemer, mails og folks hukommelse.</p>
-        <p class="solve">Protokol holder styr på, hvem der besluttede, hvad beslutningen byggede på, og hvem der gennemgik den.</p>
+        <h1>En registrering af hver beslutning, din AI træffer</h1>
+        <p class="lead">AI'en godkender nu skadesager, afviser ansøgninger og prissætter risiko. Protokol sikrer, at en person gennemgår de beslutninger, der betyder noget, og registrerer, hvem der besluttede, og hvem der godkendte.</p>
         <div class="cta">
-          <a class="btn" href="#join" data-focus-email>Skriv dig på ventelisten</a>
+          <a class="btn" href="#join" data-focus-email="">Skriv dig på ventelisten</a>
+          <a class="link" href="#river">Se, hvordan det fungerer</a>
         </div>
       </div>
-      <div class="visual" data-slot="hero-visual"><figure class="pic"><div class="shot" role="img" aria-label="En chat i et AI-værktøj. Du siger, at en låneansøgning er afvist efter AI&#x27;ens forslag. Protokol spørger, hvem der gennemgik den, og hvad den byggede på. Du svarer. Protokol giver en gul vurdering og gemmer registreringen."><div class="shot-bar"><i></i><i></i><i></i><b>Chat</b></div><div class="shot-body"><div class="msg me">Vi har afvist en låneansøgning i dag, efter AI'ens forslag.</div><div class="msg bot"><span class="who">Protokol</span>Hvem gennemgik den, og hvad byggede den på?</div><div class="msg me">Sagsbehandleren. Kreditakten og indkomstopgørelsen.</div><div class="m-saved b"><div class="m-result"><div class="m-light b"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level b">Gul</span><span class="m-title">Låneansøgning afvist</span><span class="m-reason">En sagsbehandler bør se på den igen.</span></div></div><small>Registrering gemt</small></div><div class="m-input"><span>Fortæl om den næste beslutning</span><i></i></div></div></div><figcaption>Fortæl om beslutningen. Protokol spørger, hvad der mangler, og giver dig derefter farven og registreringen.</figcaption></figure></div>
+      <div class="visual" data-slot="hero-visual">
+        <div class="car" data-carousel aria-roledescription="carousel" aria-label="Sådan fungerer Protokol">
+          <div class="car-view">
+            <div class="car-slide on" data-slide data-name="Beslutter" role="group" aria-roledescription="slide" aria-label="Trin 1 af 3: Systemet beslutter">
+              <p class="car-kicker">1. Systemet beslutter</p>
+              <figure class="pic"><div class="shot" role="img" aria-label="En registrering af en beslutning. Skadesag CL-4417 afvises af model 2.3 og vurderes rød. Ingen har gennemgået den, så den holdes tilbage."><div class="shot-bar"><i></i><i></i><i></i><b>Beslutning</b></div><div class="shot-body"><div class="m-result"><div class="m-light a"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level a">Rød</span><span class="m-title">Skadesag CL-4417 afvist</span><span class="m-reason">Modellen afviste den. En person skal gennemgå den.</span></div></div><div class="m-facts"><span>Besluttet af</span><span>Model 2.3</span><span>Gennemgået af</span><span>Ingen endnu</span><span>Status</span><span>Afventer en person</span></div></div></div></figure>
+            </div>
+            <div class="car-slide" data-slide data-name="Gennemgår" role="group" aria-roledescription="slide" aria-label="Trin 2 af 3: En person gennemgår den" aria-hidden="true">
+              <p class="car-kicker">2. En person gennemgår den</p>
+              <figure class="pic"><div class="shot" role="img" aria-label="En gennemgangsskærm. Modellen afviste skadesagen med henvisning til police 4.2, klausul 7. Den, der gennemgår sagen, kan godkende afvisningen eller ændre den."><div class="shot-bar"><i></i><i></i><i></i><b>Gennemgang</b></div><div class="shot-body"><div class="m-head"><span class="m-label">Skadesag CL-4417</span><span class="m-pill">Rød</span></div><div class="m-facts"><span>Modellen siger</span><span>Eksisterende lidelse</span><span>Police</span><span>4.2, klausul 7</span><span>Konfidens</span><span>0,91</span></div><span class="m-btn">Godkend afvisningen</span><span class="m-box">Ændr beslutningen</span></div></div></figure>
+            </div>
+            <div class="car-slide" data-slide data-name="Log" role="group" aria-roledescription="slide" aria-label="Trin 3 af 3: Den er registreret" aria-hidden="true">
+              <p class="car-kicker">3. Den er registreret</p>
+              <figure class="pic"><div class="shot" role="img" aria-label="Loggen. En søgning efter skadesag viser tre registreringer med røde, gule og grønne vurderinger."><div class="shot-bar"><i></i><i></i><i></i><b>Protokol</b></div><div class="shot-body"><div class="m-search"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><em>skadesag</em></div><div class="m-rows"><div class="m-row"><span class="m-dot a"></span><span>40.000 kr. ekstra på en skadesag</span><span class="m-tag">Rød</span></div><div class="m-row"><span class="m-dot b"></span><span>Skadesag over det fastsatte beløb</span><span class="m-tag">Gul</span></div><div class="m-row"><span class="m-dot c"></span><span>Påmindelsesbrev omformuleret</span><span class="m-tag">Grøn</span></div></div></div></div></figure>
+            </div>
+          </div>
+          <div class="car-bar">
+            <div class="car-dots">
+              <button class="car-dot" type="button" data-go aria-current="true">Beslutter</button>
+              <button class="car-dot" type="button" data-go>Gennemgår</button>
+              <button class="car-dot" type="button" data-go>Registrering</button>
+            </div>
+            <div class="car-arrows">
+              <button class="car-arrow" type="button" data-prev aria-label="Forrige trin"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <button class="car-arrow" type="button" data-next aria-label="Næste trin"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+          </div>
+          <p class="sr" data-status aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" data-section="why" id="why" aria-labelledby="why-h">
+      <h2 id="why-h">Hvorfor det er vigtigt nu</h2>
+      <p class="intro">AI'en træffer nu beslutninger om mennesker i systemer, der ikke fører brugbare registreringer. Når en skadesag, et lån eller en behandling går galt, kan ingen vise, hvem der besluttede, eller hvem der kontrollerede det.</p>
+      <div class="problems">
+        <article class="problem">
+          <h3>Modellen beslutter i det skjulte</h3>
+          <p>Den afviser en skadesag eller vurderer en patient. Personen, det handler om, får aldrig at vide, hvad der lå bag beslutningen.</p>
+        </article>
+        <article class="problem">
+          <h3>Gennemgangen efterlader intet spor</h3>
+          <p>Nogen godkender eller omgør en beslutning i en kø. Intet bliver skrevet ned.</p>
+        </article>
+        <article class="problem">
+          <h3>Dokumentationen mangler</h3>
+          <p>En kunde, en revisor eller en bestyrelse spørger hvorfor. Svaret er spredt mellem en chat, en mail og folks hukommelse.</p>
+        </article>
+      </div>
+      <p class="fine">Hos et forsikringsselskab blev 300.000 skadesager afvist på to måneder, med cirka 1,2 sekunder pr. sag.</p>
+      <div class="context">
+        <p class="intro">Kredit, forsikring og akut visitation i sundhedsvæsenet står på EU's liste over områder med høj risiko. Pligterne begynder den 2. december 2027, om mindre end et år. Det er den beslutningslog og den godkendelse, projekterne allerede gennemfører, nu hvor AI'en også beslutter.</p>
+      </div>
+    </section>
+
+    <section class="sec" data-section="river" id="river" aria-labelledby="river-h">
+      <h2 id="river-h">Sådan fungerer det</h2>
+      <p class="intro">Alle beslutninger følger samme vej. De fleste stopper ved registreringen.</p>
+      <div class="flow">
+        <div class="flow-step"><span class="n">1</span><b>Systemet beslutter</b><span>En model vurderer, rangerer eller afviser.</span></div>
+        <div class="flow-step"><span class="n">2</span><b>Protokol vurderer beslutningen</b><span>Hvor meget der er på spil i situationen.</span></div>
+        <div class="flow-step"><span class="n">3</span><b>En person gennemgår</b><span>Høj risiko venter på, at en navngiven person godkender eller ændrer beslutningen.</span></div>
+        <div class="flow-step"><span class="n">4</span><b>Registreringen</b><span>Hvem der besluttede, hvem der godkendte, på hvilket grundlag og hvornår.</span></div>
+      </div>
+      <p class="flow-branch"><span class="m-dot a"></span>Uden for mandatet sendes den også til styregruppen.</p>
+    </section>
+
+    <section class="sec" data-section="cases" id="cases" aria-labelledby="cases-h">
+      <h2 id="cases-h">Sådan ser en registrering ud</h2>
+      <p class="intro">Tre beslutninger om mennesker. Modellen beslutter, en person gennemgår, og udfaldet skrives ned.</p>
+      <div class="cases">
+        <article class="case">
+          <h3>Forsikringssager</h3>
+          <figure class="pic"><div class="shot" role="img" aria-label="En registrering af en beslutning. Skadesag CL-4417 afvises af model 2.3, vurderes rød og afventer, at en skadesbehandler gennemgår den."><div class="shot-bar"><i></i><i></i><i></i><b>Registrering</b></div><div class="shot-body"><div class="m-head"><span class="m-level a">Rød</span><span class="m-pill">Ændret af en person</span></div><span class="m-title">Skadesag CL-4417 afvist</span><dl class="m-rec"><dt>Besluttet af</dt><dd>Model 2.3, 09.41</dd><dt>Gennemgået af</dt><dd>Mette Holm, skadesbehandler</dd><dt>Handling</dt><dd>Omgjort, 15.02</dd></dl></div></div></figure>
+          <p>Skadesbehandleren omgør afvisningen. Registreringen viser modellen, skadesbehandleren og ændringen.</p>
+        </article>
+        <article class="case">
+          <h3>Kredit</h3>
+          <figure class="pic"><div class="shot" role="img" aria-label="En registrering af en beslutning. Ansøgning 5521 afvises af model 3.0 og godkendes af kreditrådgiveren Lena Fischer."><div class="shot-bar"><i></i><i></i><i></i><b>Registrering</b></div><div class="shot-body"><div class="m-head"><span class="m-level a">Rød</span><span class="m-pill">Godkendt af en person</span></div><span class="m-title">Ansøgning 5521 afvist</span><dl class="m-rec"><dt>Besluttet af</dt><dd>Model 3.0, 08.12</dd><dt>Gennemgået af</dt><dd>Lena Fischer, kreditrådgiver</dd><dt>Handling</dt><dd>Godkendt, 14. jan. 09.20</dd></dl></div></div></figure>
+          <p>Ansøgeren spørger hvorfor. Registreringen viser modellen, rådgiveren og grundlaget.</p>
+        </article>
+        <article class="case">
+          <h3>Sundhed</h3>
+          <figure class="pic"><div class="shot" role="img" aria-label="En registrering af en beslutning. En forhåndsgodkendelse afvises af model 1.8 og ændres af lægen A. Saleh."><div class="shot-bar"><i></i><i></i><i></i><b>Registrering</b></div><div class="shot-body"><div class="m-head"><span class="m-level b">Gul</span><span class="m-pill">Ændret af to klinikere</span></div><span class="m-title">Forhåndsgodkendelse afvist</span><dl class="m-rec"><dt>Besluttet af</dt><dd>Model 1.8, 07.45</dd><dt>Gennemgået af</dt><dd>Dr A. Saleh, Dr K. Lund</dd><dt>Handling</dt><dd>Ændret, 09.12</dd></dl></div></div></figure>
+          <p>To klinikere omgør modellens beslutning. Begge er med i registreringen sammen med tidspunktet.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" data-section="chat" aria-labelledby="chat-h">
+      <h2 id="chat-h">Hver dag, i chatten</h2>
+      <p class="intro">De fleste beslutninger når aldrig et møde. De aftales i en besked og er glemt inden fredag.</p>
+      <figure class="pic chat-shot"><div class="shot" role="img" aria-label="En chat. En person fortæller, at en låneansøgning blev afvist. Protokol spørger, hvem der gennemgik den, og hvad beslutningen byggede på. Personen svarer, og Protokol registrerer den som gul, så den ansvarlige kan se på den igen."><div class="shot-bar"><i></i><i></i><i></i><b>AI-assistent</b></div><div class="shot-body"><div class="msg me">Vi afviste en låneansøgning i dag.</div><div class="msg bot"><span class="who">Protokol</span>Hvem gennemgik den, og hvad byggede beslutningen på?</div><div class="msg me">Sagsbehandleren. Kreditakten og indkomstopgørelsen.</div><div class="msg bot"><span class="who">Protokol</span>Registreret. Gul: den ansvarlige bør se på den igen.</div><div class="m-saved b"><span class="m-dot b"></span><span>Låneansøgning afvist</span><small>Sagsbehandler · 14.32 · Gul</small></div></div></div><figcaption>En enkelt linje fra personen er nok. Protokol stiller de to spørgsmål, der giver en registrering.</figcaption></figure>
+    </section>
+
+    <section class="sec" data-section="builders" aria-labelledby="builders-h">
+      <h2 id="builders-h">Hvis du bygger agenter</h2>
+      <p class="intro">Din agent træffer hundredvis af beslutninger hver nat. Hver beslutning får en registrering, og du kan finde sporet med én søgning.</p>
+      <div class="two-up">
+        <div class="block"><b>Volumen</b><span>Tusindvis af registreringer om dagen, én fil pr. beslutning eller én hostet log.</span></div>
+        <div class="block"><b>Efter kunde, dag eller regel</b><span>Find alle beslutninger, en agent traf, og hvad de byggede på.</span></div>
+        <div class="block"><b>Ingen ændring af modellen</b><span>Lad agenten bruge en mappe, eller forbind den til Cloud.</span></div>
+      </div>
+    </section>
+
+    <section class="sec" data-section="record" aria-labelledby="record-h">
+      <h2 id="record-h">Hvad registreringen indeholder</h2>
+      <div class="two-up">
+        <div class="block"><b>I registreringen</b><span>Beslutningen, det grundlag du angiver, modellen og versionen, personerne og tidspunktet.</span></div>
+        <div class="block"><b>Hvor den ligger</b><span>En mappe på din computer, vores sky eller et lager, du selv ejer.</span></div>
+        <div class="block"><b>Hvem der kan læse den</b><span>Dig og de personer, du udpeger. På Free sendes intet til os.</span></div>
+        <div class="block"><b>Hvor længe</b><span>Indtil du sletter den. Eksportér når som helst.</span></div>
+      </div>
+    </section>
+
+    <section class="sec" data-section="gate" id="gate" aria-labelledby="gate-h">
+      <h2 id="gate-h">Når en beslutning går til styregruppen</h2>
+      <p class="intro">Nogle beslutninger ligger uden for mandatet. De sendes til styregruppen med begrundelsen og registreringen.</p>
+      <div class="gate-shot"><figure class="pic"><div class="shot" role="img" aria-label="Godkendelsesvisningen til et møde i styregruppen. Tre beslutninger står på listen: hæv grænsen for skadesager, skift leverandør, læg to uger til pilotprojektet. Hver beslutning er mærket med grunden til, at styregruppen skal se på den.">
+          <div class="shot-bar"><i></i><i></i><i></i><b>Styregruppe · 14. jan.</b></div>
+          <div class="shot-body">
+            <div class="m-head"><span class="m-label">Til styregruppen</span><span class="m-pill">3 beslutninger</span></div>
+            <div class="m-rows">
+              <div class="m-row"><span class="m-dot a"></span><span>Hæv grænsen for skadesager til 50.000 kr.<small class="m-sub">Uden for mandatet</small></span><span class="m-tag">Rød</span></div>
+              <div class="m-row"><span class="m-dot b"></span><span>Skift leverandør på den nordiske aftale<small class="m-sub">Over 100.000 kr.</small></span><span class="m-tag">Gul</span></div>
+              <div class="m-row"><span class="m-dot b"></span><span>Læg to uger til pilotprojektet<small class="m-sub">Ændring af omfang</small></span><span class="m-tag">Gul</span></div>
+            </div>
+            <span class="m-note">Samlet fra 12 beslutninger denne måned.</span>
+          </div>
+        </div><figcaption>Hvad der sendes til godkendelse, og hvorfor.</figcaption></figure>
+      </div>
+      <p class="fine">Hver række åbner registreringen: hvad der blev besluttet, hvad den byggede på, og hvem der gennemgik den.</p>
+    </section>
+
+    <section class="sec" data-section="rating" id="rating" aria-labelledby="rating-h">
+      <h2 id="rating-h">Sådan vurderes en beslutning</h2>
+      <p class="intro">Protokol vurderer selv hver beslutning. Ingen indtaster en vurdering.</p>
+      <ul class="levels">
+        <li>
+          <div class="m-light a lg"><i></i><i></i><i></i></div>
+          <p><strong>Rød.</strong> Over en grænse, du har fastsat, uden for mandatet eller svær at gøre om. Holdes tilbage, indtil en person gennemgår og godkender den. Er den uden for mandatet, ser to personer og styregruppen den.</p>
+        </li>
+        <li>
+          <div class="m-light b lg"><i></i><i></i><i></i></div>
+          <p><strong>Gul.</strong> Nogen bør se på den igen. Markeres til den ansvarlige med en begrundelse.</p>
+        </li>
+        <li>
+          <div class="m-light c lg"><i></i><i></i><i></i></div>
+          <p><strong>Grøn.</strong> Rutine. Registreres, uden at nogen bliver spurgt.</p>
+        </li>
+      </ul>
+      <p class="intro factors-h">Den ser på fem ting</p>
+      <ul class="chips">
+        <li>Risiko</li><li>Beløb</li><li>Berørte personer</li><li>Virkning nu og senere</li><li>Om beslutningen kan gøres om</li>
+      </ul>
+      <p class="backing"><span>Ved siden af farven.</span> Om en person har gennemgået den, og om den er bakket op af en kilde. En person kan ændre vurderingen, og ændringen fremgår af registreringen.</p>
+    </section>
+
+    <section class="sec" data-section="runs" aria-labelledby="runs-h">
+      <h2 id="runs-h">På din computer eller i vores sky</h2>
+      <p class="intro">Start med én person. Skift til Cloud, når loggen skal kunne åbnes flere steder.</p>
+      <div class="runs">
+        <article class="run">
+          <span class="run-tag">Free</span>
+          <h3>På din computer</h3>
+          <p>Én person, én computer. Loggen er en lokal webside, og registreringerne er almindelige filer.</p>
+          <ul><li>Filer i en mappe, du vælger.</li><li>Virker offline. Intet sendes til os.</li></ul>
+        </article>
+        <article class="run cloud">
+          <span class="run-tag">Cloud</span>
+          <h3>I skyen</h3>
+          <p>Én log, som du kan åbne fra alle computere og fra AI-værktøjer på nettet eller telefonen.</p>
+          <ul><li>Vores sky eller et lager, du selv ejer.</li><li>Alle versioner gemmes. Deling og roller med Teams.</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" data-section="tools" id="tools" aria-labelledby="tools-h">
+      <h2 id="tools-h">Virker dér, hvor du arbejder</h2>
+      <p class="intro">Sig beslutningen i det AI-værktøj, du allerede bruger.</p>
+      <div class="split">
+        <ul class="tools-list">
+          <li><b>ChatGPT</b><span>Plus eller højere</span></li>
+          <li><b>Claude</b><span>Betalt abonnement</span></li>
+          <li><b>Claude Code</b><span>Pro eller højere</span></li>
+          <li><b>VS Code med Copilot</b><span>Også gratis</span></li>
+          <li><b>Grok Build</b><span>macOS og Linux</span></li>
+          <li><b>Hermes Agent</b><span>Open source, egen model</span></li>
+          <li><b>Enhver agent, der læser en mappe</b><span>AGENTS.md eller skills</span></li>
+        </ul>
+        <figure class="pic"><div class="shot" role="img" aria-label="En chat med en generisk AI-assistent. En låneansøgning bliver afvist, assistenten spørger hvad beslutningen byggede på, og Protokol registrerer den som gul."><div class="shot-bar"><i></i><i></i><i></i><b>AI-assistent</b></div><div class="shot-body"><div class="msg me">En låneansøgning blev afslået i dag.</div><div class="msg bot"><span class="who">Assistent</span>Hvorfor blev den afvist, og hvem gennemgik den?</div><div class="msg me">Kreditakten og indkomstopgørelsen. Sagsbehandleren.</div><div class="m-saved b"><span class="m-dot b"></span><span>Låneansøgning afvist</span><small>Gul · Ejer bedt om gennemgang</small></div></div></div><figcaption>Eksempelsamtale. Det samme i alle værktøjer på listen.</figcaption></figure>
+      </div>
+      <p class="fine">Free virker i værktøjer, der åbner en lokal mappe. Cloud når værktøjer på nettet og telefonen via en connector.</p>
+    </section>
+
+    <section class="sec" data-section="tiers" id="pricing" aria-labelledby="tiers-h">
+      <h2 id="tiers-h">Priser</h2>
+      <p class="intro">Gratis at komme i gang. Betal, når loggen skal hostes eller deles.</p>
+      <div class="tiers">
+        <div class="tier"><h3>Free</h3><p class="price">0 kr.<span class="vat">om måneden</span></p><p>Almindelige filer i en mappe, du vælger, som du læser i en log i browseren på din computer. Virker offline, og der er ingen grænse for, hvor mange beslutninger du gemmer.</p></div>
+        <div class="tier" data-featured=""><h3>Cloud</h3><p class="price">29 kr.<span class="vat">om måneden, inkl. moms</span></p><p>Den samme log i vores sky, som du kan åbne fra alle computere og fra AI-værktøjer på nettet. Alle versioner gemmes, og du kan eksportere loggen.</p></div>
+        <div class="tier"><h3>Eget lager</h3><p class="price">59 kr.<span class="vat">om måneden, inkl. moms</span></p><p>Cloud, hvor registreringerne gemmes i et lager, du selv ejer. Vi gemmer kun et fingeraftryk af hver registrering, så ændringer kan opdages ved eksport.</p></div>
+        <div class="tier"><h3>Teams</h3><p class="price">99 kr.<span class="vat">pr. bruger om måneden, ekskl. moms</span><span class="vat">123,75 kr. inkl. moms</span></p><p>Cloud til et team i vores sky med deling og roller.</p></div>
+      </div>
+      <p class="pricing-cta"><a class="btn" href="#join" data-focus-email="">Skriv dig på ventelisten</a></p>
+    </section>
+
+    <section class="sec" data-section="faq" id="questions" aria-labelledby="faq-h">
+      <h2 id="faq-h">Spørgsmål</h2>
+      <div class="faq">
+        <details><summary>Træffer det beslutninger for mig?</summary><p>Nej. Systemet beslutter inde i dit værktøj. Protokol fører registreringen og sender beslutninger med høj risiko videre til en person, der kan gennemgå og godkende dem.</p></details>
+        <details><summary>Var det AI'en eller en person, der traf beslutningen?</summary><p>Begge dele fremgår af registreringen: modellen og versionen, der traf beslutningen, og personen, der gennemgik og godkendte den.</p></details>
+        <details><summary>Hvad sker der med en rød beslutning?</summary><p>Den holdes tilbage, indtil en person gennemgår og godkender den. Er den uden for mandatet, ser to personer og styregruppen den.</p></details>
+        <details><summary>Hvor ligger mine registreringer?</summary><p>Free: almindelige filer på din computer. Cloud: i vores sky. Eget lager: i et lager, du selv ejer.</p></details>
+        <details><summary>Kan flere end én person bruge det?</summary><p>Ja. Cloud åbner den samme log fra alle computere, og Teams giver deling og roller.</p></details>
+        <details><summary>Er det kun til AI-beslutninger?</summary><p>Nej. Beslutninger fra møder eller mails registreres på samme måde. AI-beslutninger er bare dem, ingen førte log over.</p></details>
+        <details><summary>Kan jeg eksportere mine registreringer?</summary><p>Ja. Hver registrering er en almindelig markdown-fil, og med Cloud kan du eksportere loggen.</p></details>
+        <details><summary>Hvilke AI-værktøjer virker?</summary><p>ChatGPT, Claude, Claude Code, VS Code, Grok Build og enhver agent, der læser en mappe. Værktøjer på nettet får adgang via en connector.</p></details>
+        <details><summary>Holder det øje med, hvad vi gør?</summary><p>Nej. Det registrerer kun de beslutninger, du eller dit værktøj skriver ind i det. Det læser ikke chats og holder ikke øje med skærme.</p></details>
+        <details><summary>Er det juridisk rådgivning, eller sikrer det, at vi overholder reglerne?</summary><p>Nej. Det er en registrering, du selv gemmer. Det erstatter ikke juridisk rådgivning eller dine egne forpligtelser.</p></details>
+        <details><summary>Hvad koster det?</summary><p>Free koster ikke noget. Cloud koster 29 kr. om måneden inkl. moms. Eget lager koster 59 kr. om måneden inkl. moms. Teams koster 99 kr. pr. bruger om måneden ekskl. moms, 123,75 kr. inkl. moms.</p></details>
+      </div>
+    </section>
+
+    <section class="sec" data-section="maskin" aria-labelledby="maskin-h">
+      <div class="platform">
+        <h2 id="maskin-h">En del af Maskin</h2>
+        <p class="intro">Protokol er en del af Maskin, hvor du hyrer digitale medarbejdere til bestemte opgaver.</p>
+        <ul class="points">
+          <li>Hyr en digital medarbejder til en opgave.</li>
+          <li>Fastlæg mandatet: hvad medarbejderen må beslutte.</li>
+          <li>Se hver beslutning, den træffer, og hvad der kræver en person.</li>
+        </ul>
+        <p class="intro">Det fungerer ved siden af andre agentiske systemer. Alt, der kan læse en mappe eller få adgang via en connector, kan gemme sin registrering her.</p>
+        <p><a class="btn" href="https://maskin.io">Se Maskin</a></p>
+      </div>
     </section>
 
     <section class="sec" data-section="join">
       <div class="join" id="join" aria-labelledby="join-h">
         <h2 id="join-h">Skriv dig på ventelisten</h2>
-        <p class="intro">Det er en tilmelding til ventelisten. Skriv din mailadresse, så hører du først, når der er nyt.</p>
-        <form id="join-form" method="post" action="" data-endpoint="https://maskin.io/capture/decision-log-waitlist" novalidate
-              data-err-email="Skriv en gyldig mailadresse." data-err-consent="Sæt kryds for at fortsætte." data-err-bot="Vent et øjeblik, til botkontrollen er færdig, og prøv igen."
-              data-msg-fail="Noget gik galt. Prøv igen om lidt." data-msg-sending="Sender…">
-          <div class="hp" aria-hidden="true"><label>Lad feltet stå tomt <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <p class="intro">Skriv din mailadresse, så får du besked først, når Protokol åbner.</p>
+        <form id="join-form" method="post" action="" data-endpoint="https://maskin.io/capture/decision-log-waitlist" novalidate="" data-err-email="Skriv en gyldig mailadresse." data-err-consent="Sæt kryds for at fortsætte." data-err-bot="Vent et øjeblik, til botkontrollen er færdig, og prøv igen." data-msg-fail="Noget gik galt. Prøv igen om lidt." data-msg-sending="Sender…">
+          <div class="hp" aria-hidden="true"><label>Lad dette felt stå tomt <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
           <input type="hidden" name="source" id="src" value="direct">
           <input type="hidden" name="consent_version" value="decision-log-da-v1">
           <div>
             <label class="field" for="email">Din mailadresse</label>
-            <input type="email" id="email" name="email" required autocomplete="email" placeholder="dig@eksempel.dk" aria-describedby="email-err">
-            <p class="err" id="email-err" hidden></p>
+            <input type="email" id="email" name="email" required="" autocomplete="email" placeholder="dig@eksempel.dk" aria-describedby="email-err">
+            <p class="err" id="email-err" hidden=""></p>
           </div>
           <div>
-            <label class="consent"><input type="checkbox" name="consent" value="true" required aria-describedby="consent-err"><span>Jeg accepterer, at Vaerksted-teamet må sende mig mails med nyt om Protokol og stille mig et par spørgsmål om Protokol og prisen. Jeg kan altid afmelde mig.</span></label>
-            <p class="err" id="consent-err" hidden></p>
+            <label class="consent"><input type="checkbox" name="consent" value="true" required="" aria-describedby="consent-err"><span>Jeg accepterer, at Vaerksted-teamet må sende mig mails med nyt om Protokol og stille mig et par spørgsmål om Protokol og prisen. Jeg kan altid afmelde mig.</span></label>
+            <p class="err" id="consent-err" hidden=""></p>
           </div>
           <!-- Bot check. Site key is public by design (Cloudflare widget maskin-io-marketplace, hostnames maskin.io and vaerksted.ai). -->
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAE7u04BI31PIQGYS"></div>
           <div><button class="btn" type="submit">Skriv dig på ventelisten</button></div>
-          <p class="small">Vi gemmer din mailadresse, hvor du kom fra, tidspunktet for tilmeldingen og teksten, du sagde ja til, i vores mailværktøj (Resend). Cloudflare tjekker, om formularen udfyldes af en bot. <a href="https://maskin.io/privacy/">Privatlivspolitik</a></p>
-          <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+          <p class="status" id="status" role="status" aria-live="polite" hidden=""></p>
         </form>
-        <div class="done" id="done" hidden><h3>Du er på ventelisten.</h3><p>Vaerksted-teamet kontakter dig, når der er nyt.</p></div>
-        <p class="small disclaimer">Det er en registrering, du selv gemmer. Det er ikke juridisk rådgivning, og det sikrer ikke, at nogen overholder nogen regler.</p>
+        <div class="done" id="done" hidden=""><h3>Du er på ventelisten.</h3><p>Vaerksted-teamet kontakter dig, når der er nyt.</p></div>
       </div>
     </section>
-
-    <section class="sec" data-section="how" aria-labelledby="how-h">
-      <h2 id="how-h">Sådan fungerer det</h2>
-      <ol class="steps">
-        <li><figure class="pic"><div class="shot" role="img" aria-label="En chat. Du siger, at en låneansøgning er afvist. Protokol spørger, hvem der gennemgik den, og hvad den byggede på."><div class="shot-bar"><i></i><i></i><i></i><b>Chat</b></div><div class="shot-body"><div class="msg me">Vi har afvist en låneansøgning i dag, efter AI'ens forslag.</div><div class="msg bot"><span class="who">Protokol</span>Hvem gennemgik den, og hvad byggede den på?</div></div></div><figcaption>Fortæl om beslutningen. Protokol spørger, hvad der mangler.</figcaption></figure><strong>Fortæl</strong><span>Du fortæller om beslutningen i dit AI-værktøj. Protokol spørger, hvad der mangler, og gemmer derefter, hvad AI'en foreslog, hvem der tjekkede det, og hvad der blev besluttet.</span></li>
-        <li><figure class="pic"><div class="shot" role="img" aria-label="Resultatet af en vurdering: et gult trafiklys, beslutningen og begrundelsen for, at det er gult."><div class="shot-bar"><i></i><i></i><i></i><b>Vurdering</b></div><div class="shot-body"><div class="m-result"><div class="m-light b lg"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level b">Gul</span><span class="m-title">Låneansøgning afvist</span><span class="m-reason">En sagsbehandler bør se på den igen.</span></div></div><div class="m-facts"><span>Berørte personer</span><span>Ansøger</span><span>Kan omgøres</span><span>Ja</span><span>Vurderet sammen med andre</span><span>Ja</span></div></div></div><figcaption>Få en vurdering med en begrundelse.</figcaption></figure><strong>Vurder</strong><span>Protokol giver beslutningen en rød, gul eller grøn vurdering.</span></li>
-        <li><figure class="pic"><div class="shot" role="img" aria-label="Et søgefelt med ordet lån skrevet i og tre matchende beslutninger vist med trafiklysets farver."><div class="shot-bar"><i></i><i></i><i></i><b>Registreringer</b></div><div class="shot-body"><div class="m-search"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><em>lån</em></div><div class="m-rows"><div class="m-row"><span class="m-dot b"></span><span>Låneansøgning afvist</span><span class="m-tag">Gul</span></div><div class="m-row"><span class="m-dot a"></span><span>Lån over den fastsatte grænse bevilget</span><span class="m-tag">Rød</span></div><div class="m-row"><span class="m-dot c"></span><span>Standardbrev om lån omformuleret</span><span class="m-tag">Grøn</span></div></div></div></div><figcaption>Find en tidligere beslutning og begrundelsen i loggen.</figcaption></figure><strong>Find</strong><span>Søg i de gemte registreringer, når du har brug for at se tilbage.</span></li>
-      </ol>
-    </section>
-
-    <section class="sec" data-section="get" aria-labelledby="get-h">
-      <h2 id="get-h">Trafiklyset</h2>
-      <p class="intro">Din egen vurdering af, hvor meget en beslutning betyder. Det er ikke en juridisk risikoklasse.</p>
-      <ul class="levels"><li><figure class="pic"><div class="shot" role="img" aria-label="Et rødt resultat: Afvis en skadessag over det fastsatte beløb. Over det beløb, du har sat, og svær at gøre om."><div class="shot-bar"><i></i><i></i><i></i><b>Vurdering</b></div><div class="shot-body"><div class="m-result"><div class="m-light a"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level a">Rød</span><span class="m-title">Afvis en skadessag over det fastsatte beløb</span><span class="m-reason">Skadessag over et beløb, du har sat. Svær at gøre om.</span></div></div></div></div></figure><p><strong>Rød.</strong> En skadessag over et beløb, du har sat, eller en beslutning, der er svær at gøre om.</p></li><li><figure class="pic"><div class="shot" role="img" aria-label="Et gult resultat: Låneansøgning afvist. En sagsbehandler bør se på den igen."><div class="shot-bar"><i></i><i></i><i></i><b>Vurdering</b></div><div class="shot-body"><div class="m-result"><div class="m-light b"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level b">Gul</span><span class="m-title">Låneansøgning afvist</span><span class="m-reason">En sagsbehandler bør se på den igen.</span></div></div></div></div></figure><p><strong>Gul.</strong> En lånebeslutning, som en sagsbehandler bør se på igen.</p></li><li><figure class="pic"><div class="shot" role="img" aria-label="Et grønt resultat: Omformuler et standardbrev. En rutinesag."><div class="shot-bar"><i></i><i></i><i></i><b>Vurdering</b></div><div class="shot-body"><div class="m-result"><div class="m-light c"><i></i><i></i><i></i></div><div class="m-text"><span class="m-level c">Grøn</span><span class="m-title">Omformuler et standardbrev</span><span class="m-reason">En rutinesag.</span></div></div></div></div></figure><p><strong>Grøn.</strong> En rutinesag.</p></li></ul>
-      <p class="intro" style="margin-top:var(--s6);margin-bottom:var(--s3)">Den ser på:</p>
-      <ul class="chips"><li>Risiko</li><li>Hvor mange penge det drejer sig om</li><li>Berørte personer</li><li>Virkning nu og senere</li><li>Om beslutningen kan gøres om</li><li class="backing">Om beslutningen er vurderet sammen med andre eller understøttet af dokumentation<span class="note">Vises ved siden af farven og ændrer den ikke.</span></li></ul>
-    </section>
-
-    <section class="sec" data-section="tools" aria-labelledby="tools-h">
-      <h2 id="tools-h">Fungerer dér, hvor du arbejder</h2>
-      <p class="intro">Du taler med Protokol i det AI-værktøj, du allerede bruger. Chatten kommer fra det værktøj.</p>
-      <p class="intro">Free kører på din computer og gemmer almindelige filer i en mappe, du vælger. Det fungerer med værktøjer, der kan åbne en lokal mappe og følge faste instruktioner. Cloud er til værktøjer, der ligger på nettet, og forbindes via en connector.</p>
-      <div class="tablist" role="tablist" aria-label="Vælg dit AI-værktøj"><button class="tab" role="tab" id="tab-claude" aria-controls="tp-claude" aria-selected="true" tabindex="0" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Claude</button><button class="tab" role="tab" id="tab-claude-code" aria-controls="tp-claude-code" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>Claude Code</button><button class="tab" role="tab" id="tab-chatgpt" aria-controls="tp-chatgpt" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>ChatGPT</button><button class="tab" role="tab" id="tab-grok" aria-controls="tp-grok" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg>Grok Build</button><button class="tab" role="tab" id="tab-hermes" aria-controls="tp-hermes" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>Hermes Agent</button><button class="tab" role="tab" id="tab-vscode" aria-controls="tp-vscode" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>VS Code</button></div>
-      <div class="tabpanels">
-<div class="tabpanel" role="tabpanel" id="tp-claude" aria-labelledby="tab-claude" tabindex="0">
-<div class="tp-copy"><div><h3>Claude Desktop, Cowork</h3><span class="chk">Tjekket 9. dec. 2026</span></div>
-<ol class="howto"><li>Vælg en mappe i Claude Desktop eller Cowork. Dine registreringer gemmes dér som almindelige filer.</li><li>Fortæl Claude om beslutningen. Protokol spørger, hvad der mangler.</li><li>Protokol gemmer, hvem der besluttede, hvad beslutningen byggede på, og hvem der gennemgik den.</li><li>Protokol giver beslutningen farven Rød, Gul eller Grøn. Søg i registreringerne når som helst.</li></ol>
-<div class="install" data-install-slot="claude" data-install-label="Tilføj til Claude" hidden></div><p class="good"><b>Godt at vide</b>Kræver et betalt Claude-abonnement: Pro, Max, Ultra, Team eller Enterprise.</p><p class="good web"><b>På nettet</b>Claude på nettet bruger Cloud på alle abonnementer, også Free.</p></div>
-<figure class="pic"><div class="shot app t-claude" role="img" aria-label="Claude Desktop. Fanen Cowork er åben. Du siger, at en låneansøgning er afvist. Claude spørger, hvem der gennemgik den, og hvad den byggede på. Du svarer, og Claude siger, at den er gemt med en gul vurdering."><div class="app-bar"><i></i><i></i><i></i><b>Claude</b></div>
-<div class="app-body"><aside class="app-side"><span class="sd-new"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg> Ny chat</span><span class="sd-i">Chats</span><span class="sd-i">Projekter</span><span class="sd-i">Artefakter</span><span class="sd-h">Seneste</span><span class="sd-i sel">Låneansøgning</span><span class="sd-i">Gennemgang af skadessag</span><span class="sd-i">Brevformulering</span></aside>
-<div class="app-main"><div class="seg"><span>Chat</span><span class="on">Cowork</span><span>Code</span></div>
-<div class="thread"><div class="u">Vi har afvist en låneansøgning i dag, efter AI'ens forslag.</div><div class="a">Hvem gennemgik den, og hvad byggede den på?</div><div class="u">Sagsbehandleren. Kreditakten og indkomstopgørelsen.</div><div class="a">Gemt. Gul: en sagsbehandler bør se på den igen.</div><div class="rec"><span class="m-dot b"></span><span>Låneansøgning afvist</span><small>Gul · Registrering gemt</small></div></div>
-<div class="composer"><span class="ph">Svar Claude…</span><div class="cbar"><span class="ic"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></span><span class="model">Sonnet <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="send"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></div></div></div></div><figcaption>En samtale i Claude. Kun eksempeltekst.</figcaption></figure>
-<dl class="facts"><div><dt>Åbner</dt><dd>En mappe, du vælger</dd></div><div><dt>Bruger</dt><dd>Faste instruktioner, skills</dd></div></dl></div>
-<div class="tabpanel" role="tabpanel" id="tp-claude-code" aria-labelledby="tab-claude-code" tabindex="0">
-<div class="tp-copy"><div><h3>Claude Code</h3><span class="chk">Tjekket 9. dec. 2026</span></div>
-<ol class="howto"><li>Start Claude Code i en mappe. Det indlæser skills og CLAUDE.md, og dine registreringer gemmes dér.</li><li>Fortæl Claude Code om beslutningen. Protokol spørger, hvad der mangler.</li><li>Protokol gemmer, hvem der besluttede, hvad beslutningen byggede på, og hvem der gennemgik den.</li><li>Protokol giver beslutningen farven Rød, Gul eller Grøn. Søg i registreringerne når som helst.</li></ol>
-<div class="install" data-install-slot="claude-code" data-install-label="Tilføj til Claude Code" hidden></div><p class="good"><b>Godt at vide</b>Kræver et Pro-, Max- eller Ultra-abonnement eller en Console-konto.</p></div>
-<figure class="pic"><div class="shot app term t-cc" role="img" aria-label="Claude Code i en terminal. Du siger, at en låneansøgning er afvist. Claude Code spørger, hvem der gennemgik den, og hvad den byggede på. Du svarer, og den siger, at den er gemt med en gul vurdering."><div class="app-bar"><i></i><i></i><i></i><b>Terminal</b></div>
-<div class="app-body"><div class="app-main"><div class="welcome"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span>Velkommen til Claude Code</span></div>
-<div class="tl"><span class="pr">&gt;</span> Vi har afvist en låneansøgning i dag, efter AI'ens forslag.</div><div class="tl"><span class="bl">&#9679;</span> Hvem gennemgik den, og hvad byggede den på?</div><div class="tl"><span class="pr">&gt;</span> Sagsbehandleren. Kreditakten og indkomstopgørelsen.</div><div class="tl"><span class="bl">&#9679;</span> Gemt. Gul: en sagsbehandler bør se på den igen.</div>
-<div class="tbox"><span class="pr">&gt;</span> <span class="cur"></span></div><div class="thint">? for genveje</div></div></div></div><figcaption>En samtale i Claude Code. Kun eksempeltekst.</figcaption></figure>
-<dl class="facts"><div><dt>Åbner</dt><dd>Den mappe, det starter i</dd></div><div><dt>Bruger</dt><dd>Skills, CLAUDE.md</dd></div></dl></div>
-<div class="tabpanel" role="tabpanel" id="tp-chatgpt" aria-labelledby="tab-chatgpt" tabindex="0">
-<div class="tp-copy"><div><h3>ChatGPT-computerappen, ChatGPT Work</h3><span class="chk">Tjekket 9. dec. 2026</span></div>
-<ol class="howto"><li>Åbn en lokal mappe i ChatGPT Work. Det læser AGENTS.md, skills og kun de filer, opgaven kræver.</li><li>Fortæl ChatGPT Work om beslutningen. Protokol spørger, hvad der mangler.</li><li>Protokol gemmer, hvem der besluttede, hvad beslutningen byggede på, og hvem der gennemgik den.</li><li>Protokol giver beslutningen farven Rød, Gul eller Grøn. Søg i registreringerne når som helst.</li></ol>
-<div class="install" data-install-slot="chatgpt" data-install-label="Tilføj til ChatGPT" hidden></div><p class="good"><b>Godt at vide</b>Kræver et Plus-, Pro-, Business- eller Enterprise-abonnement.</p><p class="good web"><b>På nettet</b>ChatGPT på nettet bruger Cloud via en tilpasset connector, men kun med Business-, Enterprise- og Edu-abonnementer. Ikke på mobil.</p></div>
-<figure class="pic"><div class="shot app t-gpt" role="img" aria-label="ChatGPT-computerappen. Du siger, at en låneansøgning er afvist. ChatGPT spørger, hvem der gennemgik den, og hvad den byggede på. Du svarer, og ChatGPT siger, at den er gemt med en gul vurdering."><div class="app-bar"><i></i><i></i><i></i><b>ChatGPT</b></div>
-<div class="app-body"><aside class="app-side"><span class="sd-new"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg> Ny chat</span><span class="sd-i">Søg i chats</span><span class="sd-i">Bibliotek</span><span class="sd-h">Chats</span><span class="sd-i sel">Låneansøgning</span><span class="sd-i">Gennemgang af skadessag</span><span class="sd-i">Brevformulering</span></aside>
-<div class="app-main"><div class="gtop">ChatGPT <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
-<div class="thread"><div class="u">Vi har afvist en låneansøgning i dag, efter AI'ens forslag.</div><div class="a">Hvem gennemgik den, og hvad byggede den på?</div><div class="u">Sagsbehandleren. Kreditakten og indkomstopgørelsen.</div><div class="a">Gemt. Gul: en sagsbehandler bør se på den igen.</div><div class="rec"><span class="m-dot b"></span><span>Låneansøgning afvist</span><small>Gul · Registrering gemt</small></div></div>
-<div class="composer pill"><span class="ic"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></span><span class="ph">Spørg om hvad som helst</span><span class="ic"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 6v4M6 3.5v9M9 5.5v5M12 4v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></span><span class="send"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></div></div></div><figcaption>En samtale i ChatGPT. Kun eksempeltekst.</figcaption></figure>
-<dl class="facts"><div><dt>Åbner</dt><dd>En lokal mappe, kun de filer, opgaven kræver</dd></div><div><dt>Bruger</dt><dd>AGENTS.md, skills</dd></div></dl></div>
-<div class="tabpanel" role="tabpanel" id="tp-grok" aria-labelledby="tab-grok" tabindex="0">
-<div class="tp-copy"><div><h3>Grok Build</h3><span class="chk">Tjekket 9. dec. 2026</span></div>
-<ol class="howto"><li>Åbn Grok Build i terminalen på macOS eller Linux. Det indlæser skills og AGENTS.md.</li><li>Fortæl Grok Build om din beslutning. Protokol spørger, hvad der mangler.</li><li>Protokol gemmer, hvem der besluttede, hvad beslutningen byggede på, og hvem der gennemgik den.</li><li>Protokol giver beslutningen farven Rød, Gul eller Grøn. Søg i registreringerne når som helst.</li></ol>
-<div class="install" data-install-slot="grok" data-install-label="Tilføj til Grok Build" hidden></div><p class="good"><b>Godt at vide</b>Et terminalprogram til macOS og Linux. Dine registreringer er almindelige filer i en mappe, du vælger.</p></div>
-<figure class="pic"><div class="shot app term t-term" role="img" aria-label="Grok Build i et terminalvindue. Du siger, at en låneansøgning er afvist. Den spørger, hvem der gennemgik den, og hvad den byggede på. Du svarer, og den siger, at den er gemt med en gul vurdering."><div class="app-bar"><i></i><i></i><i></i><b>Grok Build</b></div>
-<div class="app-body"><div class="app-main"><div class="tl"><span class="pr">&gt;</span> Vi har afvist en låneansøgning i dag, efter AI'ens forslag.</div><div class="tl"><span class="bl">&#9679;</span> Hvem gennemgik den, og hvad byggede den på?</div><div class="tl"><span class="pr">&gt;</span> Sagsbehandleren. Kreditakten og indkomstopgørelsen.</div><div class="tl"><span class="bl">&#9679;</span> Gemt. Gul: en sagsbehandler bør se på den igen.</div>
-<div class="tbox"><span class="pr">&gt;</span> <span class="cur"></span></div></div></div></div><figcaption>En samtale i en terminal. Kun eksempeltekst.</figcaption></figure>
-<dl class="facts"><div><dt>Bruger</dt><dd>Skills, AGENTS.md</dd></div></dl></div>
-<div class="tabpanel" role="tabpanel" id="tp-hermes" aria-labelledby="tab-hermes" tabindex="0">
-<div class="tp-copy"><div><h3>Hermes Agent</h3><span class="chk">Tjekket 9. dec. 2026</span></div>
-<ol class="howto"><li>Start Hermes Agent i en mappe. Det læser AGENTS.md og lignende filer dér og læser og skriver de filer, du giver adgang til.</li><li>Fortæl Hermes Agent om beslutningen. Protokol spørger, hvad der mangler.</li><li>Protokol gemmer, hvem der besluttede, hvad beslutningen byggede på, og hvem der gennemgik den.</li><li>Protokol giver beslutningen farven Rød, Gul eller Grøn. Søg i registreringerne når som helst.</li></ol>
-<div class="install" data-install-slot="hermes" data-install-label="Tilføj til Hermes Agent" hidden></div><p class="good"><b>Godt at vide</b>Åben kildekode. Brug din egen model.</p></div>
-<figure class="pic"><div class="shot app term t-term" role="img" aria-label="Hermes Agent i et terminalvindue. Du siger, at en låneansøgning er afvist. Den spørger, hvem der gennemgik den, og hvad den byggede på. Du svarer, og den siger, at den er gemt med en gul vurdering."><div class="app-bar"><i></i><i></i><i></i><b>Hermes Agent</b></div>
-<div class="app-body"><div class="app-main"><div class="tl"><span class="pr">&gt;</span> Vi har afvist en låneansøgning i dag, efter AI'ens forslag.</div><div class="tl"><span class="bl">&#9679;</span> Hvem gennemgik den, og hvad byggede den på?</div><div class="tl"><span class="pr">&gt;</span> Sagsbehandleren. Kreditakten og indkomstopgørelsen.</div><div class="tl"><span class="bl">&#9679;</span> Gemt. Gul: en sagsbehandler bør se på den igen.</div>
-<div class="tbox"><span class="pr">&gt;</span> <span class="cur"></span></div></div></div></div><figcaption>En samtale i en terminal. Kun eksempeltekst.</figcaption></figure>
-<dl class="facts"><div><dt>Bruger</dt><dd>AGENTS.md og lignende filer i arbejdsmappen</dd></div></dl></div>
-<div class="tabpanel" role="tabpanel" id="tp-vscode" aria-labelledby="tab-vscode" tabindex="0">
-<div class="tp-copy"><div><h3>VS Code med GitHub Copilot</h3><span class="chk">Tjekket 9. dec. 2026</span></div>
-<ol class="howto"><li>Åbn din projektmappe, og brug agent mode. Den indlæser skills og AGENTS.md eller Copilot-instruktioner.</li><li>Fortæl om beslutningen i agent mode. Protokol spørger, hvad der mangler.</li><li>Protokol gemmer, hvem der besluttede, hvad beslutningen byggede på, og hvem der gennemgik den.</li><li>Protokol giver beslutningen farven Rød, Gul eller Grøn. Søg i registreringerne når som helst.</li></ol>
-<div class="install" data-install-slot="vscode" data-install-label="Tilføj til VS Code" hidden></div><p class="good"><b>Godt at vide</b>Fungerer med alle Copilot-abonnementer, også Free.</p></div>
-<figure class="pic"><div class="shot app t-vsc" role="img" aria-label="VS Code med GitHub Copilots chatpanel i agent mode. Mappen decisions er åben. Du siger, at en låneansøgning er afvist. Copilot spørger, hvem der gennemgik den. Du svarer, og Copilot siger, at den er gemt med en gul vurdering."><div class="app-bar"><i></i><i></i><i></i><b>decisions - Visual Studio Code</b></div>
-<div class="app-body"><nav class="act" aria-hidden="true"><span></span><span></span><span></span><span></span></nav>
-<aside class="app-side"><span class="sd-h">Stifinder</span><span class="sd-i">&#9662; decisions</span><span class="sd-i f sel">loan-turned-down.txt</span><span class="sd-i f">claim-over-amount.txt</span><span class="sd-i f">letter-reworded.txt</span></aside>
-<div class="app-main"><div class="chat-h">Chat</div>
-<div class="thread"><div class="u">Vi har afvist en låneansøgning i dag, efter AI'ens forslag.</div><div class="a">Hvem gennemgik den, og hvad byggede den på?</div><div class="u">Sagsbehandleren. Kreditakten og indkomstopgørelsen.</div><div class="a">Gemt. Gul: en sagsbehandler bør se på den igen.</div><div class="rec"><span class="m-dot b"></span><span>Låneansøgning afvist</span><small>Gul · Registrering gemt</small></div></div>
-<div class="composer"><span class="ph">Spørg Copilot</span><div class="cbar"><span class="mode">Agent <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="send"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></div></div></div></div><figcaption>En samtale i Copilots chatpanel. Kun eksempeltekst.</figcaption></figure>
-<dl class="facts"><div><dt>Åbner</dt><dd>Din projektmappe i agent mode</dd></div><div><dt>Bruger</dt><dd>Skills, AGENTS.md eller Copilot-instruktioner</dd></div></dl></div>
-      </div>
-      <p class="fine join-note">Vil du bruge det i dit værktøj? <a href="#join" data-focus-email>Skriv dig på ventelisten</a>.</p>
-      <p class="fine">Listen bygger på det, hver leverandør har beskrevet på den viste dato. Det kan ændre sig, og værktøjerne står ikke inde for Protokol.</p>
-    </section>
-
-    <div class="folds" data-section="more">
-    <section class="fold" data-section="record">
-      <details>
-        <summary><h2 id="rec-h">Hvad en registrering indeholder</h2></summary>
-        <div class="fold-body">      <div class="recwrap">
-        <div class="list">
-          
-          <ul>
-            <li>Hvornår.</li>
-            <li>Hvem eller hvilken model, med version.</li>
-            <li>Beslutningen.</li>
-            <li>Hvad den byggede på.</li>
-            <li>Hvem der gennemgik den.</li>
-            <li>Udfald: accepteret, ændret eller afvist.</li>
-          </ul>
-        </div>
-        <figure class="pic"><div class="shot" role="img" aria-label="En registrering med hvornår, hvem eller hvilken model, beslutningen, hvad den byggede på, hvem der gennemgik den og udfaldet, med en gul vurdering."><div class="shot-bar"><i></i><i></i><i></i><b>Registrering</b></div><div class="shot-body"><div class="m-head"><span class="m-level b">Gul</span></div><dl class="m-rec"><dt>Hvornår</dt><dd>9. dec. 2026, 14:32</dd><dt>Besluttet af</dt><dd>AI-model, version 2.3</dd><dt>Beslutning</dt><dd>Afvis en låneansøgning</dd><dt>Byggede på</dt><dd>Kreditakten, indkomstopgørelsen</dd><dt>Gennemgået af</dt><dd>Sagsbehandler</dd><dt>Udfald</dt><dd><span class="m-pill">Accepteret</span></dd></dl></div></div><figcaption>Eksempel på en registrering. Hvem besluttede, på hvilket grundlag, og hvem så på den.</figcaption></figure>
-      </div>
-        </div>
-      </details>
-    </section>
-    <section class="fold" data-section="data">
-      <details>
-        <summary><h2 id="data-h">Hvor dine registreringer ligger</h2></summary>
-        <div class="fold-body">      
-      <ul class="live">
-        <li><strong>Free</strong><span>På din egen computer.</span></li>
-        <li><strong>Cloud</strong><span>I dit eget lager eller i vores sky.</span></li>
-        <li><strong>Adgang</strong><span>Du bestemmer, hvem der kan læse eller ændre en registrering, og hvor længe den gemmes.</span></li>
-        <li><strong>I vores sky</strong><span>Alle ændringer i en registrering gemmes, så du kan se tidligere versioner.</span></li>
-      </ul>
-        </div>
-      </details>
-    </section>
-    <section class="fold" data-section="tiers">
-      <details>
-        <summary><h2 id="tiers-h">Hvad det koster</h2></summary>
-        <div class="fold-body">      
-      <div class="tiers">
-        <div class="tier"><figure class="pic"><div class="shot" role="img" aria-label="En mappe på din computer med én almindelig tekstfil pr. beslutning."><div class="shot-bar"><i></i><i></i><i></i><b>Din computer</b></div><div class="shot-body"><span class="m-path">Dokumenter / beslutninger</span><div class="m-rows"><div class="m-file"><span class="m-doc"></span>loan-turned-down.txt</div><div class="m-file"><span class="m-doc"></span>claim-over-amount.txt</div><div class="m-file"><span class="m-doc"></span>letter-reworded.txt</div></div></div></div><figcaption>Almindelige tekstfiler i en mappe, du vælger.</figcaption></figure><h3>Free</h3><p class="price">Free</p><p>Kører på din computer og gemmer almindelige tekstfiler i en mappe, du vælger.</p></div>
-        <div class="tier" data-featured><figure class="pic"><div class="shot" role="img" aria-label="En log i skyen, hvor en registrering har to versioner, version 2 og version 1, begge gemt."><div class="shot-bar"><i></i><i></i><i></i><b>Cloud</b></div><div class="shot-body"><div class="m-rows"><div class="m-row"><span>Låneansøgning afvist</span><span class="m-tag">Version 2</span></div><div class="m-row"><span>Låneansøgning afvist</span><span class="m-tag">Version 1</span></div></div><span class="m-note">I vores sky gemmes alle ændringer.</span></div></div><figcaption>Du kan se tidligere versioner.</figcaption></figure><h3>Cloud</h3><p class="price">29 kr. om måneden<span class="vat">inkl. moms</span></p><p>Forbindes til Claude og, med Business-, Enterprise- og Edu-abonnementer, ChatGPT på nettet. Gemmer dine filer i dit eget lager eller i Vaerksteds sky. I vores sky gemmes alle ændringer i en registrering.</p></div>
-        <div class="tier"><figure class="pic"><div class="shot" role="img" aria-label="En delingsskærm med to grupper, én der kan redigere, og én der kan se."><div class="shot-bar"><i></i><i></i><i></i><b>Deling</b></div><div class="shot-body"><div class="m-rows"><div class="m-row"><span>Risikoteam</span><span class="m-role on">Kan redigere</span></div><div class="m-row"><span>Sagsbehandlere</span><span class="m-role">Kan se</span></div></div></div></div><figcaption>Vælg, hvem der kan redigere, og hvem der kan se.</figcaption></figure><h3>Teams</h3><p class="price">99 kr. pr. bruger om måneden<span class="vat">ekskl. moms</span></p><p>Giver mulighed for deling og adgangsrettigheder.</p></div>
-      </div>
-        </div>
-      </details>
-    </section>
-    <section class="fold" data-section="not">
-      <details>
-        <summary><h2 id="not-h">Hvad det ikke er</h2></summary>
-        <div class="fold-body">      
-      <p class="not">Det erstatter ikke de tekniske logfiler, som dit AI-system selv laver. Det er en registrering, du selv gemmer.</p>
-        </div>
-      </details>
-    </section>
-    </div>
-
-    <section class="sec" data-section="faq" aria-labelledby="faq-h">
-      <h2 id="faq-h">Spørgsmål</h2>
-      <div class="faq">
-      <details><summary>Fungerer det med ChatGPT?</summary><p>Ja, i ChatGPT-computerappen med ChatGPT Work og en lokal mappe på Plus-, Pro-, Business- og Enterprise-abonnementer. ChatGPT på nettet fungerer via Cloud med Business-, Enterprise- og Edu-abonnementer. Leverandørerne kan ændre abonnementer og funktioner.</p></details>
-      <details><summary>Hvor ligger mine registreringer?</summary><p>Free: på din computer. Cloud: i dit eget lager eller i Vaerksteds sky.</p></details>
-      <details><summary>Hvad koster det?</summary><p>Cloud koster 29 kr. om måneden inkl. moms. Teams koster 99 kr. pr. bruger om måneden ekskl. moms. Free koster ikke noget.</p></details>
-      </div>
-    </section>
-
   </main>
 
   <footer data-section="footer">
-    <div class="row"><span>Mesh Firm ApS, CVR 41245271, Vesterbrogade 26, 1620 København V.</span><span>Kontakt: <a href="mailto:hej@vaerksted.ai">hej@vaerksted.ai</a></span></div>
-    <div class="row"><span>© 2026 Vaerksted</span><a href="https://maskin.io/privacy/">Privatlivspolitik</a></div>
+    <div class="row"><span>© 2026 Vaerksted</span><span><a href="https://vaerksted.ai">vaerksted.ai</a></span><span><a href="mailto:hej@vaerksted.ai">hej@vaerksted.ai</a></span><span><a href="https://maskin.io/privacy/">Privatlivspolitik</a></span></div>
+    <div class="row"><span>Denne side tæller besøg og tilmeldinger til ventelisten med PostHog, der hostes i EU. Ingen cookies, intet gemmes på din enhed, ingen optagelse, og vi gemmer kun dit land, ikke din IP-adresse.</span></div>
   </footer>
 </div>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async="" defer=""></script>
 <script>
 (function () {
   // One-click install links. Fill a value with the link and the button shows in that tab. Empty means the slot stays hidden.
@@ -891,7 +1278,7 @@ footer { margin-top: var(--s4); padding-top: var(--s5); }
     })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && d.ok === true, error: d.error }; }); })
       .then(function (res) {
-        if (res.ok) { f.hidden = true; var d = document.getElementById('done'); d.hidden = false; d.setAttribute('tabindex', '-1'); d.focus(); return; }
+        if (res.ok) { try { if (window.posthog) posthog.capture('signup_form_submitted', { product: 'protokol', src: f.source.value }, { send_instantly: true }); } catch (e) {} f.hidden = true; var d = document.getElementById('done'); d.hidden = false; d.setAttribute('tabindex', '-1'); d.focus(); return; }
         say(apiErr[res.error] || f.getAttribute('data-msg-fail'), 'error'); btn.disabled = false; btn.textContent = label; resetBot();
       })
       .catch(function () { say(f.getAttribute('data-msg-fail'), 'error'); btn.disabled = false; btn.textContent = label; resetBot(); });
@@ -903,11 +1290,57 @@ footer { margin-top: var(--s4); padding-top: var(--s5); }
   });
 })();
 </script>
-</body>
-</html>
 
 
 
 
 
+
+
+
+
+
+<script>
+(function () {
+  var car = document.querySelector('[data-carousel]');
+  if (!car) return;
+  var slides = Array.prototype.slice.call(car.querySelectorAll('[data-slide]'));
+  var dots = Array.prototype.slice.call(car.querySelectorAll('[data-go]'));
+  var status = car.querySelector('[data-status]');
+  var i = 0, timer = null, held = false, reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function draw(n, user) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) {
+      s.classList.toggle('on', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+    });
+    dots.forEach(function (d, k) {
+      if (k === i) { d.setAttribute('aria-current', 'true'); } else { d.removeAttribute('aria-current'); }
+    });
+    if (user && status) {
+      status.textContent = 'Trin ' + (i + 1) + ' af ' + slides.length + ': ' + slides[i].getAttribute('data-name');
+    }
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() {
+    if (reduce || held || document.hidden) return;
+    stop();
+    timer = setInterval(function () { draw(i + 1, false); }, 5200);
+  }
+  dots.forEach(function (d, k) {
+    d.addEventListener('click', function () { held = true; stop(); draw(k, true); });
+  });
+  car.querySelector('[data-next]').addEventListener('click', function () { held = true; stop(); draw(i + 1, true); });
+  car.querySelector('[data-prev]').addEventListener('click', function () { held = true; stop(); draw(i - 1, true); });
+  car.addEventListener('mouseenter', function () { held = true; stop(); });
+  car.addEventListener('mouseleave', function () { held = false; start(); });
+  car.addEventListener('focusin', function () { held = true; stop(); });
+  car.addEventListener('focusout', function () { held = false; start(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
+  draw(0, false);
+  start();
+})();
+</script>
+</body></html>
 
