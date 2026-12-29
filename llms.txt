@@ -7,7 +7,7 @@ Værksted sells single AI tools that fit your stack, and experts who help you us
 ## Cases
 
 - [Cases: Maskin and Skjald](https://vaerksted.ai/cases/): The two products Værksted publishes and what each one does.
-- [Maskin case](https://vaerksted.ai/cases/maskin/): Maskin is an open-source (Apache-2.0) workspace where people and AI agents work on the same insights, bets and tasks.
+- [Maskin case](https://vaerksted.ai/cases/maskin/): Maskin is a workspace where people and AI agents work on the same insights, bets and tasks.
 - [Skjald case](https://vaerksted.ai/cases/skjald/): Skjald records, transcribes and writes up what was decided, who does what and who spoke. On your own device by default.
 
 ## Principles
@@ -21,9 +21,9 @@ Værksted sells single AI tools that fit your stack, and experts who help you us
 
 ## Products
 
-- [Maskin](https://maskin.io): An open-source workspace where people and AI agents work on the same insights, bets and tasks.
+- [Maskin](https://maskin.io): A workspace where people and AI agents work on the same insights, bets and tasks.
 - [Skjald](https://skjald.app): A meeting notetaker that records, transcribes and writes up what was decided, who does what and who spoke.
-- [Protokol](https://protokol.vaerksted.ai): In testing, waitlist open. A record of the decisions your AI helps make: who decided, what it was based on, who reviewed it. Rated red, amber or green.
+- [Protokol](https://protokol.vaerksted.ai): Early idea, waitlist open. A record of the decisions your AI helps make: who decided, what it was based on, who reviewed it. Rated red, amber or green.
 
 ## The builders
 
@@ -44,7 +44,7 @@ Værksted sells single AI tools that fit your stack, and experts who help you us
 
 - [Værksted forside (Danish)](https://vaerksted.ai/da/): Værksted bygger AI-native produkter og rådgiver organisationer om at blive AI-native.
 - [Cases: Maskin og Skjald (Danish)](https://vaerksted.ai/da/cases/): De to produkter, Værksted udgiver, og hvad hvert af dem gør.
-- [Maskin-case (Danish)](https://vaerksted.ai/da/cases/maskin/): Maskin er et open source-arbejdsrum (Apache-2.0), hvor mennesker og AI-agenter arbejder på de samme indsigter, bets og opgaver.
+- [Maskin-case (Danish)](https://vaerksted.ai/da/cases/maskin/): Maskin er et arbejdsrum, hvor mennesker og AI-agenter arbejder på de samme indsigter, bets og opgaver.
 - [Skjald-case (Danish)](https://vaerksted.ai/da/cases/skjald/): Skjald optager, transskriberer og laver referat af, hvad der blev besluttet, hvem der gør hvad, og hvem der sagde hvad. Som standard på din egen enhed.
 
 ## Contact
